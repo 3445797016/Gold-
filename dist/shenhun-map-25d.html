@@ -1,0 +1,3683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《神魂至尊》2.5D 双层联动地图原型</title>
+  <meta name="description" content="贴合《神魂至尊》原著地理体系的 2.5D 等距斜视角双层地图原型，含四层宏观舆图与藤甲城、湮灭森林可探索场景。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239b3e33'/%3E%3Crect x='5' y='5' width='54' height='54' rx='9' fill='none' stroke='%23f7e7ba' stroke-width='2' stroke-opacity='0.6'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='serif' font-weight='700' fill='%23fff6e6'%3E%E9%AD%82%3C/text%3E%3C/svg%3E" />
+  <style>
+:root {
+  --paper-bg: #eee9db;
+  --paper-surface: rgba(248, 244, 233, 0.92);
+  --paper-solid: #f7f2e5;
+  --ink-primary: #1f2f29;
+  --ink-secondary: #485952;
+  --ink-muted: #67766f;
+  --jade: #286e60;
+  --jade-deep: #1d5247;
+  --jade-soft: rgba(40, 110, 96, 0.12);
+  --gold: #b48528;
+  --gold-soft: rgba(180, 133, 40, 0.14);
+  --cinnabar: #9b3e33;
+  --border-ink: rgba(42, 62, 54, 0.18);
+  --border-strong: rgba(42, 62, 54, 0.30);
+  --shadow-soft: 0 10px 28px rgba(24, 38, 32, 0.14);
+  --shadow-panel: 0 4px 16px rgba(24, 38, 32, 0.10);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Georgia", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background: var(--paper-bg);
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* 顶部导航栏 */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #f9f5ea 0%, #ede7d6 100%);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 2px 10px rgba(26, 38, 32, 0.08);
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-seal {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: var(--cinnabar);
+  color: #fff6e6;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 214, 0.45);
+  flex-shrink: 0;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scene-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: rgba(34, 56, 48, 0.07);
+  border: 1px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.tab-btn:hover {
+  background: rgba(255, 253, 246, 0.68);
+  color: var(--ink-primary);
+}
+
+.tab-btn[aria-pressed="true"] {
+  background: var(--jade);
+  color: #fffcf4;
+  box-shadow: 0 2px 6px rgba(28, 82, 71, 0.28);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--border-ink);
+  background: var(--paper-solid);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background 140ms ease, transform 100ms ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--jade);
+  background: #fffdf6;
+}
+
+.icon-btn[aria-pressed="true"] {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: #6b4c10;
+}
+
+.primary-btn {
+  appearance: none;
+  border: 1px solid var(--jade-deep);
+  background: var(--jade);
+  color: #fffaf0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 140ms ease, transform 100ms ease;
+}
+
+.primary-btn:hover {
+  background: var(--jade-deep);
+}
+
+.primary-btn.accent {
+  background: var(--gold);
+  border-color: #8f681b;
+  color: #fffdf6;
+}
+
+.primary-btn.accent:hover {
+  background: #9c721f;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* 主舞台区域 */
+.workspace {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+canvas.map-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+canvas.map-canvas.grabbing {
+  cursor: grabbing;
+}
+
+canvas.map-canvas.pointer {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 左侧浮动导航 / 宏观层级切换 */
+.float-top-left {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 28px));
+  z-index: 10;
+  pointer-events: none;
+}
+
+.float-top-left > * {
+  pointer-events: auto;
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--paper-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  font-size: 12px;
+}
+
+.status-badge {
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--jade-soft);
+  color: var(--jade-deep);
+  font-weight: 700;
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.status-meta strong {
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.status-meta span {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* 宏观层级面包屑栏 */
+.layer-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  background: var(--paper-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+
+.layer-chip {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.layer-chip:hover {
+  background: rgba(40, 110, 96, 0.08);
+}
+
+.layer-chip[aria-current="true"] {
+  background: var(--jade);
+  color: #fffcf4;
+}
+
+/* 右侧地标/节点目录栏 */
+.directory-panel {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 248px;
+  max-height: calc(100% - 196px);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  z-index: 12;
+  overflow: hidden;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.directory-panel.collapsed {
+  transform: translateX(calc(100% + 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.directory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-ink);
+  background: rgba(40, 110, 96, 0.06);
+}
+
+.directory-header h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.directory-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.landmark-item {
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.landmark-item:hover {
+  background: rgba(255, 253, 246, 0.85);
+  border-color: var(--border-ink);
+}
+
+.landmark-item.active {
+  background: var(--jade-soft);
+  border-color: var(--jade);
+}
+
+.landmark-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.landmark-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.landmark-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(180, 133, 40, 0.16);
+  color: #7d5912;
+  white-space: nowrap;
+}
+
+.landmark-tag.portal {
+  background: rgba(40, 110, 96, 0.16);
+  color: var(--jade-deep);
+}
+
+.landmark-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* 底部操作提示与缩放控件 */
+.float-bottom-left {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+.hud-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  background: var(--paper-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--ink-primary);
+  background: #fdfaf2;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+}
+
+.interact-prompt {
+  position: absolute;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(24, 52, 46, 0.94);
+  color: #fbf5e6;
+  border: 1px solid rgba(226, 184, 86, 0.8);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  font-size: 13px;
+  z-index: 15;
+}
+
+.interact-prompt button {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* 右下角小地图 */
+.minimap-card {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 6px;
+  background: var(--paper-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  z-index: 11;
+}
+
+.minimap-card canvas {
+  display: block;
+  width: 136px;
+  height: 136px;
+  border-radius: 6px;
+  border: 1px solid var(--border-ink);
+  cursor: pointer;
+}
+
+.minimap-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+  padding: 0 2px;
+}
+
+/* 宏地图节点详情底卡 */
+.macro-detail-card {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  padding: 10px 16px;
+  background: var(--paper-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  z-index: 12;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.macro-detail-copy {
+  min-width: 0;
+}
+
+.macro-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 4px;
+}
+
+.macro-detail-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.macro-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.macro-detail-meta span {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: rgba(40, 110, 96, 0.08);
+  color: var(--jade-deep);
+  font-weight: 600;
+}
+
+.macro-detail-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.macro-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* 轻提示 Toast */
+.toast {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  background: rgba(26, 56, 48, 0.94);
+  color: #fff8e6;
+  border: 1px solid rgba(226, 184, 86, 0.72);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  box-shadow: var(--shadow-soft);
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* 场景淡入转场 */
+.scene-fade {
+  position: absolute;
+  inset: 0;
+  background: #ece7d9;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+  z-index: 25;
+}
+
+.scene-fade.active {
+  opacity: 0.92;
+}
+
+/* 原生 <dialog> 样式 */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(20, 30, 26, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+dialog.xianxia-dialog {
+  width: min(560px, calc(100vw - 28px));
+  max-height: min(82vh, 680px);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--paper-solid);
+  color: var(--ink-primary);
+  box-shadow: 0 22px 54px rgba(18, 28, 24, 0.28);
+  overflow: hidden;
+}
+
+dialog.xianxia-dialog.wide {
+  width: min(760px, calc(100vw - 28px));
+}
+
+dialog.xianxia-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, #f3ecda 0%, #eae1cb 100%);
+  border-bottom: 1px solid var(--border-ink);
+}
+
+.dialog-head h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+.dialog-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.dialog-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dialog-kv div {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(40, 110, 96, 0.06);
+  border: 1px solid var(--border-ink);
+}
+
+.dialog-kv dt {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.dialog-kv dd {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border-ink);
+  background: rgba(235, 228, 210, 0.55);
+}
+
+.json-viewer {
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: #202c28;
+  color: #e4ede6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  max-height: 360px;
+  overflow: auto;
+  white-space: pre;
+}
+
+.guide-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.guide-list li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 820px) {
+  .topbar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .brand-text p {
+    display: none;
+  }
+  .directory-panel {
+    top: auto;
+    bottom: 64px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-height: 46vh;
+  }
+  .minimap-card {
+    display: none;
+  }
+  .hud-hint-text {
+    display: none;
+  }
+  .macro-detail-card {
+    grid-template-columns: 1fr;
+    padding: 10px 12px;
+  }
+  .macro-detail-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">魂</span>
+        <div class="brand-text">
+          <h1>神魂至尊 · 舆图</h1>
+          <p>天铠大陆 2.5D 等距原型 · 忠于原著地理</p>
+        </div>
+      </div>
+
+      <nav class="scene-tabs" aria-label="地图视图切换">
+        <button id="tab-macro" class="tab-btn" type="button" aria-pressed="false">宏观舆图</button>
+        <button id="tab-tengjia" class="tab-btn" type="button" aria-pressed="true">藤甲城</button>
+        <button id="tab-forest" class="tab-btn" type="button" aria-pressed="false">湮灭森林</button>
+        <button id="tab-duanyan" class="tab-btn" type="button" aria-pressed="false">断岩城</button>
+        <button id="tab-swamp" class="tab-btn" type="button" aria-pressed="false">血色沼泽</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-debug" class="icon-btn" type="button" aria-pressed="false" title="切换网格与碰撞掩码 (G)">网格</button>
+        <button id="btn-directory" class="icon-btn" type="button" aria-pressed="true" title="展开/收起地标列表">地标</button>
+        <button id="btn-json" class="icon-btn" type="button" title="检视与下载当前地图 JSON">JSON</button>
+        <button id="btn-help" class="icon-btn" type="button" title="操作说明与快捷键">说明</button>
+      </div>
+    </header>
+
+    <main class="workspace" aria-label="交互地图舞台">
+      <div class="stage">
+        <canvas id="iso-canvas" class="map-canvas" aria-label="2.5D 等距斜视角可探索地图"></canvas>
+        <canvas id="macro-canvas" class="map-canvas hidden" aria-label="四层宏观世界舆图"></canvas>
+
+        <!-- 左上角状态与宏观层级栏 -->
+        <div class="float-top-left">
+          <div class="status-card" role="status" aria-live="polite">
+            <span id="hud-mode-badge" class="status-badge">2.5D 场景</span>
+            <div class="status-meta">
+              <strong id="hud-zone">卓家外院</strong>
+              <span id="hud-coords">藤甲城 · (10, 15)</span>
+            </div>
+          </div>
+
+          <nav id="layer-strip" class="layer-strip hidden" aria-label="宏观界域层级"></nav>
+        </div>
+
+        <!-- 右侧地标/节点目录 -->
+        <aside id="directory-panel" class="directory-panel" aria-label="地标与节点目录">
+          <div class="directory-header">
+            <h2 id="directory-title">藤甲城 · 地标</h2>
+            <button id="btn-close-dir" class="icon-btn" type="button" aria-label="收起地标栏">收起</button>
+          </div>
+          <ul id="directory-list" class="directory-list"></ul>
+        </aside>
+
+        <!-- 靠近地标交互提示 -->
+        <div id="interact-prompt" class="interact-prompt hidden" role="status">
+          <span id="interact-label">觉魂碑</span>
+          <button id="interact-btn" class="primary-btn accent" type="button">触碰觉魂碑</button>
+        </div>
+
+        <!-- 宏观节点详卡 -->
+        <section id="macro-detail-card" class="macro-detail-card hidden" aria-label="当前选中节点详情">
+          <div class="macro-detail-copy">
+            <div class="macro-detail-head">
+              <h3 id="macro-detail-title">藤甲城</h3>
+              <div id="macro-detail-meta" class="macro-detail-meta"></div>
+            </div>
+            <p id="macro-detail-desc"></p>
+          </div>
+          <div id="macro-detail-actions" class="macro-detail-actions"></div>
+        </section>
+
+        <!-- 底部左侧操作控件 -->
+        <div id="scene-controls" class="float-bottom-left">
+          <div class="hud-pill">
+            <button id="btn-zoom-out" class="icon-btn" type="button" aria-label="缩小地图">−</button>
+            <button id="btn-zoom-in" class="icon-btn" type="button" aria-label="放大地图">＋</button>
+            <button id="btn-recenter" class="icon-btn" type="button" title="居中跟随卓文 (C)">回主角</button>
+          </div>
+          <div class="hud-pill hud-hint-text">
+            <span><kbd class="kbd">WASD</kbd> / 点击寻路</span>
+            <span><kbd class="kbd">E</kbd> 交互</span>
+            <span><kbd class="kbd">M</kbd> 舆图</span>
+          </div>
+        </div>
+
+        <!-- 右下角小地图 -->
+        <div id="minimap-card" class="minimap-card">
+          <canvas id="minimap-canvas" width="136" height="136" aria-label="雷达小地图，点击可快速定位"></canvas>
+          <div class="minimap-label">
+            <span>雷达简图</span>
+            <span>点击跳转</span>
+          </div>
+        </div>
+
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+        <div id="scene-fade" class="scene-fade" aria-hidden="true"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 原生 <dialog>：地标典故与互动 -->
+  <dialog id="landmark-dialog" class="xianxia-dialog" closedby="any" aria-labelledby="landmark-dialog-title">
+    <div class="dialog-head">
+      <h1 id="landmark-dialog-title">地标详情</h1>
+      <form method="dialog">
+        <button class="icon-btn" type="submit" value="close" aria-label="关闭窗口">关闭</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <dl id="landmark-dialog-kv" class="dialog-kv"></dl>
+      <p id="landmark-dialog-desc"></p>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog">
+        <button class="icon-btn" type="submit" value="close">稍后再看</button>
+      </form>
+      <button id="landmark-action-btn" class="primary-btn accent hidden" type="button">触发事件</button>
+    </div>
+  </dialog>
+
+  <!-- 原生 <dialog>：JSON 检视与导出 -->
+  <dialog id="json-dialog" class="xianxia-dialog wide" closedby="any" aria-labelledby="json-dialog-title">
+    <div class="dialog-head">
+      <h1 id="json-dialog-title">地图 JSON 数据</h1>
+      <form method="dialog">
+        <button class="icon-btn" type="submit" value="close" aria-label="关闭窗口">关闭</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p>以下结构化数据可直接对接 Phaser / PixiJS / Godot / Unity 关卡加载管线。</p>
+      <pre id="json-viewer" class="json-viewer"></pre>
+    </div>
+    <div class="dialog-foot">
+      <button id="json-copy-btn" class="icon-btn" type="button">复制 JSON</button>
+      <button id="json-download-btn" class="primary-btn" type="button">下载文件</button>
+    </div>
+  </dialog>
+
+  <!-- 原生 <dialog>：操作说明 -->
+  <dialog id="help-dialog" class="xianxia-dialog" closedby="any" aria-labelledby="help-dialog-title">
+    <div class="dialog-head">
+      <h1 id="help-dialog-title">操作说明</h1>
+      <form method="dialog">
+        <button class="icon-btn" type="submit" value="close" aria-label="关闭窗口">关闭</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p>本原型为《神魂至尊》双层联动 2.5D 地图首版，包含「四层宏观舆图」及「藤甲城 / 湮灭森林」两张等距可探索场景。</p>
+      <ul class="guide-list">
+        <li><strong>移动与寻路</strong>：按 <kbd class="kbd">WASD</kbd> / 方向键操控卓文自由行走，或直接点击任意地面触发 A* 自动寻路。</li>
+        <li><strong>视角操控</strong>：拖拽画布自由漫游，滚轮以鼠标指针为中心缩放，点击右下小地图快速跳转，按 <kbd class="kbd">C</kbd> 回到主角。</li>
+        <li><strong>原著交互</strong>：靠近地标按 <kbd class="kbd">E</kbd> 或直接点击地标建筑，可测试<strong>觉魂碑</strong>、召唤<strong>乘风号</strong>、勘探<strong>血煞岩</strong>、开启<strong>天煞冥眼远古洞府</strong>，或从西门往返藤甲城与湮灭森林。</li>
+        <li><strong>开发调试</strong>：按 <kbd class="kbd">G</kbd> 开关网格线、碰撞掩码与分区边界；点击右上 <strong>JSON</strong> 可检视并导出当前地图配置。</li>
+      </ul>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog">
+        <button class="primary-btn" type="submit" value="ok" autofocus>开始探索</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+(() => {
+'use strict';
+window.__MAP_DATA__ = {"macro-world":{"schemaVersion":"1.0","title":"《神魂至尊》四层宏观舆图","defaultLayer":"muqin","layers":{"universe":{"id":"universe","name":"诸天界域","subtitle":"从凡俗大陆至混沌星空的飞升脉络（第0001–4861章）","palette":"celestial","bgStyle":"cosmic-scroll","parent":null,"breadcrumb":"诸天界域","edges":[{"from":"tiankai","to":"canghuang","label":"破空飞升 · Ch.1176","style":"ascend","labelOffset":0.5},{"from":"canghuang","to":"tianyu","label":"十八层天梯 · Ch.2025","style":"ascend","labelOffset":0.5},{"from":"tianyu","to":"jiewai","label":"界外星门 · Ch.3397","style":"ascend","labelOffset":0.5},{"from":"jiewai","to":"shen_sheng","label":"终局决战 · Ch.4850+","style":"myth","labelOffset":0.62}],"nodes":[{"id":"tiankai","name":"天铠大陆","type":"continent","badge":"第1层 · 起点","x":0.16,"y":0.72,"radius":38,"color":"#2f7a6d","chapter":"第0001–0800章","realm":"凝血境 → 破天境","faction":"青龙殿 / 焚天宗 / 奥术师公会","summary":"主角卓文崛起的起点大陆。此界武者天生孕育第八魂「铠魂」，着铠衣而战。大陆分东土、西域、南蛮、北极、中原五大区域。","drillLayer":"tiankai"},{"id":"canghuang","name":"仓皇大世界","type":"world","badge":"第2层 · 上界","x":0.4,"y":0.56,"radius":36,"color":"#456e8f","chapter":"第1176–1870章","realm":"圣人 / 苍龙殿主宰","faction":"冰火两极殿 · 邹天宗 · 天峰魔宫 · 焚天宗","summary":"天铠大陆之上的浩瀚大世界，苍龙殿、冰火两极殿、邹天宗、风雷家族、紫薇宗与血神殿林立，另有九十九府域与火烧云域。","drillLayer":null},{"id":"tianyu","name":"天域星空 · 八大天域","type":"starfield","badge":"第3层 · 星空","x":0.65,"y":0.39,"radius":40,"color":"#8e5f36","chapter":"第1874–3200章","realm":"道意 / 神境","faction":"静芸宫 · 凤凰族 · 十绝阴尸宗 · 幽幻宗","summary":"涵盖玄牝、洪荒、六欲、杀戮等八大天域。分布天枢城、神丹秘境、坠魔谷、暗岩神城、死亡峡谷等宏大星域节点。","drillLayer":null},{"id":"jiewai","name":"界外百域 · 混沌星空","type":"chaos","badge":"第4层 · 终章","x":0.84,"y":0.25,"radius":42,"color":"#a84438","chapter":"第2601–4861章","realm":"至高神王","faction":"洪武圣宗 · 女娲/赫胥/紫璇氏族","summary":"九大超等界、金隅与盘游星空、北方七宿星域、沧澜界域、神燃界域、深渊界域及乌金山脉汇聚于此。","drillLayer":null},{"id":"shen_sheng","name":"神圣星城","type":"capital","badge":"终局枢纽","x":0.9,"y":0.6,"radius":24,"color":"#b88a2e","chapter":"第4800–4861章","realm":"天道平衡","faction":"万族共聚","summary":"周围十八城环拱的混沌核心星城，卷终「平衡即永恒」大战发生之地。","drillLayer":null}],"regions":[]},"tiankai":{"id":"tiankai","name":"天铠大陆","subtitle":"纵横数百上千亿里，五大区域与奥术师公会总脉","palette":"continent","bgStyle":"ink-continent","parent":"universe","breadcrumb":"天铠大陆","regions":[{"label":"北 极","x":0.49,"y":0.16,"rx":0.22,"ry":0.1,"color":"rgba(118, 152, 168, 0.24)"},{"label":"西 域","x":0.2,"y":0.48,"rx":0.16,"ry":0.2,"color":"rgba(179, 146, 98, 0.22)"},{"label":"中 原","x":0.49,"y":0.48,"rx":0.19,"ry":0.17,"color":"rgba(155, 165, 128, 0.22)"},{"label":"东 土","x":0.78,"y":0.49,"rx":0.17,"ry":0.23,"color":"rgba(56, 125, 108, 0.26)"},{"label":"南 蛮","x":0.49,"y":0.81,"rx":0.22,"ry":0.11,"color":"rgba(176, 96, 72, 0.22)"}],"edges":[{"from":"qinglong","to":"qingshuan","label":"统御疆域","style":"territory"},{"from":"qingshuan","to":"fentian","label":"南蛮来使","style":"route"},{"from":"central_hub","to":"aoshu_hq","label":"公会脉络","style":"guild"},{"from":"aoshu_hq","to":"qingshuan","label":"奥术分部","style":"guild"}],"nodes":[{"id":"qingshuan","name":"青玄皇朝","type":"dynasty","badge":"主角起点 · 可进入","x":0.81,"y":0.56,"radius":32,"color":"#2b7a69","chapter":"第0001–0800章","realm":"凝血境 → 玄尊/皇权","faction":"青帝 · 九大郡域","summary":"坐落东土一隅的强盛皇朝，下辖皇都郡与幕秦、冰封、离火、流炎、甘蒙、西疆、南枫、川桂八大郡域。可点击钻取查看九郡。","drillLayer":"qingshuan"},{"id":"qinglong","name":"青龙殿（东土主宰）","type":"sect","badge":"东土霸主","x":0.77,"y":0.34,"radius":28,"color":"#235f63","chapter":"东土主宰","realm":"圣人 / 化神","faction":"青龙殿","summary":"天铠大陆东土最庞大的霸主势力，青玄皇朝亦远逊其疆域体量。","drillLayer":null},{"id":"fentian","name":"焚天宗（南蛮霸主）","type":"sect","badge":"南蛮巨擘","x":0.5,"y":0.8,"radius":30,"color":"#b44a37","chapter":"南蛮巨无霸","realm":"圣人 / 化神","faction":"焚天宗","summary":"南蛮最强宗门，底蕴不亚于东土青龙殿，宗门圣女曾亲临青玄皇朝。","drillLayer":null},{"id":"central_hub","name":"中原古域","type":"region","badge":"大陆腹地","x":0.49,"y":0.47,"radius":26,"color":"#6d7d52","chapter":"五大区域之中","realm":"群雄逐鹿","faction":"万宗林立","summary":"天铠大陆五大区域之中枢腹地，万年前惊天浩劫曾令无数古宗于此覆灭。","drillLayer":null},{"id":"aoshu_hq","name":"奥术师公会总脉","type":"guild","badge":"遍布五域","x":0.62,"y":0.44,"radius":22,"color":"#b88a2e","chapter":"贯穿前期","realm":"一至高品奥术师","faction":"奥术师公会","summary":"几乎遍布整个天铠大陆的神秘强大组织，分布之广甚至超越东土主宰青龙殿，在断岩城等超级城池皆设分部。","drillLayer":null},{"id":"xiyu_node","name":"西域荒疆","type":"region","badge":"五域之西","x":0.21,"y":0.48,"radius":22,"color":"#9c7848","chapter":"原著提及","realm":"未知强域","faction":"西域诸势力","summary":"天铠大陆西方辽阔域土，保留于宏大地理版图待后续篇章拓展。","drillLayer":null},{"id":"beiji_node","name":"北极寒原","type":"region","badge":"五域之北","x":0.49,"y":0.17,"radius":22,"color":"#557f94","chapter":"原著提及","realm":"未知强域","faction":"北极诸势力","summary":"天铠大陆北端冰雪极境，原著五大区域之一。","drillLayer":null}]},"qingshuan":{"id":"qingshuan","name":"青玄皇朝 · 九郡","subtitle":"中央皇都郡尊居，八大郡域共迎九郡大战","palette":"dynasty","bgStyle":"jade-dynasty","parent":"tiankai","breadcrumb":"青玄皇朝","regions":[{"label":"皇朝疆域","x":0.5,"y":0.5,"rx":0.43,"ry":0.4,"color":"rgba(62, 118, 102, 0.14)"}],"edges":[{"from":"bingfeng","to":"huangdu","label":"九郡大战","style":"route"},{"from":"lihuo","to":"huangdu","label":"九郡大战","style":"route"},{"from":"muqin","to":"huangdu","label":"飞舟北上","style":"route"},{"from":"liuyan","to":"muqin","label":"比邻接壤","style":"border"},{"from":"liuyan","to":"huangdu","label":"九郡大战","style":"route"},{"from":"ganmeng","to":"huangdu","label":"","style":"territory"},{"from":"xijiang","to":"huangdu","label":"","style":"territory"},{"from":"nanfeng","to":"huangdu","label":"","style":"territory"},{"from":"chuangui","to":"huangdu","label":"","style":"territory"}],"nodes":[{"id":"huangdu","name":"皇都郡（皇城 · 金銮殿）","type":"capital","badge":"九郡之首","x":0.5,"y":0.47,"radius":34,"color":"#b8872c","chapter":"第0627章+","realm":"皇权核心","faction":"青帝 · 中央皇室","summary":"位于青玄皇朝中央，皇朝第一强者青帝坐镇皇城金銮殿，其他八郡皆以皇都郡马首是瞻，亦是九郡大战举办地。","drillLayer":null},{"id":"bingfeng","name":"冰封郡","type":"prefecture","badge":"顶强郡域","x":0.34,"y":0.2,"radius":24,"color":"#4f839c","chapter":"九郡大战","realm":"强郡","faction":"问傲雪","summary":"除皇都郡外最强大的郡域之一，青皇榜前列常客。","drillLayer":null},{"id":"lihuo","name":"离火郡","type":"prefecture","badge":"顶强郡域","x":0.68,"y":0.22,"radius":24,"color":"#b44a37","chapter":"九郡大战","realm":"强郡","faction":"烈云公子","summary":"与冰封郡并列的强盛郡域，曾多次于镇界大阵针对幕秦郡天才。","drillLayer":null},{"id":"muqin","name":"幕秦郡","type":"prefecture","badge":"东南起航 · 可进入","x":0.72,"y":0.72,"radius":32,"color":"#2b7a69","chapter":"第0001–0626章","realm":"凝血 → 玄尊","faction":"幕秦侯 · 吕侯爷","summary":"青玄皇朝东南郡域，下辖无数低/中/高级城池与断岩城等超级城池。主角从幕秦郡藤甲城起步，点击钻取查看详图。","drillLayer":"muqin"},{"id":"liuyan","name":"流炎郡","type":"prefecture","badge":"紧邻幕秦左侧","x":0.49,"y":0.79,"radius":22,"color":"#a8643c","chapter":"第0627章","realm":"中下郡域","faction":"流炎玄尊邱昌盛 · 邱少云","summary":"位于幕秦郡左侧并与其接壤，上一届九郡大战排名垫底，本次与幕秦郡结队共赴皇都。","drillLayer":null},{"id":"ganmeng","name":"甘蒙郡","type":"prefecture","badge":"九郡之一","x":0.21,"y":0.36,"radius":20,"color":"#5f7a66","chapter":"九郡大战","realm":"郡域","faction":"甘宁","summary":"青玄皇朝八大外郡之一，九郡大战参战郡域。","drillLayer":null},{"id":"xijiang","name":"西疆郡","type":"prefecture","badge":"九郡之一","x":0.18,"y":0.61,"radius":20,"color":"#8c744c","chapter":"九郡大战","realm":"郡域","faction":"西疆郡主","summary":"皇朝西境郡域，设有一座元气塔供郡内百强选拔。","drillLayer":null},{"id":"nanfeng","name":"南枫郡","type":"prefecture","badge":"九郡之一","x":0.3,"y":0.76,"radius":20,"color":"#9c5646","chapter":"九郡大战","realm":"郡域","faction":"刘一峰","summary":"青玄皇朝南侧郡域，九郡大战参战郡域之一。","drillLayer":null},{"id":"chuangui","name":"川桂郡","type":"prefecture","badge":"九郡之一","x":0.82,"y":0.44,"radius":20,"color":"#577e78","chapter":"九郡大战","realm":"郡域","faction":"邵杰天","summary":"青玄皇朝东偏南郡域，九郡大战参战郡域之一。","drillLayer":null}]},"muqin":{"id":"muqin","name":"幕秦郡域图","subtitle":"东南边陲至郡都枢纽 · 点击「藤甲城」或「湮灭森林」进入 2.5D 场景","palette":"prefecture","bgStyle":"muqin-scroll","parent":"qingshuan","breadcrumb":"幕秦郡","regions":[{"label":"湮灭森林荒境","x":0.16,"y":0.67,"rx":0.12,"ry":0.14,"color":"rgba(50, 92, 68, 0.28)"},{"label":"血色沼泽","x":0.65,"y":0.61,"rx":0.1,"ry":0.08,"color":"rgba(138, 62, 58, 0.20)"},{"label":"砂岩岛海域","x":0.83,"y":0.72,"rx":0.12,"ry":0.13,"color":"rgba(70, 122, 134, 0.22)"}],"edges":[{"from":"forest","to":"tengjia","label":"一日行程","style":"road","labelOffset":0.48},{"from":"tengjia","to":"duanyan","label":"数十万里 · 半月车程","style":"road","labelOffset":0.5},{"from":"tengjia","to":"muqin_cap","label":"乘风号飞舟","style":"airship","labelOffset":0.34},{"from":"duanyan","to":"anding","label":"","style":"road"},{"from":"duanyan","to":"yeyang","label":"奥术大典","style":"road","labelOffset":0.5},{"from":"duanyan","to":"blood_swamp","label":"","style":"danger"},{"from":"anding","to":"blood_swamp","label":"皇元池","style":"danger","labelOffset":0.48},{"from":"duanyan","to":"muqin_cap","label":"元气塔晋级","style":"route","labelOffset":0.54},{"from":"ouyang","to":"muqin_cap","label":"","style":"territory"},{"from":"qinghuo","to":"muqin_cap","label":"","style":"territory"},{"from":"sand_island","to":"muqin_cap","label":"飞升岛试炼","style":"route","labelOffset":0.52}],"nodes":[{"id":"tengjia","name":"藤甲城","type":"starter-city","badge":"2.5D 可探索","x":0.28,"y":0.72,"radius":28,"color":"#2b7a69","chapter":"第0001–0220章","realm":"凝血境 → 阳实境","faction":"城主府 · 卓/王/柳三大家族 · 仓木大师","summary":"幕秦郡偏远低级城池，卓文崛起之地。城内含正门城主府、中心神石广场、交易会所及三大家族院落与坊市。","sceneId":"tengjia-city"},{"id":"forest","name":"湮灭森林（血煞岩 · 天煞冥眼）","type":"dungeon","badge":"2.5D 可探索","x":0.14,"y":0.65,"radius":25,"color":"#4f6f46","chapter":"第0040–0180章","realm":"一级/二级元兽 · 远古洞府","faction":"佣兵联盟 · 柳家探宝队","summary":"距藤甲城一日行程的危险山林。外内围交界处为赤红「血煞岩」小山谷，深处绝地「天煞冥眼」藏有远古洞府。","sceneId":"annihilation-forest"},{"id":"duanyan","name":"断岩城","type":"super-city","badge":"2.5D 可探索","x":0.49,"y":0.56,"radius":26,"color":"#8e5f36","chapter":"第0220–0460章","realm":"阳实境 → 皇极境","faction":"奥术公会分部 · 玄宝阁 · 城主府 · 赵家","summary":"距藤甲城最近的超级城池（数十万里），最大势力为奥术公会分部，另设玄宝阁与灵咒塔。奥术大典在此举行。","sceneId":"duanyan-city"},{"id":"anding","name":"安定城","type":"super-city","badge":"超级城池","x":0.55,"y":0.41,"radius":18,"color":"#7b6c52","chapter":"第0260章+","realm":"超级城池","faction":"安定城奥术公会 · 苏阳","summary":"邻近断岩城的超级城池，与断岩城同时发现九极皇元池并派天才参加奥术大典。","drillLayer":null},{"id":"yeyang","name":"邺阳城","type":"super-city","badge":"超级城池","x":0.39,"y":0.4,"radius":18,"color":"#7b6c52","chapter":"第0260章+","realm":"超级城池","faction":"邺阳城奥术公会 · 周毅","summary":"与断岩城、安定城比肩的周边超级城池。","drillLayer":null},{"id":"blood_swamp","name":"血色沼泽 · 九极皇元池","type":"secret","badge":"2.5D 可探索","x":0.65,"y":0.62,"radius":20,"color":"#a84438","chapter":"第0301–0325章","realm":"皇极境机缘","faction":"断岩城与安定城争夺","summary":"断岩城附近数百里血红沼泽秘境，内蕴九轮皇极境三滴精血所化的九极皇元池，两城约定三局两胜争夺。","sceneId":"blood-swamp"},{"id":"muqin_cap","name":"幕秦郡郡都（元气塔）","type":"capital","badge":"郡域中枢","x":0.72,"y":0.23,"radius":30,"color":"#b8872c","chapter":"第0460–0626章","realm":"昭王 → 玄尊","faction":"幕秦侯府 · 吕侯爷 · 九郡主灵雎","summary":"幕秦郡首府，屹立皇朝九座「元气塔」之一。从藤甲城东北飞驰而来的「乘风号」龙头飞舟即隶属侯府。","drillLayer":null},{"id":"sand_island","name":"砂岩岛（飞升岛）","type":"secret","badge":"四大高级城","x":0.84,"y":0.72,"radius":22,"color":"#3d7a8a","chapter":"第0420章+","realm":"中高级城池试炼","faction":"九龙城 · 嘉峪城 · 雷宇城 · 青蛟城","summary":"聚集四大高级城池争夺中枢控制权的试炼之岛，藤甲城队伍曾于此突围。","drillLayer":null},{"id":"ouyang","name":"欧阳城","type":"city","badge":"郡内重城","x":0.56,"y":0.25,"radius":15,"color":"#647a6f","chapter":"第0350章+","realm":"高级/重城","faction":"欧阳家族（欧阳若离）","summary":"幕秦郡知名城池，与断岩城、郡都多有往来。","drillLayer":null},{"id":"qinghuo","name":"青火城","type":"city","badge":"郡内重城","x":0.84,"y":0.42,"radius":15,"color":"#945a46","chapter":"第0450章+","realm":"郡内重城","faction":"青火城势力","summary":"幕秦郡东部重城之一。","drillLayer":null}]}}},"tengjia-city":{"schemaVersion":"1.0","id":"tengjia-city","name":"藤甲城","subtitle":"青玄皇朝 · 东南幕秦郡 · 低级城池","width":44,"height":44,"tileWidth":64,"tileHeight":32,"theme":"city-spring","ambient":{"skyTint":"#e8f0e7","fogColor":"rgba(235, 240, 232, 0.22)","particle":"petal","airship":{"name":"乘风号","targetX":22,"targetY":19,"enabled":true}},"spawn":{"x":10,"y":15,"facing":"se"},"defaultTerrain":"grass","zones":[{"id":"zhuo-outer","name":"卓家外院","x":6,"y":13,"w":6,"h":5,"color":"rgba(47, 122, 109, 0.24)"},{"id":"zhuo-inner","name":"卓家内院 · 演武场","x":6,"y":7,"w":11,"h":6,"color":"rgba(47, 122, 109, 0.34)"},{"id":"zhuo-market","name":"卓家坊市","x":7,"y":19,"w":8,"h":5,"color":"rgba(184, 138, 46, 0.22)"},{"id":"shenshi-plaza","name":"神石广场","x":17,"y":17,"w":11,"h":10,"color":"rgba(210, 178, 96, 0.28)"},{"id":"trade-hall","name":"交易会所","x":29,"y":17,"w":8,"h":9,"color":"rgba(196, 118, 52, 0.25)"},{"id":"wang-estate","name":"王家大院","x":29,"y":7,"w":9,"h":8,"color":"rgba(168, 68, 56, 0.22)"},{"id":"wang-market","name":"王家坊市","x":29,"y":15,"w":7,"h":2,"color":"rgba(168, 98, 62, 0.22)"},{"id":"liu-estate","name":"柳家大院","x":7,"y":28,"w":10,"h":8,"color":"rgba(110, 96, 148, 0.20)"},{"id":"liu-market","name":"柳家坊市","x":10,"y":25,"w":6,"h":3,"color":"rgba(110, 96, 148, 0.18)"},{"id":"lord-manor","name":"城主府","x":18,"y":30,"w":9,"h":7,"color":"rgba(38, 96, 108, 0.28)"},{"id":"suburb-road","name":"西郊官道 · 往湮灭森林","x":0,"y":19,"w":5,"h":6,"color":"rgba(86, 122, 74, 0.26)"}],"terrainRects":[{"x":0,"y":0,"w":44,"h":44,"terrain":"grass","elev":0,"walkable":true},{"x":1,"y":1,"w":42,"h":2,"terrain":"water","elev":0,"walkable":false},{"x":1,"y":41,"w":42,"h":2,"terrain":"water","elev":0,"walkable":false},{"x":1,"y":1,"w":2,"h":42,"terrain":"water","elev":0,"walkable":false},{"x":41,"y":1,"w":2,"h":42,"terrain":"water","elev":0,"walkable":false},{"x":4,"y":4,"w":36,"h":36,"terrain":"dirt","elev":0,"walkable":true},{"x":5,"y":5,"w":34,"h":34,"terrain":"grass_city","elev":0,"walkable":true},{"x":21,"y":40,"w":3,"h":4,"terrain":"bridge","elev":0,"walkable":true},{"x":21,"y":0,"w":3,"h":4,"terrain":"bridge","elev":0,"walkable":true},{"x":0,"y":21,"w":5,"h":3,"terrain":"bridge","elev":0,"walkable":true},{"x":39,"y":21,"w":5,"h":3,"terrain":"bridge","elev":0,"walkable":true},{"x":4,"y":21,"w":36,"h":3,"terrain":"road","elev":0,"walkable":true},{"x":21,"y":4,"w":3,"h":36,"terrain":"road","elev":0,"walkable":true},{"x":12,"y":16,"w":24,"h":2,"terrain":"road","elev":0,"walkable":true},{"x":16,"y":27,"w":18,"h":2,"terrain":"road","elev":0,"walkable":true},{"x":28,"y":7,"w":1,"h":29,"terrain":"road","elev":0,"walkable":true},{"x":16,"y":7,"w":1,"h":30,"terrain":"road","elev":0,"walkable":true},{"x":17,"y":17,"w":11,"h":10,"terrain":"jade_stone","elev":1,"walkable":true},{"x":21,"y":23,"w":3,"h":3,"terrain":"arena","elev":1.35,"walkable":true},{"x":6,"y":7,"w":10,"h":10,"terrain":"courtyard","elev":0,"walkable":true},{"x":10,"y":11,"w":5,"h":4,"terrain":"flagstone","elev":0.4,"walkable":true},{"x":7,"y":19,"w":8,"h":5,"terrain":"market","elev":0,"walkable":true},{"x":29,"y":17,"w":8,"h":9,"terrain":"gold_stone","elev":0.5,"walkable":true},{"x":29,"y":7,"w":9,"h":8,"terrain":"courtyard_warm","elev":0,"walkable":true},{"x":29,"y":15,"w":7,"h":2,"terrain":"market","elev":0,"walkable":true},{"x":7,"y":28,"w":9,"h":8,"terrain":"courtyard_cool","elev":0,"walkable":true},{"x":10,"y":25,"w":6,"h":3,"terrain":"market","elev":0,"walkable":true},{"x":18,"y":30,"w":9,"h":7,"terrain":"jade_stone","elev":0.65,"walkable":true},{"x":20,"y":6,"w":2,"h":10,"terrain":"water","elev":0,"walkable":false},{"x":20,"y":11,"w":3,"h":2,"terrain":"bridge","elev":0,"walkable":true},{"x":25,"y":6,"w":3,"h":3,"terrain":"water","elev":0,"walkable":false},{"x":31,"y":31,"w":5,"h":4,"terrain":"water","elev":0,"walkable":false},{"x":32,"y":30,"w":1,"h":6,"terrain":"grass_city","elev":0,"walkable":true},{"x":32,"y":32,"w":2,"h":2,"terrain":"bridge","elev":0,"walkable":true}],"wallLoops":[{"x1":4,"y1":4,"x2":39,"y2":39,"gaps":[[21,39,3,1],[21,4,3,1],[4,21,1,3],[39,21,1,3]],"style":"city_wall"}],"courtyardWalls":[{"x1":6,"y1":7,"x2":15,"y2":17,"gaps":[[10,17,2,1],[15,13,1,2]]},{"x1":29,"y1":7,"x2":37,"y2":14,"gaps":[[32,14,2,1],[29,10,1,2]]},{"x1":7,"y1":28,"x2":15,"y2":35,"gaps":[[11,28,2,1],[15,31,1,2]]},{"x1":18,"y1":30,"x2":26,"y2":36,"gaps":[[21,30,3,1],[21,36,3,1]]}],"buildings":[{"id":"gate_south","name":"藤甲城正门","type":"gate","x":21,"y":39,"w":3,"h":1,"walkable":true,"color":"#8f3d32","landmarkId":"lm_south_gate"},{"id":"gate_west","name":"西门 · 城郊关口","type":"gate","x":4,"y":21,"w":1,"h":3,"walkable":true,"color":"#4f6b64","landmarkId":"lm_west_gate"},{"id":"gate_north","name":"北门","type":"gate","x":21,"y":4,"w":3,"h":1,"walkable":true,"color":"#4f6b64"},{"id":"gate_east","name":"东门","type":"gate","x":39,"y":21,"w":1,"h":3,"walkable":true,"color":"#4f6b64"},{"id":"tower_nw","name":"西北角楼","type":"watchtower","x":4,"y":4,"w":1,"h":1},{"id":"tower_ne","name":"东北角楼","type":"watchtower","x":39,"y":4,"w":1,"h":1},{"id":"tower_sw","name":"西南角楼","type":"watchtower","x":4,"y":39,"w":1,"h":1},{"id":"tower_se","name":"东南角楼","type":"watchtower","x":39,"y":39,"w":1,"h":1},{"id":"zhuo_attic","name":"卓文阁楼","type":"pavilion_old","x":8,"y":15,"w":1,"h":1,"landmarkId":"lm_zhuo_outer"},{"id":"zhuo_main","name":"卓家内院主殿","type":"hall_jade","x":9,"y":8,"w":3,"h":2,"landmarkId":"lm_zhuo_inner"},{"id":"zhuo_manual","name":"功法阁","type":"pagoda","x":14,"y":8,"w":2,"h":2,"levels":3,"roof":"#2d6f6a","landmarkId":"lm_gongfa"},{"id":"zhuo_qianlong","name":"潜龙阁","type":"pavilion","x":7,"y":10,"w":1,"h":2,"roof":"#3c7c72","landmarkId":"lm_qianlong"},{"id":"zhuo_ningxiang","name":"凝香阁","type":"pavilion","x":14,"y":12,"w":1,"h":1,"roof":"#b26d68","landmarkId":"lm_ningxiang"},{"id":"zhuo_bailian","name":"白莲阁","type":"pavilion","x":7,"y":13,"w":1,"h":1,"roof":"#7b8fa0"},{"id":"stele_soul","name":"觉魂碑","type":"stele_soul","x":12,"y":12,"w":1,"h":1,"landmarkId":"lm_juahun"},{"id":"stele_shenshi","name":"神石方碑","type":"monolith","x":22,"y":21,"w":1,"h":1,"landmarkId":"lm_shenshi"},{"id":"trade_main","name":"交易会所主楼","type":"guild_hall","x":32,"y":20,"w":3,"h":2,"levels":2,"roof":"#b8872c","landmarkId":"lm_trade_hall"},{"id":"trade_wing","name":"奥术炼器坊","type":"pavilion","x":35,"y":23,"w":2,"h":1,"roof":"#a85f32"},{"id":"wang_main","name":"王家主殿","type":"hall_cinnabar","x":32,"y":9,"w":3,"h":2,"landmarkId":"lm_wang"},{"id":"wang_side","name":"王家武堂","type":"pavilion","x":36,"y":11,"w":1,"h":2,"roof":"#964638"},{"id":"liu_main","name":"柳家主殿","type":"hall_slate","x":10,"y":32,"w":3,"h":2,"landmarkId":"lm_liu"},{"id":"liu_side","name":"柳家议事厅","type":"pavilion","x":14,"y":30,"w":1,"h":2,"roof":"#585f78"},{"id":"lord_main","name":"城主府大殿","type":"palace","x":21,"y":33,"w":4,"h":2,"levels":2,"roof":"#28606d","landmarkId":"lm_lord"},{"id":"inn_house","name":"迎客酒楼","type":"pavilion","x":34,"y":29,"w":2,"h":1,"roof":"#8e5f36"},{"id":"dock_sign","name":"东北飞舟航标","type":"beacon","x":37,"y":5,"w":1,"h":1,"landmarkId":"lm_airship_route"},{"id":"cauldron_1","name":"青铜灵鼎","type":"cauldron","x":18,"y":18,"w":1,"h":1},{"id":"cauldron_2","name":"青铜灵鼎","type":"cauldron","x":26,"y":18,"w":1,"h":1},{"id":"cauldron_3","name":"青铜灵鼎","type":"cauldron","x":18,"y":25,"w":1,"h":1},{"id":"cauldron_4","name":"青铜灵鼎","type":"cauldron","x":26,"y":25,"w":1,"h":1},{"id":"stall_z1","name":"卓家坊市摊","type":"stall","x":8,"y":20,"w":1,"h":1,"roof":"#2f7a6d"},{"id":"stall_z2","name":"卓家坊市摊","type":"stall","x":11,"y":20,"w":1,"h":1,"roof":"#c48d36"},{"id":"stall_z3","name":"卓家坊市摊","type":"stall","x":13,"y":22,"w":1,"h":1,"roof":"#2f7a6d"},{"id":"stall_z4","name":"卓家坊市摊","type":"stall","x":9,"y":22,"w":1,"h":1,"roof":"#9e4d3e"},{"id":"stall_w1","name":"王家坊市摊","type":"stall","x":30,"y":15,"w":1,"h":1,"roof":"#a84438"},{"id":"stall_w2","name":"王家坊市摊","type":"stall","x":33,"y":15,"w":1,"h":1,"roof":"#c48d36"},{"id":"stall_t1","name":"珍宝商棚","type":"stall","x":30,"y":19,"w":1,"h":1,"roof":"#b8872c"},{"id":"stall_t2","name":"元晶商棚","type":"stall","x":30,"y":23,"w":1,"h":1,"roof":"#2f7a6d"},{"id":"stall_l1","name":"柳家坊市摊","type":"stall","x":11,"y":26,"w":1,"h":1,"roof":"#585f78"},{"id":"stall_l2","name":"柳家坊市摊","type":"stall","x":14,"y":26,"w":1,"h":1,"roof":"#7a638e"}],"trees":[{"x":6,"y":6,"kind":"pine"},{"x":18,"y":6,"kind":"willow"},{"x":19,"y":10,"kind":"willow"},{"x":23,"y":7,"kind":"peach"},{"x":24,"y":13,"kind":"peach"},{"x":26,"y":10,"kind":"pine"},{"x":11,"y":15,"kind":"peach"},{"x":13,"y":14,"kind":"peach"},{"x":6,"y":18,"kind":"maple"},{"x":19,"y":28,"kind":"pine"},{"x":25,"y":28,"kind":"pine"},{"x":30,"y":30,"kind":"willow"},{"x":36,"y":32,"kind":"peach"},{"x":35,"y":36,"kind":"maple"},{"x":30,"y":36,"kind":"pine"},{"x":6,"y":36,"kind":"maple"},{"x":18,"y":37,"kind":"pine"},{"x":27,"y":37,"kind":"pine"},{"x":37,"y":18,"kind":"maple"},{"x":37,"y":26,"kind":"peach"},{"x":2,"y":19,"kind":"pine"},{"x":2,"y":25,"kind":"pine"},{"x":0,"y":18,"kind":"pine"},{"x":0,"y":26,"kind":"maple"},{"x":26,"y":5,"kind":"willow"},{"x":32,"y":5,"kind":"maple"},{"x":8,"y":5,"kind":"pine"},{"x":13,"y":5,"kind":"peach"},{"x":5,"y":29,"kind":"pine"},{"x":5,"y":34,"kind":"maple"},{"x":1,"y":43,"kind":"pine"},{"x":10,"y":43,"kind":"peach"},{"x":30,"y":43,"kind":"maple"},{"x":38,"y":43,"kind":"pine"},{"x":38,"y":0,"kind":"pine"},{"x":10,"y":0,"kind":"maple"}],"npcs":[{"id":"npc_zxd","name":"卓向鼎","title":"卓家家主","x":10,"y":10,"color":"#2b6f63","landmarkId":"lm_zhuo_inner"},{"id":"npc_zdt","name":"卓鼎天","title":"大长老","x":12,"y":10,"color":"#4f5f63","landmarkId":"lm_zhuo_inner"},{"id":"npc_zxe","name":"卓香儿","title":"核心弟子","x":13,"y":13,"color":"#c26c72","landmarkId":"lm_juahun"},{"id":"npc_cm","name":"仓木大师","title":"三品奥术师","x":31,"y":21,"color":"#b8872c","landmarkId":"lm_trade_hall"},{"id":"npc_gyt","name":"古越天","title":"藤甲城城主","x":22,"y":34,"color":"#265d6e","landmarkId":"lm_lord"},{"id":"npc_gx","name":"古心","title":"城主府第一高手","x":24,"y":31,"color":"#3d4f58","landmarkId":"lm_lord"},{"id":"npc_wyx","name":"王元兴","title":"王家家主","x":33,"y":11,"color":"#9f3f35","landmarkId":"lm_wang"},{"id":"npc_lc","name":"柳城","title":"柳家家主","x":12,"y":31,"color":"#585578","landmarkId":"lm_liu"},{"id":"npc_lj","name":"灵雎","title":"幕秦侯府九郡主","x":22,"y":19,"color":"#b47b35","landmarkId":"lm_shenshi"},{"id":"npc_guard_s1","name":"城门护卫","title":"城主府卫队","x":20,"y":38,"color":"#4f6268"},{"id":"npc_guard_s2","name":"城门护卫","title":"城主府卫队","x":24,"y":38,"color":"#4f6268"}],"portals":[{"id":"portal_to_forest","name":"往湮灭森林","x":2,"y":22,"radius":1.6,"targetScene":"annihilation-forest","targetSpawn":{"x":5,"y":32},"color":"#4e8a62","description":"出藤甲城西门，经百里荒郊官道，一日行程即抵湮灭森林外围与血煞岩。"},{"id":"portal_macro_airship","name":"乘风号航线 · 幕秦郡图","x":22,"y":18,"radius":1.5,"openMacroLayer":"muqin","color":"#c99636","description":"登临幕秦侯府龙头飞舟「乘风号」，俯瞰幕秦郡全境，遥望断岩城与郡都元气塔。"}],"landmarks":[{"id":"lm_zhuo_outer","name":"卓家外院 · 破旧阁楼","category":"起点","chapter":"第0001章","faction":"卓家（外院）","npcs":["卓文"],"x":9,"y":15,"action":null,"desc":"卓文穿越醒来、发现残破玉鼎并觉醒诡异「玉鼎铠魂」之处，亦是本原型出生点。自此以凝血境起步，一步步逆天改命。"},{"id":"lm_juahun","name":"演武场 · 觉魂碑","category":"核心交互","chapter":"第0008–0013章","faction":"卓家","npcs":["卓文","卓香儿","卓悲天"],"x":12,"y":12,"action":"awaken_stele","actionLabel":"触碰觉魂碑测试铠魂","desc":"演武场中央屹立的古老石碑，卓家子弟觉醒第八魂「铠魂」的必经之地。原著中卓文三生铠魂爆发异象，竟令觉魂碑轰然碎裂！"},{"id":"lm_zhuo_inner","name":"卓家内院主殿","category":"家族","chapter":"第0004–0120章","faction":"卓家","npcs":["卓向鼎","卓鼎天","卓悲天"],"x":10,"y":9,"action":null,"desc":"卓家家主卓向鼎与长老们议事之所。自顶层远望，可直接凝视不远处的藤甲城中心神石广场。"},{"id":"lm_gongfa","name":"功法阁","category":"建筑","chapter":"第0005–0030章","faction":"卓家","npcs":["守阁长老"],"x":14,"y":9,"action":null,"desc":"卓家收藏武技与铠技典籍的三层重檐阁楼，外院与内院弟子突破后皆来此择选功法。"},{"id":"lm_qianlong","name":"潜龙阁","category":"建筑","chapter":"第0006–0045章","faction":"卓家","npcs":["卓天"],"x":7,"y":11,"action":null,"desc":"卓家外院三大阁之一，人才辈出。此外院中尚有凝香阁、白莲阁、卧龙阁、黑龙阁等分阁。"},{"id":"lm_ningxiang","name":"凝香阁","category":"建筑","chapter":"第0003–0025章","faction":"卓家","npcs":["女弟子"],"x":14,"y":12,"action":null,"desc":"卓家外院三大阁之一，清雅幽静，环植桃树。"},{"id":"lm_shenshi","name":"神石广场 · 生死斗擂台","category":"核心地标","chapter":"第0050–0180章","faction":"城主府托管","npcs":["灵雎（九郡主）","三大家族"],"x":22,"y":21,"action":"call_airship","actionLabel":"召唤乘风号降临广场","desc":"藤甲城最宏伟的中心建筑。五年一度「坊市之争」在此举办；幕秦侯府九郡主灵雎驾乘龙头飞舟「乘风号」亦降落于此。"},{"id":"lm_trade_hall","name":"交易会所（仓木大师）","category":"商业","chapter":"第0025–0150章","faction":"奥术师分会背景","npcs":["仓木大师（三品奥术师）"],"x":32,"y":21,"action":null,"desc":"整个藤甲城最豪华繁华的地段，内部商铺林立、元晶汇聚，由三品奥术师仓木大师掌管，利润更胜坊市。"},{"id":"lm_lord","name":"城主府","category":"势力","chapter":"第0070–0210章","faction":"城主府（第一势力）","npcs":["古越天","古尚","古心"],"x":22,"y":33,"action":null,"desc":"原文明载「城主府位于藤甲城的正门所在处」。守卫森严、高手云集，平时不插手三大家族坊市纷争。"},{"id":"lm_wang","name":"王家大院与坊市","category":"家族","chapter":"第0040–0140章","faction":"王家","npcs":["王元兴","王猛"],"x":33,"y":10,"action":null,"desc":"藤甲城三大家族之一，曾暗联合柳家企图在城主与仓木离城之际吞并卓家。"},{"id":"lm_liu","name":"柳家大院与坊市","category":"家族","chapter":"第0040–0180章","faction":"柳家","npcs":["柳城","柳继武","柳继天"],"x":12,"y":31,"action":null,"desc":"藤甲城三大家族之一，曾联合佣兵联盟闯入湮灭森林血煞岩夺取奇宝。"},{"id":"lm_west_gate","name":"西门 · 通往城郊与湮灭森林","category":"传送","chapter":"第0040章+","faction":"城郊官道","npcs":["行旅佣兵"],"x":4,"y":22,"action":"enter_forest","actionLabel":"前往湮灭森林（2.5D）","desc":"出城西行百里为无人荒郊，继续前行一日行程即可抵达妖兽纵横的「湮灭森林」。"},{"id":"lm_south_gate","name":"藤甲城正门","category":"城门","chapter":"藤甲城","faction":"城主府守备","npcs":["城门卫队"],"x":22,"y":39,"action":null,"desc":"朱漆巍峨正门，外跨碧水护城河拱桥，内接城主府前坪。"},{"id":"lm_airship_route","name":"东北飞舟航向 · 幕秦郡都","category":"宏观航线","chapter":"第0120–0460章","faction":"幕秦侯府","npcs":["乘风号船队"],"x":37,"y":5,"action":"open_muqin","actionLabel":"查看幕秦郡域图","desc":"幕秦侯府「乘风号」自藤甲城东北万里高空飞驰而至。往断岩城需数十万里马车半月行程，往郡都则需高阶飞舟。"}]},"annihilation-forest":{"schemaVersion":"1.0","id":"annihilation-forest","name":"湮灭森林 · 血煞岩 · 天煞冥眼","subtitle":"距藤甲城一日行程 · 外围秘境至深处绝地","width":38,"height":38,"tileWidth":64,"tileHeight":32,"theme":"forest-mystic","ambient":{"skyTint":"#dce5dd","fogColor":"rgba(72, 92, 82, 0.24)","particle":"spore","airship":{"enabled":false}},"spawn":{"x":6,"y":31,"facing":"ne"},"defaultTerrain":"forest_floor","zones":[{"id":"suburb_entry","name":"城郊百里荒地入口","x":2,"y":29,"w":8,"h":7,"color":"rgba(138, 126, 94, 0.24)"},{"id":"outer_woods","name":"湮灭森林外围（一二级元兽）","x":5,"y":15,"w":15,"h":15,"color":"rgba(56, 108, 72, 0.25)"},{"id":"blood_rock","name":"血煞岩小山谷","x":14,"y":15,"w":10,"h":9,"color":"rgba(168, 62, 52, 0.30)"},{"id":"inner_cliff","name":"内围古藤峭壁","x":18,"y":5,"w":17,"h":14,"color":"rgba(62, 74, 86, 0.26)"},{"id":"tiansha_eye","name":"天煞冥眼 · 远古洞府","x":24,"y":4,"w":11,"h":10,"color":"rgba(104, 58, 118, 0.30)"}],"terrainRects":[{"x":0,"y":0,"w":38,"h":38,"terrain":"forest_floor","elev":0,"walkable":true},{"x":0,"y":0,"w":38,"h":2,"terrain":"cliff","elev":1.6,"walkable":false},{"x":0,"y":0,"w":2,"h":38,"terrain":"cliff","elev":1.4,"walkable":false},{"x":36,"y":0,"w":2,"h":38,"terrain":"cliff","elev":1.5,"walkable":false},{"x":0,"y":36,"w":38,"h":2,"terrain":"cliff","elev":1,"walkable":false},{"x":2,"y":29,"w":8,"h":7,"terrain":"dirt","elev":0,"walkable":true},{"x":8,"y":27,"w":3,"h":4,"terrain":"trail","elev":0,"walkable":true},{"x":10,"y":24,"w":3,"h":4,"terrain":"trail","elev":0,"walkable":true},{"x":12,"y":21,"w":3,"h":4,"terrain":"trail","elev":0,"walkable":true},{"x":2,"y":20,"w":12,"h":2,"terrain":"water","elev":0,"walkable":false},{"x":11,"y":19,"w":2,"h":4,"terrain":"bridge","elev":0,"walkable":true},{"x":13,"y":22,"w":2,"h":6,"terrain":"water","elev":0,"walkable":false},{"x":12,"y":25,"w":4,"h":2,"terrain":"bridge","elev":0,"walkable":true},{"x":14,"y":15,"w":10,"h":9,"terrain":"crimson_rock","elev":0.55,"walkable":true},{"x":16,"y":17,"w":6,"h":5,"terrain":"dirt","elev":0.55,"walkable":true},{"x":22,"y":14,"w":3,"h":3,"terrain":"trail","elev":0.9,"walkable":true},{"x":20,"y":4,"w":16,"h":11,"terrain":"dark_stone","elev":1.25,"walkable":true},{"x":24,"y":12,"w":3,"h":3,"terrain":"jade_stone","elev":1.25,"walkable":true},{"x":25,"y":5,"w":9,"h":8,"terrain":"abyss_ring","elev":1.5,"walkable":true}],"wallLoops":[],"courtyardWalls":[],"buildings":[{"id":"road_marker_tj","name":"藤甲城官道路碑","type":"beacon","x":4,"y":33,"w":1,"h":1,"landmarkId":"lm_back_city"},{"id":"blood_rock_left","name":"血煞巨岩（左）","type":"blood_rock","x":14,"y":20,"w":1,"h":1,"landmarkId":"lm_blood_rock"},{"id":"blood_rock_right","name":"血煞巨岩（右）","type":"blood_rock","x":18,"y":22,"w":1,"h":1,"landmarkId":"lm_blood_rock"},{"id":"blood_rock_back","name":"血煞岩壁","type":"blood_rock","x":15,"y":16,"w":2,"h":1},{"id":"camp_fire","name":"佣兵营地篝火","type":"campfire","x":19,"y":19,"w":1,"h":1,"landmarkId":"lm_camp"},{"id":"treasure_box","name":"奇宝玉匣","type":"chest","x":20,"y":17,"w":1,"h":1,"landmarkId":"lm_blood_rock"},{"id":"pillar_1","name":"远古断柱","type":"ruin_pillar","x":26,"y":6,"w":1,"h":1},{"id":"pillar_2","name":"远古断柱","type":"ruin_pillar","x":32,"y":6,"w":1,"h":1},{"id":"pillar_3","name":"远古断柱","type":"ruin_pillar","x":26,"y":11,"w":1,"h":1},{"id":"pillar_4","name":"远古断柱","type":"ruin_pillar","x":32,"y":11,"w":1,"h":1},{"id":"tiansha_vortex","name":"天煞冥眼","type":"vortex","x":29,"y":9,"w":2,"h":2,"walkable":true,"landmarkId":"lm_tiansha"},{"id":"beast_den","name":"元兽啸石","type":"ruin_pillar","x":8,"y":16,"w":1,"h":1,"landmarkId":"lm_outer"},{"id":"ancient_gate","name":"远古洞府残门","type":"monolith","x":29,"y":5,"w":1,"h":1,"landmarkId":"lm_tiansha"}],"trees":[{"x":4,"y":26,"kind":"pine"},{"x":6,"y":24,"kind":"dark_pine"},{"x":3,"y":24,"kind":"pine"},{"x":5,"y":18,"kind":"dark_pine"},{"x":7,"y":14,"kind":"pine"},{"x":9,"y":12,"kind":"dark_pine"},{"x":4,"y":12,"kind":"dark_pine"},{"x":11,"y":10,"kind":"dark_pine"},{"x":6,"y":8,"kind":"pine"},{"x":14,"y":9,"kind":"maple"},{"x":17,"y":11,"kind":"dark_pine"},{"x":18,"y":7,"kind":"dark_pine"},{"x":11,"y":31,"kind":"pine"},{"x":14,"y":32,"kind":"dark_pine"},{"x":18,"y":31,"kind":"pine"},{"x":20,"y":28,"kind":"maple"},{"x":23,"y":30,"kind":"dark_pine"},{"x":26,"y":26,"kind":"dark_pine"},{"x":28,"y":22,"kind":"pine"},{"x":31,"y":24,"kind":"dark_pine"},{"x":33,"y":19,"kind":"dark_pine"},{"x":26,"y":18,"kind":"maple"},{"x":29,"y":17,"kind":"dark_pine"},{"x":33,"y":28,"kind":"pine"},{"x":15,"y":6,"kind":"pine"},{"x":12,"y":5,"kind":"dark_pine"},{"x":7,"y":4,"kind":"dark_pine"},{"x":4,"y":6,"kind":"dark_pine"},{"x":22,"y":23,"kind":"maple"},{"x":16,"y":26,"kind":"pine"},{"x":24,"y":34,"kind":"dark_pine"},{"x":30,"y":33,"kind":"pine"}],"npcs":[{"id":"npc_ljw","name":"柳继武","title":"柳家探宝队","x":18,"y":18,"color":"#64587e","landmarkId":"lm_camp"},{"id":"npc_merc","name":"佣兵首领","title":"佣兵联盟","x":20,"y":20,"color":"#7b5336","landmarkId":"lm_camp"},{"id":"npc_wolf","name":"一级元兽影","title":"外围妖兽","x":9,"y":18,"color":"#944038","landmarkId":"lm_outer"},{"id":"npc_ljt","name":"柳继天","title":"绝地宿敌","x":27,"y":9,"color":"#583d6a","landmarkId":"lm_tiansha"}],"portals":[{"id":"portal_back_tengjia","name":"返回藤甲城","x":4,"y":32,"radius":1.6,"targetScene":"tengjia-city","targetSpawn":{"x":6,"y":22},"color":"#2f7a6d","description":"沿百里荒郊官道折返藤甲城西门。"},{"id":"portal_macro_map","name":"幕秦郡域图","x":29,"y":9,"radius":1.5,"openMacroLayer":"muqin","color":"#9e5cb8","description":"从远古洞府上空神识放远，切回幕秦郡宏观舆图。"}],"landmarks":[{"id":"lm_back_city","name":"城郊百里官道 · 回藤甲城","category":"传送","chapter":"第0040章","faction":"官道","npcs":["佣兵行客"],"x":4,"y":32,"action":"enter_city","actionLabel":"返回藤甲城（2.5D）","desc":"藤甲城与湮灭森林相距一日行程，途经无人荒地。点击即可无缝传回藤甲城西门。"},{"id":"lm_outer","name":"湮灭森林外围","category":"险地","chapter":"第0040–0065章","faction":"无主妖林","npcs":["一级/二级元兽"],"x":8,"y":17,"action":null,"desc":"苍翠茂密的妖兽丛林，一级元兽遍布、间有二级元兽出没，藤甲城年轻武者与佣兵常在此历练采集元核兽皮。"},{"id":"lm_blood_rock","name":"血煞岩（奇宝小山谷）","category":"核心交互","chapter":"第0050–0075章","faction":"柳家与佣兵联盟","npcs":["柳继武","佣兵联盟"],"x":18,"y":20,"action":"loot_blood_rock","actionLabel":"勘探血煞岩奇宝","desc":"位于湮灭森林外围与内围交界处的小山谷，入口耸立一块醒目的血色岩石。原著中柳家联合佣兵联盟在此围猎奇宝。"},{"id":"lm_camp","name":"柳家与佣兵联盟营地","category":"事件","chapter":"第0055章","faction":"柳家 · 佣兵联盟","npcs":["柳继武","佣兵首领"],"x":19,"y":19,"action":null,"desc":"因血煞岩元兽数量众多、二级元兽夹杂，柳家特意联合佣兵联盟在此扎营突入。"},{"id":"lm_tiansha","name":"天煞冥眼 · 远古洞府","category":"绝地秘境","chapter":"第0140–0185章","faction":"万年前远古遗迹","npcs":["柳继天"],"x":29,"y":9,"action":"activate_tiansha","actionLabel":"探查天煞冥眼与远古洞府","desc":"湮灭森林深处绝地，幽紫旋涡深处竟封存着万年前圣人乃至化神境强者留下的「远古洞府」，曾现世三件中级灵宝，惊动幕秦郡都！"}]},"duanyan-city":{"schemaVersion":"1.0","id":"duanyan-city","name":"断岩城","subtitle":"幕秦郡超级城池 · 奥术公会分部与玄宝阁所在","width":48,"height":48,"tileWidth":64,"tileHeight":32,"theme":"city-autumn","ambient":{"skyTint":"#ebe6da","fogColor":"rgba(232, 224, 206, 0.22)","particle":"leaf","airship":{"name":"奥术飞舟","targetX":24,"targetY":16,"enabled":true}},"spawn":{"x":10,"y":35,"facing":"ne"},"defaultTerrain":"grass","zones":[{"id":"arcane-plaza","name":"奥术大典广场","x":17,"y":14,"w":14,"h":11,"color":"rgba(184, 134, 42, 0.28)"},{"id":"arcane-guild","name":"奥术公会分部","x":18,"y":6,"w":12,"h":8,"color":"rgba(196, 146, 48, 0.30)"},{"id":"spell-tower","name":"灵咒塔禁区","x":31,"y":7,"w":9,"h":9,"color":"rgba(62, 118, 128, 0.28)"},{"id":"xuanbao-pavilion","name":"玄宝阁商业街","x":30,"y":19,"w":11,"h":9,"color":"rgba(196, 112, 46, 0.26)"},{"id":"zhao-estate","name":"赵家大院（四大家族）","x":6,"y":7,"w":10,"h":10,"color":"rgba(168, 68, 56, 0.24)"},{"id":"lin-estate","name":"林家大院（四大家族）","x":6,"y":20,"w":9,"h":9,"color":"rgba(72, 108, 98, 0.22)"},{"id":"cangmu-manor","name":"仓木大师宅邸","x":6,"y":31,"w":9,"h":8,"color":"rgba(180, 142, 72, 0.26)"},{"id":"lord-manor","name":"断岩城城主府","x":19,"y":31,"w":11,"h":9,"color":"rgba(38, 96, 108, 0.28)"},{"id":"east-road","name":"东门 · 往血色沼泽","x":42,"y":21,"w":6,"h":6,"color":"rgba(148, 56, 52, 0.24)"}],"terrainRects":[{"x":0,"y":0,"w":48,"h":48,"terrain":"grass","elev":0,"walkable":true},{"x":1,"y":1,"w":46,"h":2,"terrain":"water","elev":0,"walkable":false},{"x":1,"y":45,"w":46,"h":2,"terrain":"water","elev":0,"walkable":false},{"x":1,"y":1,"w":2,"h":46,"terrain":"water","elev":0,"walkable":false},{"x":45,"y":1,"w":2,"h":46,"terrain":"water","elev":0,"walkable":false},{"x":4,"y":4,"w":40,"h":40,"terrain":"dirt","elev":0,"walkable":true},{"x":5,"y":5,"w":38,"h":38,"terrain":"grass_city","elev":0,"walkable":true},{"x":22,"y":44,"w":4,"h":4,"terrain":"bridge","elev":0,"walkable":true},{"x":22,"y":0,"w":4,"h":4,"terrain":"bridge","elev":0,"walkable":true},{"x":0,"y":22,"w":5,"h":4,"terrain":"bridge","elev":0,"walkable":true},{"x":43,"y":22,"w":5,"h":4,"terrain":"bridge","elev":0,"walkable":true},{"x":4,"y":22,"w":40,"h":4,"terrain":"road","elev":0,"walkable":true},{"x":22,"y":4,"w":4,"h":40,"terrain":"road","elev":0,"walkable":true},{"x":6,"y":17,"w":36,"h":2,"terrain":"road","elev":0,"walkable":true},{"x":6,"y":29,"w":36,"h":2,"terrain":"road","elev":0,"walkable":true},{"x":16,"y":6,"w":2,"h":35,"terrain":"road","elev":0,"walkable":true},{"x":29,"y":6,"w":2,"h":35,"terrain":"road","elev":0,"walkable":true},{"x":18,"y":14,"w":11,"h":11,"terrain":"gold_stone","elev":0.9,"walkable":true},{"x":22,"y":18,"w":4,"h":4,"terrain":"arena","elev":1.25,"walkable":true},{"x":18,"y":6,"w":11,"h":8,"terrain":"jade_stone","elev":1,"walkable":true},{"x":31,"y":7,"w":9,"h":9,"terrain":"dark_stone","elev":1.2,"walkable":true},{"x":33,"y":9,"w":5,"h":5,"terrain":"jade_stone","elev":1.5,"walkable":true},{"x":31,"y":19,"w":10,"h":9,"terrain":"gold_stone","elev":0.5,"walkable":true},{"x":6,"y":7,"w":9,"h":9,"terrain":"courtyard_warm","elev":0,"walkable":true},{"x":6,"y":20,"w":9,"h":8,"terrain":"courtyard","elev":0,"walkable":true},{"x":6,"y":31,"w":9,"h":8,"terrain":"courtyard_warm","elev":0.35,"walkable":true},{"x":19,"y":31,"w":9,"h":9,"terrain":"jade_stone","elev":0.7,"walkable":true},{"x":34,"y":32,"w":6,"h":5,"terrain":"water","elev":0,"walkable":false},{"x":36,"y":31,"w":2,"h":7,"terrain":"bridge","elev":0,"walkable":true}],"wallLoops":[{"x1":4,"y1":4,"x2":43,"y2":43,"gaps":[[22,43,4,1],[22,4,4,1],[4,22,1,4],[43,22,1,4]],"style":"city_wall"}],"courtyardWalls":[{"x1":6,"y1":7,"x2":14,"y2":15,"gaps":[[10,15,2,1],[14,11,1,2]]},{"x1":6,"y1":20,"x2":14,"y2":27,"gaps":[[10,27,2,1],[14,23,1,2]]},{"x1":6,"y1":31,"x2":14,"y2":38,"gaps":[[10,31,2,1],[14,34,1,2]]},{"x1":19,"y1":31,"x2":27,"y2":39,"gaps":[[22,31,3,1],[22,39,3,1]]}],"buildings":[{"id":"dy_gate_south","name":"断岩城南门","type":"gate","x":22,"y":43,"w":4,"h":1,"walkable":true,"color":"#8e5f36"},{"id":"dy_gate_north","name":"断岩城北门","type":"gate","x":22,"y":4,"w":4,"h":1,"walkable":true,"color":"#556468"},{"id":"dy_gate_west","name":"西门 · 往藤甲城","type":"gate","x":4,"y":22,"w":1,"h":4,"walkable":true,"color":"#2f7a6d","landmarkId":"lm_dy_to_tj"},{"id":"dy_gate_east","name":"东门 · 往血色沼泽","type":"gate","x":43,"y":22,"w":1,"h":4,"walkable":true,"color":"#8f342d","landmarkId":"lm_dy_to_swamp"},{"id":"dy_tw_nw","name":"西北角楼","type":"watchtower","x":4,"y":4,"w":1,"h":1},{"id":"dy_tw_ne","name":"东北角楼","type":"watchtower","x":43,"y":4,"w":1,"h":1},{"id":"dy_tw_sw","name":"西南角楼","type":"watchtower","x":4,"y":43,"w":1,"h":1},{"id":"dy_tw_se","name":"东南角楼","type":"watchtower","x":43,"y":43,"w":1,"h":1},{"id":"guild_hq","name":"奥术公会分部主殿","type":"guild_hall","x":22,"y":7,"w":4,"h":2,"levels":2,"roof":"#b8872c","landmarkId":"lm_dy_guild"},{"id":"guild_side_l","name":"奥术注册堂","type":"pavilion","x":19,"y":9,"w":1,"h":2,"roof":"#9e7428"},{"id":"guild_side_r","name":"元阵研习阁","type":"pavilion","x":27,"y":9,"w":1,"h":2,"roof":"#9e7428"},{"id":"spell_tower_main","name":"灵咒塔（九层精神宝塔）","type":"spell_tower","x":35,"y":11,"w":2,"h":2,"levels":4,"roof":"#2d6f7a","landmarkId":"lm_spell_tower"},{"id":"xuanbao_main","name":"玄宝阁总楼","type":"guild_hall","x":35,"y":21,"w":3,"h":2,"levels":2,"roof":"#a8522e","landmarkId":"lm_xuanbao"},{"id":"xuanbao_puppet","name":"傀儡炼材坊","type":"pavilion","x":38,"y":25,"w":2,"h":1,"roof":"#8f4a2d"},{"id":"xb_stall_1","name":"灵晶铺","type":"stall","x":32,"y":20,"w":1,"h":1,"roof":"#b8872c"},{"id":"xb_stall_2","name":"元阵铺","type":"stall","x":32,"y":24,"w":1,"h":1,"roof":"#2d6f7a"},{"id":"xb_stall_3","name":"皇元丹铺","type":"stall","x":35,"y":26,"w":1,"h":1,"roof":"#9f3f35"},{"id":"zhao_main","name":"赵家主殿","type":"hall_cinnabar","x":9,"y":9,"w":3,"h":2,"landmarkId":"lm_zhao"},{"id":"zhao_hall","name":"赵家演武堂","type":"pavilion","x":12,"y":12,"w":1,"h":2,"roof":"#8e3a30"},{"id":"lin_main","name":"林家主殿","type":"hall_jade","x":9,"y":22,"w":3,"h":2,"landmarkId":"lm_lin"},{"id":"cangmu_house","name":"仓木豪宅楼阁","type":"pavilion","x":8,"y":34,"w":2,"h":2,"roof":"#a67d34","landmarkId":"lm_cangmu"},{"id":"dy_lord_main","name":"断岩城主府大殿","type":"palace","x":22,"y":34,"w":4,"h":2,"levels":2,"roof":"#245c6b","landmarkId":"lm_dy_lord"},{"id":"dy_cauldron_1","name":"奥术青铜鼎","type":"cauldron","x":19,"y":15,"w":1,"h":1},{"id":"dy_cauldron_2","name":"奥术青铜鼎","type":"cauldron","x":27,"y":15,"w":1,"h":1},{"id":"dy_cauldron_3","name":"奥术青铜鼎","type":"cauldron","x":19,"y":23,"w":1,"h":1},{"id":"dy_cauldron_4","name":"奥术青铜鼎","type":"cauldron","x":27,"y":23,"w":1,"h":1},{"id":"dy_stele","name":"大典演武碑","type":"monolith","x":23,"y":19,"w":1,"h":1,"landmarkId":"lm_arcane_plaza"},{"id":"dy_beacon_ne","name":"郡都航标","type":"beacon","x":41,"y":6,"w":1,"h":1,"landmarkId":"lm_dy_macro"}],"trees":[{"x":6,"y":5,"kind":"maple"},{"x":15,"y":5,"kind":"maple"},{"x":30,"y":5,"kind":"pine"},{"x":39,"y":5,"kind":"pine"},{"x":41,"y":13,"kind":"maple"},{"x":41,"y":18,"kind":"peach"},{"x":33,"y":31,"kind":"willow"},{"x":40,"y":32,"kind":"willow"},{"x":34,"y":38,"kind":"maple"},{"x":40,"y":39,"kind":"pine"},{"x":18,"y":41,"kind":"pine"},{"x":29,"y":41,"kind":"pine"},{"x":6,"y":41,"kind":"maple"},{"x":14,"y":41,"kind":"peach"},{"x":12,"y":36,"kind":"peach"},{"x":7,"y":14,"kind":"maple"},{"x":2,"y":20,"kind":"pine"},{"x":2,"y":27,"kind":"maple"},{"x":46,"y":20,"kind":"maple"},{"x":46,"y":27,"kind":"dark_pine"}],"npcs":[{"id":"dy_npc_qc","name":"裘仇","title":"奥术公会副会长","x":22,"y":11,"color":"#b8872c","landmarkId":"lm_dy_guild"},{"id":"dy_npc_ky","name":"枯崖大师","title":"德高望重奥术师","x":25,"y":11,"color":"#6f5d42","landmarkId":"lm_dy_guild"},{"id":"dy_npc_xn","name":"雪乃","title":"断岩年轻第一人","x":34,"y":14,"color":"#5d8fa2","landmarkId":"lm_spell_tower"},{"id":"dy_npc_sy","name":"苏阳","title":"安定城天才","x":21,"y":20,"color":"#4f6f8a","landmarkId":"lm_arcane_plaza"},{"id":"dy_npc_zy","name":"周毅","title":"邺阳城天才","x":25,"y":20,"color":"#685a7c","landmarkId":"lm_arcane_plaza"},{"id":"dy_npc_hy","name":"火云大师","title":"受邀奥术大师","x":23,"y":16,"color":"#a84438","landmarkId":"lm_arcane_plaza"},{"id":"dy_npc_oy","name":"欧阳云图","title":"断岩城城主","x":23,"y":33,"color":"#245c6b","landmarkId":"lm_dy_lord"},{"id":"dy_npc_zxt","name":"赵玄武","title":"赵家家主","x":10,"y":12,"color":"#943b31","landmarkId":"lm_zhao"},{"id":"dy_npc_zyt","name":"赵又廷","title":"赵家长子","x":12,"y":11,"color":"#a65042","landmarkId":"lm_zhao"},{"id":"dy_npc_cm","name":"仓木大师","title":"三品奥术师","x":10,"y":36,"color":"#b4822c","landmarkId":"lm_cangmu"}],"portals":[{"id":"dy_portal_tj","name":"往藤甲城","x":2,"y":24,"radius":1.6,"targetScene":"tengjia-city","targetSpawn":{"x":6,"y":22},"color":"#2f7a6d","description":"沿官道西南行数十万里（马车半月行程）可返藤甲城。"},{"id":"dy_portal_swamp","name":"往血色沼泽","x":45,"y":24,"radius":1.6,"targetScene":"blood-swamp","targetSpawn":{"x":5,"y":33},"color":"#9b342c","description":"出东门直赴血色沼泽，与安定城三局两胜争夺九极皇元池！"}],"landmarks":[{"id":"lm_cangmu","name":"仓木大师宅邸","category":"起点","chapter":"第0225章","faction":"仓木大师","npcs":["仓木大师","卓文"],"x":10,"y":35,"action":null,"desc":"仓木大师凭三品奥术师身家在断岩城置办的阔绰楼阁。初抵断岩城参加奥术大典的卓文即落脚于此。"},{"id":"lm_dy_guild","name":"奥术公会分部","category":"第一势力","chapter":"第0220–0295章","faction":"奥术师公会","npcs":["裘仇","枯崖大师","雪乃"],"x":23,"y":10,"action":null,"desc":"断岩城势力最庞大的机构，地位甚至凌驾城主府之上。可注册奥术师徽章、研习高品元阵。"},{"id":"lm_arcane_plaza","name":"奥术大典广场","category":"核心地标","chapter":"第0250–0290章","faction":"三城奥术会盟","npcs":["卓文","苏阳","周毅","火云大师"],"x":23,"y":19,"action":"start_arcane_ceremony","actionLabel":"开启奥术大典异象","desc":"断岩城奥术大典举办地，安定城苏阳与邺阳城周毅皆来赴会。卓文强势夺冠，赢下珍稀四品元阵！"},{"id":"lm_spell_tower","name":"灵咒塔（九层精神宝塔）","category":"核心交互","chapter":"第0270–0290章","faction":"奥术公会先辈遗宝","npcs":["雪乃","枯崖大师"],"x":35,"y":12,"action":"challenge_spell_tower","actionLabel":"闯入灵咒塔九层禁制","desc":"完全由精神力交织而成的宝塔，外罩可挡皇极境一击的禁制。共九层，第八层封存奥术大典终奖——四品元阵！"},{"id":"lm_xuanbao","name":"玄宝阁（断岩第一店铺）","category":"商业","chapter":"第0295–0305章","faction":"玄宝阁","npcs":["阁主老者"],"x":35,"y":22,"action":null,"desc":"幕秦郡颇负盛名的断岩城第一大铺，资源应有尽有，连半步皇极境强者都常来采办傀儡与皇元丹材料。"},{"id":"lm_dy_lord","name":"断岩城城主府","category":"势力","chapter":"第0298–0306章","faction":"欧阳城主府","npcs":["欧阳云图","欧阳若离"],"x":23,"y":33,"action":null,"desc":"城主欧阳云图乃皇极境强者，力排众议将血色沼泽「九极皇元池」三个名额之一托付给卓文。"},{"id":"lm_zhao","name":"赵家大院（四大家族）","category":"家族","chapter":"第0220–0300章","faction":"赵家","npcs":["赵玄武","赵又廷","赵彤玉"],"x":10,"y":11,"action":null,"desc":"断岩城除城主府与奥术公会外最强四大家族之一，与卓家过往（卓眉瑾）渊源颇深。"},{"id":"lm_lin","name":"林家大院（四大家族）","category":"家族","chapter":"第0240章+","faction":"林家","npcs":["林家族长"],"x":10,"y":24,"action":null,"desc":"断岩城四大家族之一，坐镇城西内街。"},{"id":"lm_dy_to_tj","name":"西门 · 返回藤甲城","category":"传送","chapter":"官道","faction":"商队马车","npcs":["商旅"],"x":4,"y":24,"action":"enter_city","actionLabel":"返回藤甲城（2.5D）","desc":"藤甲城距断岩城数十万里，快车需半月行程。此处可一键传回藤甲城西门。"},{"id":"lm_dy_to_swamp","name":"东门 · 前往血色沼泽","category":"传送","chapter":"第0306章","faction":"秘境远征","npcs":["欧阳云图","断岩城战队"],"x":43,"y":24,"action":"enter_swamp","actionLabel":"前往血色沼泽（2.5D）","desc":"城东险地「血色沼泽」，三滴九轮皇极境精血化成的「九极皇元池」正藏于其深处。"},{"id":"lm_dy_macro","name":"东北航标 · 幕秦郡域图","category":"宏观航线","chapter":"第0420章+","faction":"幕秦侯府","npcs":[],"x":41,"y":6,"action":"open_muqin","actionLabel":"返回幕秦郡域图","desc":"俯瞰安定城、邺阳城、欧阳城与幕秦郡郡都元气塔的宏观航线。"}]},"blood-swamp":{"schemaVersion":"1.0","id":"blood-swamp","name":"血色沼泽 · 九极皇元池","subtitle":"方圆数百里赤红毒瘴险地 · 三滴皇极精血所化圣池","width":40,"height":40,"tileWidth":64,"tileHeight":32,"theme":"blood-swamp","ambient":{"skyTint":"#e3d6d0","fogColor":"rgba(136, 58, 52, 0.22)","particle":"ember","airship":{"enabled":false}},"spawn":{"x":6,"y":32,"facing":"ne"},"defaultTerrain":"blood_mud","zones":[{"id":"swamp-entry","name":"断岩城营地（入口）","x":3,"y":28,"w":9,"h":9,"color":"rgba(40, 110, 96, 0.26)"},{"id":"swamp-mid","name":"赤红沼泽潜兽区","x":10,"y":13,"w":20,"h":18,"color":"rgba(156, 48, 42, 0.26)"},{"id":"duel-island","name":"三局两胜比斗台","x":14,"y":22,"w":9,"h":7,"color":"rgba(184, 134, 42, 0.28)"},{"id":"anding-camp","name":"安定城营地","x":28,"y":5,"w":9,"h":8,"color":"rgba(68, 102, 136, 0.28)"},{"id":"royal-pool","name":"九极皇元池圣台","x":21,"y":13,"w":9,"h":9,"color":"rgba(218, 152, 56, 0.34)"}],"terrainRects":[{"x":0,"y":0,"w":40,"h":40,"terrain":"blood_mud","elev":0,"walkable":false},{"x":0,"y":0,"w":40,"h":2,"terrain":"cliff","elev":1.3,"walkable":false},{"x":0,"y":38,"w":40,"h":2,"terrain":"cliff","elev":1,"walkable":false},{"x":3,"y":29,"w":8,"h":7,"terrain":"crimson_rock","elev":0.4,"walkable":true},{"x":10,"y":27,"w":5,"h":3,"terrain":"trail","elev":0.2,"walkable":true},{"x":12,"y":24,"w":3,"h":4,"terrain":"bridge","elev":0.2,"walkable":true},{"x":14,"y":22,"w":9,"h":7,"terrain":"arena","elev":0.65,"walkable":true},{"x":10,"y":16,"w":4,"h":8,"terrain":"crimson_rock","elev":0.3,"walkable":true},{"x":13,"y":15,"w":8,"h":3,"terrain":"bridge","elev":0.3,"walkable":true},{"x":21,"y":13,"w":9,"h":9,"terrain":"gold_stone","elev":1,"walkable":true},{"x":24,"y":16,"w":3,"h":3,"terrain":"royal_pool","elev":0.85,"walkable":true},{"x":22,"y":21,"w":2,"h":3,"terrain":"bridge","elev":0.7,"walkable":true},{"x":29,"y":14,"w":4,"h":3,"terrain":"bridge","elev":0.65,"walkable":true},{"x":30,"y":11,"w":3,"h":4,"terrain":"crimson_rock","elev":0.5,"walkable":true},{"x":29,"y":5,"w":8,"h":7,"terrain":"dark_stone","elev":0.6,"walkable":true},{"x":7,"y":12,"w":5,"h":4,"terrain":"crimson_rock","elev":0.3,"walkable":true},{"x":11,"y":14,"w":2,"h":3,"terrain":"bridge","elev":0.3,"walkable":true}],"wallLoops":[],"courtyardWalls":[],"buildings":[{"id":"sw_back_dy","name":"断岩城归途碑","type":"beacon","x":4,"y":34,"w":1,"h":1,"landmarkId":"lm_sw_back"},{"id":"sw_camp_dy","name":"断岩城篝火","type":"campfire","x":7,"y":30,"w":1,"h":1,"landmarkId":"lm_sw_dy_camp"},{"id":"sw_camp_ad","name":"安定城篝火","type":"campfire","x":33,"y":8,"w":1,"h":1,"landmarkId":"lm_sw_ad_camp"},{"id":"sw_rock_1","name":"赤血巨岩","type":"blood_rock","x":7,"y":13,"w":1,"h":1,"landmarkId":"lm_sw_herb"},{"id":"sw_herb_chest","name":"稀世灵药丛","type":"chest","x":9,"y":14,"w":1,"h":1,"landmarkId":"lm_sw_herb"},{"id":"sw_pillar_1","name":"皇元石柱","type":"ruin_pillar","x":22,"y":14,"w":1,"h":1},{"id":"sw_pillar_2","name":"皇元石柱","type":"ruin_pillar","x":28,"y":14,"w":1,"h":1},{"id":"sw_pillar_3","name":"皇元石柱","type":"ruin_pillar","x":22,"y":20,"w":1,"h":1},{"id":"sw_pillar_4","name":"皇元石柱","type":"ruin_pillar","x":28,"y":20,"w":1,"h":1},{"id":"sw_pool_core","name":"九极皇元池","type":"royal_pool","x":25,"y":17,"w":1,"h":1,"walkable":true,"landmarkId":"lm_royal_pool"},{"id":"sw_duel_stele","name":"三局两胜石碑","type":"monolith","x":18,"y":24,"w":1,"h":1,"landmarkId":"lm_sw_duel"}],"trees":[{"x":4,"y":30,"kind":"maple"},{"x":9,"y":35,"kind":"dark_pine"},{"x":11,"y":22,"kind":"maple"},{"x":35,"y":6,"kind":"dark_pine"},{"x":31,"y":6,"kind":"maple"},{"x":29,"y":11,"kind":"maple"}],"npcs":[{"id":"sw_npc_oy","name":"欧阳云图","title":"断岩城城主","x":8,"y":31,"color":"#245c6b","landmarkId":"lm_sw_dy_camp"},{"id":"sw_npc_qc","name":"裘仇","title":"奥术公会副会长","x":6,"y":30,"color":"#b8872c","landmarkId":"lm_sw_dy_camp"},{"id":"sw_npc_sy","name":"苏阳","title":"安定城主将","x":32,"y":9,"color":"#4f6f8a","landmarkId":"lm_sw_ad_camp"},{"id":"sw_npc_ad","name":"安定城领队","title":"超级城池阵营","x":34,"y":9,"color":"#586b82","landmarkId":"lm_sw_ad_camp"},{"id":"sw_npc_beast","name":"沼泽潜兽影","title":"半步皇极险兽","x":11,"y":18,"color":"#8f2c24","landmarkId":"lm_sw_herb"}],"portals":[{"id":"sw_portal_dy","name":"返回断岩城","x":5,"y":34,"radius":1.6,"targetScene":"duanyan-city","targetSpawn":{"x":40,"y":24},"color":"#b8872c","description":"随欧阳城主化作流光折返断岩城东门。"},{"id":"sw_portal_macro","name":"幕秦郡域图","x":25,"y":17,"radius":1.5,"openMacroLayer":"muqin","color":"#a84438","description":"放眼幕秦郡宏观舆图。"}],"landmarks":[{"id":"lm_sw_back","name":"归途碑 · 回断岩城","category":"传送","chapter":"第0306章","faction":"断岩城","npcs":["欧阳云图"],"x":5,"y":34,"action":"enter_duanyan","actionLabel":"返回断岩城（2.5D）","desc":"返回超级城池断岩城东门。"},{"id":"lm_sw_dy_camp","name":"断岩城营地","category":"阵营","chapter":"第0306章","faction":"断岩城","npcs":["欧阳云图","裘仇"],"x":7,"y":31,"action":null,"desc":"欧阳云图携卓文与两位城主府年轻强者抵临血色沼泽，准备以三局两胜争抢九极皇元池。"},{"id":"lm_sw_duel","name":"三局两胜比斗台","category":"事件","chapter":"第0308–0315章","faction":"断岩城 vs 安定城","npcs":["卓文","苏阳"],"x":18,"y":24,"action":null,"desc":"因两城无法谈拢分配，约定双方各派三名皇极境以下武者三局两胜决出圣池归属。"},{"id":"lm_sw_herb","name":"赤红泥潭 · 灵药丛","category":"险地","chapter":"第0306章","faction":"沼泽潜兽","npcs":["潜伏元兽"],"x":9,"y":14,"action":"collect_swamp_herb","actionLabel":"采集血沼灵药","desc":"血色沼泽下常潜伏偷袭元兽，曾有半步皇极境陨落于此，然周边生长诸多罕见灵药与炼材。"},{"id":"lm_royal_pool","name":"九极皇元池","category":"核心交互","chapter":"第0301–0325章","faction":"九轮皇极境遗泽","npcs":["卓文"],"x":25,"y":17,"action":"soak_royal_pool","actionLabel":"入池淬体（参悟皇极纹理）","desc":"由一位陨落九轮皇极境强者的三滴精血凝成，内蕴皇极力量与大道纹理，仅对皇极境以下武者有奇效！"},{"id":"lm_sw_ad_camp","name":"安定城营地","category":"敌对阵营","chapter":"第0306–0315章","faction":"安定城","npcs":["苏阳","安定城领队"],"x":32,"y":9,"action":null,"desc":"同样发现九极皇元池的另一座超级城池阵营，于沼泽东北浮岩扎营对峙。"}]}};
+
+const DEFAULT_TILE_W = 64;
+const DEFAULT_TILE_H = 32;
+const ELEV_STEP_PX = 16;
+
+/**
+ * 网格坐标 (gx, gy, elev) -> 等距世界像素坐标 (wx, wy)
+ * 代表瓦片菱形顶部中心点
+ */
+function gridToIso(gx, gy, elev = 0, tileW = DEFAULT_TILE_W, tileH = DEFAULT_TILE_H) {
+  const halfW = tileW * 0.5;
+  const halfH = tileH * 0.5;
+  return {
+    x: (gx - gy) * halfW,
+    y: (gx + gy) * halfH - elev * ELEV_STEP_PX,
+  };
+}
+
+/**
+ * 等距世界像素坐标 (wx, wy) -> 连续网格坐标 (gx, gy)（平面假设 elev = 0）
+ */
+function isoToGrid(wx, wy, tileW = DEFAULT_TILE_W, tileH = DEFAULT_TILE_H) {
+  const halfW = tileW * 0.5;
+  const halfH = tileH * 0.5;
+  return {
+    gx: (wx / halfW + wy / halfH) * 0.5,
+    gy: (wy / halfH - wx / halfW) * 0.5,
+  };
+}
+
+/**
+ * 带高程误差补偿的精准瓦片拾取（从近到远反向检测菱形顶点）
+ */
+function pickTile(wx, wy, map) {
+  const { width, height, tileWidth: tw, tileHeight: th, elevations } = map;
+  const hw = tw * 0.5;
+  const hh = th * 0.5;
+  const approx = isoToGrid(wx, wy, tw, th);
+  const cx = Math.floor(approx.gx);
+  const cy = Math.floor(approx.gy);
+
+  let best = null;
+  let bestDepth = -Infinity;
+
+  // 在近似点附近搜索以容纳高程偏移
+  for (let dy = -3; dy <= 5; dy++) {
+    for (let dx = -3; dx <= 5; dx++) {
+      const gx = cx + dx;
+      const gy = cy + dy;
+      if (gx < 0 || gy < 0 || gx >= width || gy >= height) continue;
+      const elev = elevations[gy][gx];
+      const top = gridToIso(gx, gy, elev, tw, th);
+      const centerX = top.x;
+      const centerY = top.y + hh;
+      const ndx = Math.abs(wx - centerX) / hw;
+      const ndy = Math.abs(wy - centerY) / hh;
+      if (ndx + ndy <= 1.02) {
+        const depth = gx + gy + elev * 0.2;
+        if (depth > bestDepth) {
+          bestDepth = depth;
+          best = { x: gx, y: gy };
+        }
+      }
+    }
+  }
+  return best;
+}
+
+/**
+ * 八方向 / 四方向 A* 自动寻路（阻止对角穿墙）
+ */
+function findPath(map, sx, sy, ex, ey) {
+  const { width, height, walkable } = map;
+  sx = Math.round(sx);
+  sy = Math.round(sy);
+  ex = Math.round(ex);
+  ey = Math.round(ey);
+
+  if (ex < 0 || ey < 0 || ex >= width || ey >= height) return [];
+  if (sx === ex && sy === ey) return [];
+
+  // 如果目标不可走，自动寻找最近邻可走格
+  if (!walkable[ey][ex]) {
+    const fallback = findNearestWalkable(map, ex, ey, 3);
+    if (!fallback) return [];
+    ex = fallback.x;
+    ey = fallback.y;
+  }
+
+  const key = (x, y) => y * width + x;
+  const open = [];
+  const gScore = new Float32Array(width * height).fill(Infinity);
+  const fScore = new Float32Array(width * height).fill(Infinity);
+  const cameFrom = new Int32Array(width * height).fill(-1);
+  const inOpen = new Uint8Array(width * height);
+  const closed = new Uint8Array(width * height);
+
+  const startK = key(sx, sy);
+  const goalK = key(ex, ey);
+  gScore[startK] = 0;
+  fScore[startK] = Math.hypot(ex - sx, ey - sy);
+  open.push(startK);
+  inOpen[startK] = 1;
+
+  const dirs = [
+    [1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1],
+    [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414],
+  ];
+
+  let iter = 0;
+  const maxIter = width * height * 2;
+  while (open.length > 0 && iter++ < maxIter) {
+    let bestIdx = 0;
+    for (let i = 1; i < open.length; i++) {
+      if (fScore[open[i]] < fScore[open[bestIdx]]) bestIdx = i;
+    }
+    const curr = open.splice(bestIdx, 1)[0];
+    inOpen[curr] = 0;
+
+    if (curr === goalK) {
+      const path = [];
+      let p = curr;
+      while (p !== -1 && p !== startK) {
+        path.push({ x: p % width, y: Math.floor(p / width) });
+        p = cameFrom[p];
+      }
+      path.reverse();
+      return path;
+    }
+
+    closed[curr] = 1;
+    const cx = curr % width;
+    const cy = Math.floor(curr / width);
+
+    for (const [dx, dy, cost] of dirs) {
+      const nx = cx + dx;
+      const ny = cy + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+      if (!walkable[ny][nx]) continue;
+      // 对角防穿墙
+      if (dx !== 0 && dy !== 0 && (!walkable[cy][nx] || !walkable[ny][cx])) continue;
+      const nk = key(nx, ny);
+      if (closed[nk]) continue;
+
+      const tentative = gScore[curr] + cost;
+      if (tentative < gScore[nk]) {
+        cameFrom[nk] = curr;
+        gScore[nk] = tentative;
+        fScore[nk] = tentative + Math.hypot(ex - nx, ey - ny);
+        if (!inOpen[nk]) {
+          open.push(nk);
+          inOpen[nk] = 1;
+        }
+      }
+    }
+  }
+  return [];
+}
+function findNearestWalkable(map, tx, ty, radius = 3) {
+  const { width, height, walkable } = map;
+  let best = null;
+  let bestD = Infinity;
+  for (let r = 1; r <= radius; r++) {
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        const x = tx + dx;
+        const y = ty + dy;
+        if (x < 0 || y < 0 || x >= width || y >= height) continue;
+        if (!walkable[y][x]) continue;
+        const d = Math.hypot(dx, dy);
+        if (d < bestD) {
+          bestD = d;
+          best = { x, y };
+        }
+      }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+function getFacingFromDelta(dx, dy) {
+  if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return null;
+  // 等距屏幕右方为 (+x, -y)，下方为 (+x, +y)
+  const sx = dx - dy;
+  const sy = dx + dy;
+  if (Math.abs(sx) > Math.abs(sy)) return sx >= 0 ? 'e' : 'w';
+  return sy >= 0 ? 's' : 'n';
+}
+
+
+/**
+ * 加载结构化 JSON 地图，支持单文件打包内联 (window.__MAP_DATA__) 与本地 dev server fetch 双模式
+ */
+async function loadJsonData(name, fallbackUrl) {
+  if (typeof window !== 'undefined' && window.__MAP_DATA__ && window.__MAP_DATA__[name]) {
+    return structuredClone(window.__MAP_DATA__[name]);
+  }
+  const res = await fetch(fallbackUrl);
+  if (!res.ok) throw new Error(`Failed to load ${fallbackUrl}: ${res.status}`);
+  return res.json();
+}
+
+function inGaps(x, y, gaps = []) {
+  for (const [gx, gy, gw, gh] of gaps) {
+    if (x >= gx && x < gx + gw && y >= gy && y < gy + gh) return true;
+  }
+  return false;
+}
+
+/**
+ * 将声明式地图 JSON 编译成渲染器/寻路器可直接使用的二维矩阵与实体索引
+ */
+function compileSceneMap(raw) {
+  const { width, height } = raw;
+  const tiles = Array.from({ length: height }, () => Array(width).fill(raw.defaultTerrain || 'grass'));
+  const elevations = Array.from({ length: height }, () => Array(width).fill(0));
+  const walkable = Array.from({ length: height }, () => Array(width).fill(true));
+  const zoneIds = Array.from({ length: height }, () => Array(width).fill(null));
+  const wallTiles = new Map(); // "x,y" -> style
+
+  for (const r of raw.terrainRects || []) {
+    const xEnd = Math.min(width, r.x + r.w);
+    const yEnd = Math.min(height, r.y + r.h);
+    for (let y = Math.max(0, r.y); y < yEnd; y++) {
+      for (let x = Math.max(0, r.x); x < xEnd; x++) {
+        if (r.terrain) tiles[y][x] = r.terrain;
+        if (typeof r.elev === 'number') elevations[y][x] = r.elev;
+        if (typeof r.walkable === 'boolean') walkable[y][x] = r.walkable;
+      }
+    }
+  }
+
+  for (const z of raw.zones || []) {
+    for (let y = Math.max(0, z.y); y < Math.min(height, z.y + z.h); y++) {
+      for (let x = Math.max(0, z.x); x < Math.min(width, z.x + z.w); x++) {
+        zoneIds[y][x] = z.id;
+      }
+    }
+  }
+
+  // 外城墙环
+  for (const loop of raw.wallLoops || []) {
+    for (let x = loop.x1; x <= loop.x2; x++) {
+      for (const y of [loop.y1, loop.y2]) {
+        if (!inGaps(x, y, loop.gaps)) {
+          wallTiles.set(`${x},${y}`, loop.style || 'city_wall');
+          walkable[y][x] = false;
+        }
+      }
+    }
+    for (let y = loop.y1; y <= loop.y2; y++) {
+      for (const x of [loop.x1, loop.x2]) {
+        if (!inGaps(x, y, loop.gaps)) {
+          wallTiles.set(`${x},${y}`, loop.style || 'city_wall');
+          walkable[y][x] = false;
+        }
+      }
+    }
+  }
+
+  // 宅院矮墙环
+  for (const cw of raw.courtyardWalls || []) {
+    for (let x = cw.x1; x <= cw.x2; x++) {
+      for (const y of [cw.y1, cw.y2]) {
+        if (!inGaps(x, y, cw.gaps) && !wallTiles.has(`${x},${y}`)) {
+          wallTiles.set(`${x},${y}`, 'courtyard_wall');
+          walkable[y][x] = false;
+        }
+      }
+    }
+    for (let y = cw.y1; y <= cw.y2; y++) {
+      for (const x of [cw.x1, cw.x2]) {
+        if (!inGaps(x, y, cw.gaps) && !wallTiles.has(`${x},${y}`)) {
+          wallTiles.set(`${x},${y}`, 'courtyard_wall');
+          walkable[y][x] = false;
+        }
+      }
+    }
+  }
+
+  // 建筑占位写入碰撞
+  const buildings = (raw.buildings || []).map((b) => ({ ...b }));
+  for (const b of buildings) {
+    if (b.walkable) continue;
+    for (let dy = 0; dy < (b.h || 1); dy++) {
+      for (let dx = 0; dx < (b.w || 1); dx++) {
+        const bx = b.x + dx;
+        const by = b.y + dy;
+        if (bx >= 0 && by >= 0 && bx < width && by < height) {
+          walkable[by][bx] = false;
+        }
+      }
+    }
+  }
+
+  // 树木轻微占位（避免树干完全穿模）
+  const trees = (raw.trees || []).map((t) => ({ ...t }));
+  for (const t of trees) {
+    if (t.x >= 0 && t.y >= 0 && t.x < width && t.y < height) {
+      walkable[t.y][t.x] = false;
+    }
+  }
+
+  const landmarksById = new Map((raw.landmarks || []).map((lm) => [lm.id, lm]));
+  const zonesById = new Map((raw.zones || []).map((z) => [z.id, z]));
+
+  // 确保出生点绝对可走
+  if (raw.spawn) {
+    walkable[raw.spawn.y][raw.spawn.x] = true;
+  }
+
+  return {
+    ...raw,
+    raw,
+    tiles,
+    elevations,
+    walkable,
+    zoneIds,
+    wallTiles,
+    buildings,
+    trees,
+    npcs: (raw.npcs || []).map((n) => ({ ...n })),
+    portals: (raw.portals || []).map((p) => ({ ...p })),
+    landmarks: (raw.landmarks || []).map((l) => ({ ...l })),
+    landmarksById,
+    zonesById,
+  };
+}
+
+
+
+const TERRAIN_STYLES = {
+  grass: { top: '#8cae7a', topAlt: '#82a470', left: '#5d7350', right: '#4f6343', stroke: 'rgba(65,86,52,0.22)' },
+  grass_city: { top: '#9ab389', topAlt: '#92ac81', left: '#6a7d5c', right: '#58694c', stroke: 'rgba(72,90,62,0.18)' },
+  forest_floor: { top: '#537352', topAlt: '#4a6949', left: '#364d36', right: '#2c402c', stroke: 'rgba(32,48,32,0.28)' },
+  dirt: { top: '#b8a27d', topAlt: '#ae9772', left: '#826f51', right: '#705f44', stroke: 'rgba(92,74,48,0.20)' },
+  trail: { top: '#a28a65', topAlt: '#977f5b', left: '#756042', right: '#635137', stroke: 'rgba(78,62,38,0.24)' },
+  road: { top: '#c9c2b2', topAlt: '#bfb8a7', left: '#8f8878', right: '#7a7466', stroke: 'rgba(90,85,74,0.25)' },
+  flagstone: { top: '#bfc4b8', topAlt: '#b4baad', left: '#848a7e', right: '#70766b', stroke: 'rgba(75,82,72,0.26)' },
+  jade_stone: { top: '#cbd8cc', topAlt: '#bfcfc1', left: '#879d8c', right: '#738778', stroke: 'rgba(64,96,76,0.26)' },
+  gold_stone: { top: '#dcc99e', topAlt: '#d1bd90', left: '#a18c62', right: '#8c7953', stroke: 'rgba(116,92,48,0.26)' },
+  arena: { top: '#d6ae82', topAlt: '#cb9f73', left: '#966b46', right: '#805a39', stroke: 'rgba(102,64,34,0.34)' },
+  courtyard: { top: '#c6ccb9', topAlt: '#bdc3b0', left: '#878e7d', right: '#757b6c', stroke: 'rgba(84,92,76,0.20)' },
+  courtyard_warm: { top: '#cfc0aa', topAlt: '#c5b59e', left: '#8f7d68', right: '#7a6b58', stroke: 'rgba(104,82,62,0.20)' },
+  courtyard_cool: { top: '#bec2c9', topAlt: '#b4b8c0', left: '#80858f', right: '#6e737c', stroke: 'rgba(72,78,92,0.20)' },
+  market: { top: '#ccbba0', topAlt: '#c2b094', left: '#8f7e65', right: '#7a6b55', stroke: 'rgba(98,82,60,0.24)' },
+  bridge: { top: '#a89a84', topAlt: '#9e907a', left: '#756958', right: '#625849', stroke: 'rgba(70,60,48,0.36)' },
+  water: { top: '#4e8a93', topAlt: '#468089', left: '#36656c', right: '#2c545a', stroke: 'rgba(210,242,246,0.16)' },
+  cliff: { top: '#595f58', topAlt: '#4f554e', left: '#3b403a', right: '#2f332e', stroke: 'rgba(30,34,30,0.35)' },
+  crimson_rock: { top: '#8c534a', topAlt: '#804a42', left: '#5e342e', right: '#4f2b26', stroke: 'rgba(56,24,20,0.32)' },
+  dark_stone: { top: '#636870', topAlt: '#585d65', left: '#41454c', right: '#34383e', stroke: 'rgba(36,40,46,0.30)' },
+  abyss_ring: { top: '#4b4559', topAlt: '#433d50', left: '#302b3a', right: '#24202d', stroke: 'rgba(130,96,170,0.25)' },
+  blood_mud: { top: '#7f352f', topAlt: '#752f29', left: '#521f1c', right: '#421815', stroke: 'rgba(168,84,72,0.22)' },
+  royal_pool: { top: '#c98838', topAlt: '#bf7c2c', left: '#8f5920', right: '#784819', stroke: 'rgba(248,224,132,0.34)' },
+};
+
+function drawDiamond(ctx, cx, cy, hw, hh) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - hh);
+  ctx.lineTo(cx + hw, cy);
+  ctx.lineTo(cx, cy + hh);
+  ctx.lineTo(cx - hw, cy);
+  ctx.closePath();
+}
+
+function drawIsoBox(ctx, cx, bottomY, hw, hh, height, topColor, leftColor, rightColor, stroke = 'rgba(0,0,0,0.2)') {
+  const topY = bottomY - height;
+  // 左面
+  ctx.beginPath();
+  ctx.moveTo(cx - hw, topY);
+  ctx.lineTo(cx, topY + hh);
+  ctx.lineTo(cx, bottomY + hh);
+  ctx.lineTo(cx - hw, bottomY);
+  ctx.closePath();
+  ctx.fillStyle = leftColor;
+  ctx.fill();
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = 0.8;
+  ctx.stroke();
+
+  // 右面
+  ctx.beginPath();
+  ctx.moveTo(cx + hw, topY);
+  ctx.lineTo(cx, topY + hh);
+  ctx.lineTo(cx, bottomY + hh);
+  ctx.lineTo(cx + hw, bottomY);
+  ctx.closePath();
+  ctx.fillStyle = rightColor;
+  ctx.fill();
+  ctx.stroke();
+
+  // 顶面
+  drawDiamond(ctx, cx, topY, hw, hh);
+  ctx.fillStyle = topColor;
+  ctx.fill();
+  ctx.stroke();
+}
+
+function drawChineseRoof(ctx, cx, baseY, hw, hh, roofH, color = '#2c6864', ridgeColor = '#d4aa48', overhang = 1.24) {
+  const rhw = hw * overhang;
+  const rhh = hh * overhang;
+  const darkRoof = shadeHex(color, -26);
+  const lightRoof = shadeHex(color, 18);
+
+  // 阴影檐底
+  ctx.beginPath();
+  ctx.moveTo(cx, baseY - rhh);
+  ctx.lineTo(cx + rhw, baseY);
+  ctx.lineTo(cx, baseY + rhh);
+  ctx.lineTo(cx - rhw, baseY);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(20,24,22,0.34)';
+  ctx.fill();
+
+  const ridgeHalf = Math.max(8, hw * 0.42);
+  const peakY = baseY - roofH;
+
+  // 后右坡
+  ctx.beginPath();
+  ctx.moveTo(cx, baseY - rhh);
+  ctx.lineTo(cx + rhw, baseY);
+  ctx.lineTo(cx + ridgeHalf * 0.72, peakY + ridgeHalf * 0.14);
+  ctx.lineTo(cx - ridgeHalf * 0.72, peakY - ridgeHalf * 0.14);
+  ctx.closePath();
+  ctx.fillStyle = lightRoof;
+  ctx.fill();
+
+  // 左前坡
+  ctx.beginPath();
+  ctx.moveTo(cx - rhw, baseY);
+  ctx.lineTo(cx, baseY + rhh);
+  ctx.lineTo(cx + ridgeHalf * 0.72, peakY + ridgeHalf * 0.14);
+  ctx.lineTo(cx - ridgeHalf * 0.72, peakY - ridgeHalf * 0.14);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+
+  // 右前坡
+  ctx.beginPath();
+  ctx.moveTo(cx + rhw, baseY);
+  ctx.lineTo(cx, baseY + rhh);
+  ctx.lineTo(cx + ridgeHalf * 0.72, peakY + ridgeHalf * 0.14);
+  ctx.closePath();
+  ctx.fillStyle = darkRoof;
+  ctx.fill();
+
+  // 瓦垄线条
+  ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+  ctx.lineWidth = 0.8;
+  for (let i = 1; i <= 3; i++) {
+    const t = i / 4;
+    ctx.beginPath();
+    ctx.moveTo(cx - rhw * t, baseY + rhh * (1 - t));
+    ctx.lineTo(cx - ridgeHalf * 0.72 * t, peakY);
+    ctx.stroke();
+  }
+
+  // 飞檐描边
+  ctx.strokeStyle = 'rgba(25,22,18,0.45)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cx - rhw - 3, baseY - 2);
+  ctx.quadraticCurveTo(cx - rhw * 0.5, baseY + rhh * 0.6, cx, baseY + rhh + 2);
+  ctx.quadraticCurveTo(cx + rhw * 0.5, baseY + rhh * 0.6, cx + rhw + 3, baseY - 2);
+  ctx.stroke();
+
+  // 正脊金线与宝顶
+  ctx.strokeStyle = ridgeColor;
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(cx - ridgeHalf * 0.72, peakY - ridgeHalf * 0.14);
+  ctx.lineTo(cx + ridgeHalf * 0.72, peakY + ridgeHalf * 0.14);
+  ctx.stroke();
+
+  // 屋脊两端翘角吻兽
+  ctx.fillStyle = ridgeColor;
+  ctx.beginPath();
+  ctx.arc(cx - ridgeHalf * 0.72, peakY - ridgeHalf * 0.14 - 2, 2.3, 0, Math.PI * 2);
+  ctx.arc(cx + ridgeHalf * 0.72, peakY + ridgeHalf * 0.14 - 2, 2.3, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function shadeHex(hex, delta) {
+  if (!hex || !hex.startsWith('#')) return hex;
+  const num = parseInt(hex.slice(1), 16);
+  const r = Math.max(0, Math.min(255, ((num >> 16) & 255) + delta));
+  const g = Math.max(0, Math.min(255, ((num >> 8) & 255) + delta));
+  const b = Math.max(0, Math.min(255, (num & 255) + delta));
+  return `rgb(${r},${g},${b})`;
+}
+class IsoRenderer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.particles = [];
+    this.seedParticles(70);
+  }
+
+  seedParticles(count) {
+    this.particles = [];
+    for (let i = 0; i < count; i++) {
+      this.particles.push({
+        x: Math.random(),
+        y: Math.random(),
+        vx: 0.008 + Math.random() * 0.015,
+        vy: 0.006 + Math.random() * 0.012,
+        r: 1.5 + Math.random() * 2.5,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = this.canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.floor(rect.width * dpr));
+    const h = Math.max(1, Math.floor(rect.height * dpr));
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+    return { w: rect.width, h: rect.height, dpr };
+  }
+
+  render(state, timeSec) {
+    const { w, h, dpr } = this.resize();
+    const ctx = this.ctx;
+    const map = state.map;
+    if (!map) return;
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    // 柔和宣纸天幕渐变背景
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+    if (map.theme === 'forest-mystic') {
+      bgGrad.addColorStop(0, '#c8d6cc');
+      bgGrad.addColorStop(0.45, '#d5dfd4');
+      bgGrad.addColorStop(1, '#bcc7be');
+    } else if (map.theme === 'city-autumn') {
+      bgGrad.addColorStop(0, '#e6dcc8');
+      bgGrad.addColorStop(0.5, '#f0e9da');
+      bgGrad.addColorStop(1, '#d9d3c0');
+    } else if (map.theme === 'blood-swamp') {
+      bgGrad.addColorStop(0, '#cfc0bd');
+      bgGrad.addColorStop(0.5, '#ddd1ce');
+      bgGrad.addColorStop(1, '#c2b0ac');
+    } else {
+      bgGrad.addColorStop(0, '#dbe6de');
+      bgGrad.addColorStop(0.5, '#eae7dc');
+      bgGrad.addColorStop(1, '#d7dfd4');
+    }
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // 背景远山剪影（淡墨山水氛围）
+    this.drawBackdropMountains(ctx, w, h, map.theme, timeSec);
+
+    // 相机变换
+    ctx.save();
+    ctx.translate(w * 0.5 + state.camera.x, h * 0.5 + state.camera.y);
+    ctx.scale(state.camera.zoom, state.camera.zoom);
+
+    const tw = map.tileWidth;
+    const th = map.tileHeight;
+    const hw = tw * 0.5;
+    const hh = th * 0.5;
+
+    // 1. 地形菱形层（按对角线由远及近绘制）
+    for (let y = 0; y < map.height; y++) {
+      for (let x = 0; x < map.width; x++) {
+        const terrain = map.tiles[y][x];
+        const elev = map.elevations[y][x];
+        const style = TERRAIN_STYLES[terrain] || TERRAIN_STYLES.grass;
+        const pos = gridToIso(x, y, elev, tw, th);
+        const cx = pos.x;
+        const cy = pos.y + hh;
+
+        const alt = (x + y) % 2 === 0;
+        let topFill = alt ? style.top : style.topAlt;
+
+        // 水面 / 血沼 / 皇元池动态波光
+        if (terrain === 'water') {
+          const wave = Math.sin(timeSec * 2.1 + x * 0.8 + y * 0.6) * 0.5 + 0.5;
+          topFill = wave > 0.65 ? '#5c9ba4' : alt ? '#4c8891' : '#457e87';
+        } else if (terrain === 'blood_mud') {
+          const bubble = Math.sin(timeSec * 1.9 + x * 1.1 + y * 0.9) * 0.5 + 0.5;
+          topFill = bubble > 0.72 ? '#913c35' : alt ? '#7c342e' : '#702d28';
+        } else if (terrain === 'royal_pool') {
+          const shimmer = Math.sin(timeSec * 3.0 + x * 0.9 - y * 0.7) * 0.5 + 0.5;
+          topFill = shimmer > 0.6 ? '#e0a243' : '#c67d2d';
+        }
+
+        // 高程侧面裙边
+        const skirt = elev > 0 ? elev * ELEV_STEP_PX + 10 : terrain === 'water' || terrain === 'blood_mud' ? 6 : 8;
+        ctx.beginPath();
+        ctx.moveTo(cx - hw, cy);
+        ctx.lineTo(cx, cy + hh);
+        ctx.lineTo(cx, cy + hh + skirt);
+        ctx.lineTo(cx - hw, cy + skirt);
+        ctx.closePath();
+        ctx.fillStyle = style.left;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(cx + hw, cy);
+        ctx.lineTo(cx, cy + hh);
+        ctx.lineTo(cx, cy + hh + skirt);
+        ctx.lineTo(cx + hw, cy + skirt);
+        ctx.closePath();
+        ctx.fillStyle = style.right;
+        ctx.fill();
+
+        // 瓦片顶面
+        drawDiamond(ctx, cx, cy, hw + 0.4, hh + 0.4);
+        ctx.fillStyle = topFill;
+        ctx.fill();
+
+        if (state.showDebug || terrain === 'road' || terrain === 'jade_stone' || terrain === 'flagstone' || terrain === 'arena' || terrain === 'gold_stone') {
+          ctx.strokeStyle = state.showDebug ? 'rgba(30,52,48,0.28)' : style.stroke;
+          ctx.lineWidth = state.showDebug ? 0.9 : 0.7;
+          ctx.stroke();
+        }
+
+        // 调试：不可通行红斜阴影
+        if (state.showDebug && !map.walkable[y][x]) {
+          drawDiamond(ctx, cx, cy, hw * 0.86, hh * 0.86);
+          ctx.fillStyle = 'rgba(182, 54, 48, 0.28)';
+          ctx.fill();
+        }
+
+        // 调试：分区着色
+        if (state.showDebug && map.zoneIds[y][x]) {
+          const z = map.zonesById.get(map.zoneIds[y][x]);
+          if (z) {
+            drawDiamond(ctx, cx, cy, hw * 0.94, hh * 0.94);
+            ctx.fillStyle = z.color;
+            ctx.fill();
+          }
+        }
+
+        // 水面荷叶点缀
+        if (terrain === 'water' && (x * 7 + y * 13) % 19 === 0) {
+          ctx.fillStyle = 'rgba(92, 148, 96, 0.72)';
+          ctx.beginPath();
+          ctx.ellipse(cx + ((x % 3) - 1) * 7, cy + ((y % 2) * 3 - 1), 5, 2.6, 0, 0, Math.PI * 1.85);
+          ctx.fill();
+        }
+
+        // 悬停格高亮
+        if (state.hoverTile && state.hoverTile.x === x && state.hoverTile.y === y) {
+          drawDiamond(ctx, cx, cy, hw * 0.92, hh * 0.92);
+          ctx.strokeStyle = map.walkable[y][x] ? '#f2d06b' : '#e0675c';
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.fillStyle = map.walkable[y][x] ? 'rgba(242, 208, 107, 0.22)' : 'rgba(224, 103, 92, 0.18)';
+          ctx.fill();
+        }
+      }
+    }
+
+    // 2. 地面传送阵纹 + A* 寻路轨迹
+    for (const p of map.portals) {
+      const elev = map.elevations[Math.round(p.y)]?.[Math.round(p.x)] || 0;
+      const pt = gridToIso(p.x, p.y, elev, tw, th);
+      const pulse = 0.7 + Math.sin(timeSec * 3.2) * 0.3;
+      ctx.save();
+      ctx.translate(pt.x, pt.y + hh);
+      ctx.scale(1, 0.5);
+      ctx.beginPath();
+      ctx.arc(0, 0, 26 + pulse * 6, 0, Math.PI * 2);
+      ctx.strokeStyle = p.color;
+      ctx.globalAlpha = 0.42 + pulse * 0.35;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = 0.2;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    if (state.path && state.path.length > 0) {
+      ctx.save();
+      for (let i = 0; i < state.path.length; i++) {
+        const node = state.path[i];
+        const elev = map.elevations[node.y][node.x] || 0;
+        const pt = gridToIso(node.x, node.y, elev, tw, th);
+        const isLast = i === state.path.length - 1;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y + hh, isLast ? 5.2 : 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = isLast ? '#e7b84b' : 'rgba(47, 122, 109, 0.78)';
+        ctx.fill();
+        if (isLast) {
+          ctx.strokeStyle = '#fff9e6';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 3. 构建可排序渲染队列（墙体 + 建筑 + 树木 + NPC + 主角）
+    const drawList = [];
+
+    for (const [key, wallStyle] of map.wallTiles.entries()) {
+      const [wx, wy] = key.split(',').map(Number);
+      const elev = map.elevations[wy][wx] || 0;
+      drawList.push({
+        depth: wx + wy,
+        draw: () => this.drawWallTile(ctx, wx, wy, elev, wallStyle, tw, th),
+      });
+    }
+
+    for (const b of map.buildings) {
+      const bw = b.w || 1;
+      const bh = b.h || 1;
+      const anchorX = b.x + bw - 0.5;
+      const anchorY = b.y + bh - 0.5;
+      const elev = map.elevations[Math.min(map.height - 1, b.y + bh - 1)]?.[Math.min(map.width - 1, b.x + bw - 1)] || 0;
+      drawList.push({
+        depth: b.type === 'vortex' || b.type === 'royal_pool' ? anchorX + anchorY - 1.5 : anchorX + anchorY + 0.08,
+        draw: () => this.drawBuilding(ctx, b, elev, tw, th, timeSec, state),
+      });
+    }
+
+    for (const t of map.trees) {
+      const elev = map.elevations[t.y]?.[t.x] || 0;
+      drawList.push({
+        depth: t.x + t.y + 0.12,
+        draw: () => this.drawTree(ctx, t, elev, tw, th, timeSec),
+      });
+    }
+
+    for (const npc of map.npcs) {
+      const elev = map.elevations[Math.round(npc.y)]?.[Math.round(npc.x)] || 0;
+      drawList.push({
+        depth: npc.x + npc.y + 0.25,
+        draw: () => this.drawNpc(ctx, npc, elev, tw, th, timeSec),
+      });
+    }
+
+    // 主角 卓文
+    const px = state.player.x;
+    const py = state.player.y;
+    const pElev = this.sampleElevation(map, px, py);
+    drawList.push({
+      depth: px + py + 0.28,
+      draw: () => this.drawPlayer(ctx, state.player, pElev, tw, th, timeSec, state),
+    });
+
+    drawList.sort((a, b) => a.depth - b.depth);
+    for (const item of drawList) item.draw();
+
+    // 4. 建筑/地标浮动铭牌（保持适度清晰，避免杂乱）
+    this.drawLabels(ctx, map, tw, th, state);
+
+    // 5. 乘风号龙头飞舟（藤甲城上空）
+    if (map.ambient?.airship?.enabled) {
+      this.drawAirship(ctx, map, tw, th, timeSec, state.airshipBoost);
+    }
+
+    ctx.restore(); // 结束相机变换
+
+    // 6. 前景粒子（花瓣 / 荧光孢子）与轻微暖雾氛围
+    if (!state.reducedMotion) {
+      this.drawParticles(ctx, w, h, map.ambient?.particle || 'petal', timeSec);
+    }
+
+    ctx.restore(); // 结束 DPR
+  }
+
+  sampleElevation(map, gx, gy) {
+    const ix = Math.max(0, Math.min(map.width - 1, Math.round(gx)));
+    const iy = Math.max(0, Math.min(map.height - 1, Math.round(gy)));
+    return map.elevations[iy][ix] || 0;
+  }
+
+  drawBackdropMountains(ctx, w, h, theme, t) {
+    const drift = Math.sin(t * 0.08) * 18;
+    const base = theme === 'forest-mystic' ? 'rgba(66, 92, 78, 0.14)' : 'rgba(72, 108, 98, 0.12)';
+    const far = theme === 'forest-mystic' ? 'rgba(92, 118, 106, 0.10)' : 'rgba(104, 134, 126, 0.09)';
+
+    ctx.save();
+    ctx.fillStyle = far;
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.42);
+    for (let x = 0; x <= w + 120; x += 120) {
+      const y = h * 0.24 + Math.sin(x * 0.006 + 1.2) * 44 + Math.cos(x * 0.013) * 20;
+      ctx.lineTo(x + drift * 0.4, y);
+    }
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = base;
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.56);
+    for (let x = 0; x <= w + 90; x += 90) {
+      const y = h * 0.36 + Math.sin(x * 0.008) * 32 + Math.cos(x * 0.019 + 0.8) * 18;
+      ctx.lineTo(x - drift * 0.6, y);
+    }
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  drawWallTile(ctx, gx, gy, elev, style, tw, th) {
+    const pt = gridToIso(gx, gy, elev, tw, th);
+    const hw = tw * 0.5;
+    const hh = th * 0.5;
+    const bottomY = pt.y + hh;
+    if (style === 'courtyard_wall') {
+      drawIsoBox(ctx, pt.x, bottomY, hw * 0.88, hh * 0.88, 22, '#5a6e66', '#ebe6d8', '#d7d1c1', 'rgba(62,72,66,0.28)');
+      // 黛瓦压顶
+      drawIsoBox(ctx, pt.x, bottomY - 22, hw * 0.96, hh * 0.96, 4, '#41524c', '#32403c', '#293531', 'rgba(20,28,24,0.35)');
+    } else {
+      // 藤甲城青灰厚城墙 + 垛口
+      drawIsoBox(ctx, pt.x, bottomY, hw, hh, 40, '#969a8d', '#7b8075', '#64685f', 'rgba(40,44,38,0.36)');
+      drawIsoBox(ctx, pt.x - 10, bottomY - 40, 8, 4, 8, '#a4a89b', '#7b8075', '#62665d');
+      drawIsoBox(ctx, pt.x + 10, bottomY - 40, 8, 4, 8, '#a4a89b', '#7b8075', '#62665d');
+    }
+  }
+
+  drawBuilding(ctx, b, elev, tw, th, t, state) {
+    const bw = b.w || 1;
+    const bh = b.h || 1;
+    const centerGX = b.x + (bw - 1) * 0.5;
+    const centerGY = b.y + (bh - 1) * 0.5;
+    const pt = gridToIso(centerGX, centerGY, elev, tw, th);
+    const cx = pt.x;
+    const cy = pt.y + th * 0.5;
+    const hw = (tw * 0.5) * ((bw + bh) * 0.44);
+    const hh = (th * 0.5) * ((bw + bh) * 0.44);
+
+    if (b.type === 'gate') {
+      const span = Math.max(bw, bh);
+      const isVertical = bh > bw;
+      const ghw = isVertical ? 26 : span * 30;
+      const ghh = isVertical ? span * 15 : 14;
+      drawIsoBox(ctx, cx, cy, ghw * 0.85, ghh * 0.85, 42, '#5a4e46', '#7b3e33', '#632e25');
+      // 洞口阴影
+      ctx.fillStyle = '#241a18';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 4, 14, 16, 0, Math.PI, 0, false);
+      ctx.lineTo(cx + 14, cy + 12);
+      ctx.lineTo(cx - 14, cy + 12);
+      ctx.closePath();
+      ctx.fill();
+      drawChineseRoof(ctx, cx, cy - 42, ghw * 0.95, ghh * 0.95, 24, b.color || '#8f3d32', '#d7af4c', 1.25);
+      return;
+    }
+
+    if (b.type === 'watchtower') {
+      drawIsoBox(ctx, cx, cy, 26, 13, 52, '#8b8f82', '#6f746a', '#595d55');
+      drawIsoBox(ctx, cx, cy - 52, 22, 11, 20, '#dcd2bd', '#a14f3d', '#823f30');
+      drawChineseRoof(ctx, cx, cy - 72, 26, 13, 22, '#3a4e4c', '#d4aa48', 1.3);
+      return;
+    }
+
+    if (b.type === 'pagoda') {
+      drawIsoBox(ctx, cx, cy, hw * 0.9, hh * 0.9, 10, '#d2cebe', '#9b9687', '#827e70');
+      let curY = cy - 10;
+      const levels = b.levels || 3;
+      for (let i = 0; i < levels; i++) {
+        const s = 1 - i * 0.19;
+        drawIsoBox(ctx, cx, curY, hw * 0.62 * s, hh * 0.62 * s, 26, '#e8e2d2', '#8f3d32', '#702f27');
+        // 窗格
+        ctx.fillStyle = '#33241d';
+        ctx.fillRect(cx - 5 * s, curY - 14, 10 * s, 10);
+        drawChineseRoof(ctx, cx, curY - 26, hw * 0.72 * s, hh * 0.72 * s, 18 * s, b.roof || '#2d6f6a', '#d7af4c', 1.28);
+        curY -= 26 + 14 * s;
+      }
+      // 塔刹
+      ctx.strokeStyle = '#d9b150';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(cx, curY + 2);
+      ctx.lineTo(cx, curY - 18);
+      ctx.stroke();
+      ctx.fillStyle = '#f2cf6c';
+      ctx.beginPath();
+      ctx.arc(cx, curY - 18, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+
+    if (b.type === 'palace' || b.type === 'guild_hall' || b.type.startsWith('hall_')) {
+      const roofMap = {
+        palace: '#255a66',
+        guild_hall: '#a67624',
+        hall_jade: '#2c6f63',
+        hall_cinnabar: '#8f3d32',
+        hall_slate: '#4f5770',
+      };
+      const wallL = b.type === 'guild_hall' ? '#ebd9b3' : '#eae4d6';
+      const wallR = b.type === 'guild_hall' ? '#d4bd91' : '#d2cbb9';
+      drawIsoBox(ctx, cx, cy, hw * 0.96, hh * 0.96, 10, '#cfd4c8', '#9ea597', '#848b7e');
+      drawIsoBox(ctx, cx, cy - 10, hw * 0.80, hh * 0.80, 34, wallL, wallL, wallR);
+      // 朱柱与匾额
+      ctx.fillStyle = b.type === 'hall_slate' ? '#484861' : '#8f372d';
+      ctx.fillRect(cx - 16, cy - 38, 4, 28);
+      ctx.fillRect(cx + 12, cy - 38, 4, 28);
+      ctx.fillStyle = '#33221a';
+      ctx.fillRect(cx - 9, cy - 30, 18, 20);
+      ctx.fillStyle = '#c89b3c';
+      ctx.fillRect(cx - 11, cy - 37, 22, 6);
+      // 悬灯
+      const sway = Math.sin(t * 2.2 + b.x) * 1.5;
+      ctx.fillStyle = '#d94832';
+      ctx.beginPath();
+      ctx.arc(cx - 18 + sway, cy - 28, 3.2, 0, Math.PI * 2);
+      ctx.arc(cx + 18 + sway, cy - 28, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawChineseRoof(ctx, cx, cy - 44, hw * 0.88, hh * 0.88, 24, b.roof || roofMap[b.type], '#dfb554', 1.24);
+      if (b.levels >= 2) {
+        drawIsoBox(ctx, cx, cy - 58, hw * 0.56, hh * 0.56, 20, wallL, wallL, wallR);
+        drawChineseRoof(ctx, cx, cy - 78, hw * 0.65, hh * 0.65, 22, b.roof || roofMap[b.type], '#e5c15f', 1.28);
+      }
+      return;
+    }
+
+    if (b.type === 'pavilion' || b.type === 'pavilion_old') {
+      const old = b.type === 'pavilion_old';
+      drawIsoBox(ctx, cx, cy, hw * 0.78, hh * 0.78, 24, old ? '#a59a86' : '#e6dfd0', old ? '#948671' : '#dfd7c5', old ? '#786b59' : '#c6beaa');
+      ctx.fillStyle = old ? '#4a3d31' : '#7a352b';
+      ctx.fillRect(cx - 5, cy - 16, 10, 14);
+      drawChineseRoof(ctx, cx, cy - 24, hw * 0.88, hh * 0.88, 17, old ? '#63685c' : b.roof || '#38766d', old ? '#968f78' : '#d2a84b', 1.26);
+      return;
+    }
+
+    if (b.type === 'stall') {
+      drawIsoBox(ctx, cx, cy, 18, 9, 10, '#c7a473', '#99774d', '#7d5f3c');
+      ctx.strokeStyle = '#6c4d2e';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx - 14, cy - 8);
+      ctx.lineTo(cx - 14, cy - 22);
+      ctx.moveTo(cx + 14, cy - 8);
+      ctx.lineTo(cx + 14, cy - 22);
+      ctx.stroke();
+      drawDiamond(ctx, cx, cy - 22, 20, 11);
+      ctx.fillStyle = b.roof || '#2f7a6d';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(30,22,16,0.35)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      return;
+    }
+
+    if (b.type === 'stele_soul') {
+      const awaken = state.steleAwakened;
+      const pulse = Math.sin(t * 4) * 0.5 + 0.5;
+      // 石座
+      drawIsoBox(ctx, cx, cy, 20, 10, 8, '#b5bdb4', '#868f85', '#6e766e');
+      if (awaken) {
+        const g = ctx.createRadialGradient(cx, cy - 34, 4, cx, cy - 34, 46 + pulse * 14);
+        g.addColorStop(0, 'rgba(255, 224, 118, 0.85)');
+        g.addColorStop(0.5, 'rgba(58, 178, 138, 0.35)');
+        g.addColorStop(1, 'rgba(58, 178, 138, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy - 34, 58, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // 碑体
+      drawIsoBox(ctx, cx, cy - 8, 12, 6, 46, awaken ? '#f3dc8d' : '#73827a', awaken ? '#489b82' : '#58665f', awaken ? '#357864' : '#46524b');
+      // 符文裂隙
+      ctx.strokeStyle = awaken ? '#fff2b2' : '#8ed1b8';
+      ctx.lineWidth = awaken ? 2 : 1.2;
+      ctx.beginPath();
+      ctx.moveTo(cx - 2, cy - 48);
+      ctx.lineTo(cx + 3, cy - 34);
+      ctx.lineTo(cx - 3, cy - 20);
+      ctx.stroke();
+      return;
+    }
+
+    if (b.type === 'monolith') {
+      drawIsoBox(ctx, cx, cy, 22, 11, 10, '#cfd8cd', '#8f9c8f', '#768276');
+      drawIsoBox(ctx, cx, cy - 10, 14, 7, 54, '#e6d39c', '#9db3a5', '#7e9487');
+      const glow = 0.55 + Math.sin(t * 2.6) * 0.3;
+      ctx.fillStyle = `rgba(235, 194, 88, ${glow})`;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 66, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+
+    if (b.type === 'cauldron') {
+      ctx.fillStyle = '#475248';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - 10, 12, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      drawIsoBox(ctx, cx, cy, 10, 5, 12, '#6f7e6c', '#546152', '#424d40');
+      // 淡淡青烟
+      const rise = (t * 16) % 24;
+      ctx.fillStyle = `rgba(230, 240, 232, ${0.42 - rise * 0.015})`;
+      ctx.beginPath();
+      ctx.arc(cx + Math.sin(t * 2 + b.x) * 3, cy - 16 - rise, 4 + rise * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+
+    if (b.type === 'blood_rock') {
+      ctx.beginPath();
+      ctx.moveTo(cx - hw * 0.85, cy + 4);
+      ctx.lineTo(cx - hw * 0.45, cy - 42);
+      ctx.lineTo(cx + 2, cy - 54);
+      ctx.lineTo(cx + hw * 0.65, cy - 26);
+      ctx.lineTo(cx + hw * 0.8, cy + 6);
+      ctx.closePath();
+      ctx.fillStyle = '#8b322c';
+      ctx.fill();
+      ctx.strokeStyle = '#4f1b17';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx + 2, cy - 54);
+      ctx.lineTo(cx + hw * 0.65, cy - 26);
+      ctx.lineTo(cx + hw * 0.8, cy + 6);
+      ctx.lineTo(cx, cy + 12);
+      ctx.closePath();
+      ctx.fillStyle = '#68211c';
+      ctx.fill();
+
+      // 血纹高亮
+      ctx.strokeStyle = 'rgba(238, 126, 108, 0.52)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, cy - 32);
+      ctx.lineTo(cx - 2, cy - 14);
+      ctx.lineTo(cx + 4, cy + 2);
+      ctx.stroke();
+      return;
+    }
+
+    if (b.type === 'campfire') {
+      ctx.fillStyle = '#5c4028';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 2, 14, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      const f = Math.sin(t * 10) * 3;
+      const g = ctx.createRadialGradient(cx, cy - 8, 2, cx, cy - 8, 28 + f);
+      g.addColorStop(0, 'rgba(255, 198, 92, 0.65)');
+      g.addColorStop(1, 'rgba(255, 120, 48, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 8, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#e8682c';
+      ctx.beginPath();
+      ctx.moveTo(cx - 7, cy);
+      ctx.quadraticCurveTo(cx, cy - 22 - f, cx + 7, cy);
+      ctx.fill();
+      ctx.fillStyle = '#ffd56b';
+      ctx.beginPath();
+      ctx.moveTo(cx - 3.5, cy);
+      ctx.quadraticCurveTo(cx, cy - 13 - f * 0.6, cx + 3.5, cy);
+      ctx.fill();
+      return;
+    }
+
+    if (b.type === 'chest') {
+      drawIsoBox(ctx, cx, cy, 12, 6, 10, '#c89b3c', '#82562d', '#684320', '#422912');
+      if (!state.bloodLooted) {
+        const g = Math.sin(t * 4.5) * 0.35 + 0.65;
+        ctx.fillStyle = `rgba(248, 220, 124, ${g})`;
+        ctx.beginPath();
+        ctx.arc(cx, cy - 16, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      return;
+    }
+
+    if (b.type === 'ruin_pillar') {
+      drawIsoBox(ctx, cx, cy, 13, 7, 36, '#878b84', '#696e68', '#545853');
+      drawIsoBox(ctx, cx, cy - 36, 10, 5, 6, '#969c92', '#70756e', '#595e58');
+      return;
+    }
+
+    if (b.type === 'vortex') {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, 0.52);
+      const rad = state.tianshaActive ? 66 : 52;
+      const g = ctx.createRadialGradient(0, 0, 8, 0, 0, rad);
+      g.addColorStop(0, '#12081c');
+      g.addColorStop(0.45, state.tianshaActive ? '#7f3da8' : '#4a2b63');
+      g.addColorStop(0.75, state.tianshaActive ? 'rgba(232,188,82,0.5)' : 'rgba(130,86,162,0.35)');
+      g.addColorStop(1, 'rgba(70,40,90,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, rad, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 旋涡符环
+      for (let i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.rotate(t * (0.9 + i * 0.4) * (i % 2 === 0 ? 1 : -1));
+        ctx.strokeStyle = i === 1 && state.tianshaActive ? '#f2cc6c' : 'rgba(196,154,235,0.68)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([12, 10]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 20 + i * 14, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+      return;
+    }
+
+    if (b.type === 'beacon') {
+      drawIsoBox(ctx, cx, cy, 10, 5, 28, '#959d93', '#71786f', '#5a6058');
+      ctx.strokeStyle = '#c4963c';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 28);
+      ctx.lineTo(cx, cy - 42);
+      ctx.stroke();
+      ctx.fillStyle = '#d4a644';
+      ctx.beginPath();
+      ctx.arc(cx, cy - 43, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+
+    if (b.type === 'spell_tower') {
+      drawIsoBox(ctx, cx, cy, hw * 0.96, hh * 0.96, 12, '#cbd5d2', '#829496', '#69787a');
+      let curY = cy - 12;
+      const levels = b.levels || 4;
+      for (let i = 0; i < levels; i++) {
+        const s = 1 - i * 0.16;
+        drawIsoBox(ctx, cx, curY, hw * 0.56 * s, hh * 0.56 * s, 26, '#e2e9e6', '#3e6e78', '#2d535c');
+        ctx.fillStyle = state.spellTowerActive ? '#f7df8d' : '#9ee5ec';
+        ctx.fillRect(cx - 4 * s, curY - 15, 8 * s, 10);
+        drawChineseRoof(ctx, cx, curY - 26, hw * 0.68 * s, hh * 0.68 * s, 17 * s, b.roof || '#2d6f7a', '#e6c25e', 1.3);
+        curY -= 26 + 12 * s;
+      }
+      // 精神力禁制光罩
+      const glow = 0.22 + (state.spellTowerActive ? 0.22 : 0) + Math.sin(t * 2.4) * 0.08;
+      ctx.save();
+      ctx.strokeStyle = state.spellTowerActive ? `rgba(242, 206, 104, ${glow + 0.35})` : `rgba(116, 208, 222, ${glow + 0.28})`;
+      ctx.fillStyle = state.spellTowerActive ? `rgba(242, 206, 104, ${glow * 0.35})` : `rgba(116, 208, 222, ${glow * 0.3})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - 68, hw * 0.92, 92, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
+    if (b.type === 'royal_pool') {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, 0.52);
+      const rMax = state.royalPoolActive ? 68 : 54;
+      const g = ctx.createRadialGradient(0, 0, 6, 0, 0, rMax);
+      g.addColorStop(0, '#fff2b0');
+      g.addColorStop(0.38, '#e39632');
+      g.addColorStop(0.72, 'rgba(176, 56, 44, 0.72)');
+      g.addColorStop(1, 'rgba(176, 56, 44, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, rMax, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 三滴九轮皇极境精血光珠
+      for (let i = 0; i < 3; i++) {
+        const ang = t * (state.royalPoolActive ? 2.1 : 1.0) + (i * Math.PI * 2) / 3;
+        const rr = state.royalPoolActive ? 28 : 20;
+        ctx.fillStyle = i === 0 ? '#ffe78a' : '#d94832';
+        ctx.beginPath();
+        ctx.arc(Math.cos(ang) * rr, Math.sin(ang) * rr, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fff9df';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  drawTree(ctx, tree, elev, tw, th, t) {
+    const pt = gridToIso(tree.x, tree.y, elev, tw, th);
+    const cx = pt.x;
+    const cy = pt.y + th * 0.5;
+    const sway = Math.sin(t * 1.4 + tree.x * 0.7 + tree.y * 0.4) * 2.2;
+
+    // 树影
+    ctx.fillStyle = 'rgba(26, 36, 26, 0.22)';
+    ctx.beginPath();
+    ctx.ellipse(cx + 4, cy + 2, 16, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 树干
+    ctx.strokeStyle = '#5c4632';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.quadraticCurveTo(cx + sway * 0.4, cy - 16, cx + sway, cy - 28);
+    ctx.stroke();
+
+    if (tree.kind === 'pine' || tree.kind === 'dark_pine') {
+      const c1 = tree.kind === 'dark_pine' ? '#234237' : '#2e5d4a';
+      const c2 = tree.kind === 'dark_pine' ? '#2f5446' : '#3d745c';
+      for (let i = 0; i < 3; i++) {
+        const yOff = -20 - i * 11;
+        const r = 20 - i * 4.5;
+        ctx.fillStyle = i % 2 === 0 ? c1 : c2;
+        ctx.beginPath();
+        ctx.moveTo(cx + sway, cy + yOff - 16);
+        ctx.lineTo(cx + sway + r, cy + yOff + 4);
+        ctx.lineTo(cx + sway - r, cy + yOff + 4);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (tree.kind === 'peach') {
+      ctx.fillStyle = '#d98c96';
+      ctx.beginPath();
+      ctx.arc(cx + sway - 7, cy - 28, 12, 0, Math.PI * 2);
+      ctx.arc(cx + sway + 8, cy - 26, 11, 0, Math.PI * 2);
+      ctx.arc(cx + sway, cy - 35, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f2bcc3';
+      ctx.beginPath();
+      ctx.arc(cx + sway - 3, cy - 36, 7, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (tree.kind === 'maple') {
+      ctx.fillStyle = '#b4533c';
+      ctx.beginPath();
+      ctx.arc(cx + sway - 8, cy - 27, 11, 0, Math.PI * 2);
+      ctx.arc(cx + sway + 8, cy - 27, 11, 0, Math.PI * 2);
+      ctx.arc(cx + sway, cy - 35, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#d97a4a';
+      ctx.beginPath();
+      ctx.arc(cx + sway + 2, cy - 37, 6, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // 灵柳
+      ctx.fillStyle = '#5c946e';
+      ctx.beginPath();
+      ctx.arc(cx + sway, cy - 30, 15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(92, 148, 110, 0.78)';
+      ctx.lineWidth = 1.8;
+      for (let i = -2; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + sway + i * 5, cy - 26);
+        ctx.quadraticCurveTo(cx + sway * 1.6 + i * 6, cy - 14, cx + sway * 2 + i * 5, cy - 5);
+        ctx.stroke();
+      }
+    }
+  }
+
+  drawNpc(ctx, npc, elev, tw, th, t) {
+    const pt = gridToIso(npc.x, npc.y, elev, tw, th);
+    const cx = pt.x;
+    const cy = pt.y + th * 0.5;
+    const bob = Math.sin(t * 2.5 + npc.x) * 1.2;
+
+    ctx.fillStyle = 'rgba(20, 26, 22, 0.32)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 2, 9, 4.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 衣袍
+    ctx.fillStyle = npc.color || '#4f6268';
+    ctx.beginPath();
+    ctx.moveTo(cx - 7, cy + bob);
+    ctx.lineTo(cx - 4, cy - 18 + bob);
+    ctx.lineTo(cx + 4, cy - 18 + bob);
+    ctx.lineTo(cx + 7, cy + bob);
+    ctx.closePath();
+    ctx.fill();
+
+    // 头部与发髻
+    ctx.fillStyle = '#f2d9bf';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 23 + bob, 4.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#262321';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 25.5 + bob, 4.6, Math.PI, 0);
+    ctx.fill();
+  }
+
+  drawPlayer(ctx, player, elev, tw, th, t, state) {
+    const pt = gridToIso(player.x, player.y, elev, tw, th);
+    const cx = pt.x;
+    const cy = pt.y + th * 0.5;
+    const walking = state.player.moving;
+    const bob = walking ? Math.abs(Math.sin(t * 11)) * -4 : Math.sin(t * 2.8) * 1.2;
+
+    // 玉鼎铠魂光环
+    ctx.save();
+    ctx.translate(cx, cy + 2);
+    ctx.scale(1, 0.5);
+    const auraR = state.steleAwakened ? 24 + Math.sin(t * 5) * 4 : 15;
+    ctx.beginPath();
+    ctx.arc(0, 0, auraR, 0, Math.PI * 2);
+    ctx.strokeStyle = state.steleAwakened ? '#f2cc5c' : 'rgba(47, 162, 134, 0.85)';
+    ctx.lineWidth = state.steleAwakened ? 3 : 2;
+    ctx.stroke();
+    ctx.restore();
+
+    // 脚底阴影
+    ctx.fillStyle = 'rgba(18, 28, 24, 0.36)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 2, 10, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 卓文青白长袍 + 金边披帛
+    ctx.fillStyle = '#f4f2ea';
+    ctx.beginPath();
+    ctx.moveTo(cx - 8, cy + bob);
+    ctx.lineTo(cx - 5, cy - 22 + bob);
+    ctx.lineTo(cx + 5, cy - 22 + bob);
+    ctx.lineTo(cx + 8, cy + bob);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#266b60';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // 青衫外襟与金带
+    ctx.fillStyle = '#2f7a6d';
+    ctx.beginPath();
+    ctx.moveTo(cx - 5, cy - 21 + bob);
+    ctx.lineTo(cx, cy - 11 + bob);
+    ctx.lineTo(cx + 5, cy - 21 + bob);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#d9ae4e';
+    ctx.fillRect(cx - 6, cy - 11 + bob, 12, 2.5);
+
+    // 头部与发冠
+    ctx.fillStyle = '#f7e0c6';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 27 + bob, 5.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#232224';
+    ctx.beginPath();
+    ctx.arc(cx, cy - 29.5 + bob, 5.6, Math.PI, 0);
+    ctx.fill();
+    ctx.fillStyle = '#d9ae4e';
+    ctx.fillRect(cx - 2.5, cy - 36 + bob, 5, 3);
+  }
+
+  drawLabels(ctx, map, tw, th, state) {
+    ctx.save();
+    ctx.textAlign = 'center';
+    const items = [];
+
+    // 1. 主角 卓文（最高优先级）
+    const pElev = this.sampleElevation(map, state.player.x, state.player.y);
+    const ppt = gridToIso(state.player.x, state.player.y, pElev, tw, th);
+    items.push({
+      priority: 3,
+      kind: 'player',
+      text: '卓文',
+      x: ppt.x,
+      y: ppt.y - 38,
+      h: 18,
+      font: '700 11px "PingFang SC", "Noto Sans SC", sans-serif',
+      fill: 'rgba(20, 48, 42, 0.92)',
+      stroke: '#e5be5e',
+      color: '#f7e7ba',
+      lineW: 1.3,
+    });
+
+    // 2. 地标铭牌
+    for (const lm of map.landmarks) {
+      const elev = map.elevations[Math.round(lm.y)]?.[Math.round(lm.x)] || 0;
+      const pt = gridToIso(lm.x, lm.y, elev, tw, th);
+      const isActive = state.selectedLandmarkId === lm.id;
+      const isNear = state.nearbyLandmarkId === lm.id;
+      const ly = pt.y - (lm.category === '核心地标' || lm.category === '核心交互' ? 66 : 52);
+      items.push({
+        priority: isActive || isNear ? 2.5 : 2,
+        kind: 'landmark',
+        text: lm.name.split(' · ')[0].split('（')[0],
+        x: pt.x,
+        y: ly,
+        h: 20,
+        font: '600 11px "PingFang SC", "Noto Sans SC", sans-serif',
+        fill: isActive
+          ? 'rgba(184, 135, 44, 0.96)'
+          : isNear
+            ? 'rgba(43, 122, 105, 0.94)'
+            : 'rgba(246, 242, 230, 0.90)',
+        stroke: isActive ? '#fff2c2' : isNear ? '#d9f2e7' : 'rgba(54, 72, 64, 0.45)',
+        color: isActive || isNear ? '#fffdf6' : '#24352f',
+        lineW: isActive || isNear ? 1.6 : 1,
+      });
+    }
+
+    // 3. NPC 铭牌（始终绘制在屋顶之上，并自动避让）
+    for (const npc of map.npcs) {
+      const elev = map.elevations[Math.round(npc.y)]?.[Math.round(npc.x)] || 0;
+      const pt = gridToIso(npc.x, npc.y, elev, tw, th);
+      items.push({
+        priority: 1,
+        kind: 'npc',
+        text: npc.name,
+        x: pt.x,
+        y: pt.y - 26,
+        h: 15,
+        font: '600 10px "PingFang SC", "Noto Sans SC", sans-serif',
+        fill: 'rgba(26, 36, 32, 0.78)',
+        stroke: 'rgba(232, 218, 186, 0.45)',
+        color: '#f5eedc',
+        lineW: 0.8,
+      });
+    }
+
+    // 计算矩形尺寸并按优先级做垂直防重叠微调
+    items.sort((a, b) => b.priority - a.priority || a.y - b.y);
+    const placed = [];
+    for (const it of items) {
+      ctx.font = it.font;
+      it.w = ctx.measureText(it.text).width + (it.kind === 'npc' ? 10 : 14);
+      let y = it.y;
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const hit = placed.find((r) => (
+          Math.abs(it.x - r.x) < (it.w + r.w) * 0.5 + 3 &&
+          Math.abs(y - r.y) < (it.h + r.h) * 0.5 + 3
+        ));
+        if (!hit) break;
+        y = hit.y - (hit.h + it.h) * 0.5 - 4;
+      }
+      it.drawY = y;
+      placed.push({ x: it.x, y, w: it.w, h: it.h });
+    }
+
+    // 按低->高优先级绘制，确保主角/选中地标始终最清晰
+    placed.length = 0;
+    items.sort((a, b) => a.priority - b.priority);
+    for (const it of items) {
+      ctx.font = it.font;
+      ctx.fillStyle = it.fill;
+      ctx.strokeStyle = it.stroke;
+      ctx.lineWidth = it.lineW;
+      ctx.beginPath();
+      ctx.roundRect(it.x - it.w * 0.5, it.drawY - it.h * 0.5, it.w, it.h, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = it.color;
+      ctx.fillText(it.text, it.x, it.drawY + (it.kind === 'npc' ? 3.5 : 4));
+    }
+    ctx.restore();
+  }
+
+  drawAirship(ctx, map, tw, th, t, boost) {
+    const target = map.ambient.airship;
+    const base = gridToIso(target.targetX, target.targetY, 1, tw, th);
+    const orbit = boost ? Math.sin(t * 0.65) * 40 : Math.sin(t * 0.22) * 280;
+    const ax = base.x + orbit;
+    const ay = base.y - (boost ? 76 : 128) + Math.cos(t * 1.6) * 8;
+
+    // 地面投影
+    ctx.save();
+    ctx.fillStyle = boost ? 'rgba(20, 30, 26, 0.26)' : 'rgba(20, 30, 26, 0.14)';
+    ctx.beginPath();
+    ctx.ellipse(ax, base.y + 8, boost ? 58 : 44, boost ? 22 : 16, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 龙头飞舟剪影
+    ctx.translate(ax, ay);
+    ctx.fillStyle = '#5c4128';
+    ctx.strokeStyle = '#d9ae4e';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(-48, 0);
+    ctx.quadraticCurveTo(-20, 18, 38, 6);
+    ctx.lineTo(54, -8);
+    ctx.quadraticCurveTo(28, -4, -36, -6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 舟帆与飞檐舱
+    ctx.fillStyle = '#285e58';
+    ctx.fillRect(-16, -18, 28, 13);
+    ctx.fillStyle = 'rgba(244, 232, 200, 0.85)';
+    ctx.beginPath();
+    ctx.moveTo(-6, -18);
+    ctx.quadraticCurveTo(-2, -46, 16, -30);
+    ctx.lineTo(6, -18);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.font = '600 10px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(42, 32, 20, 0.78)';
+    ctx.fillText(target.name || '乘风号', 0, -48);
+    ctx.restore();
+  }
+
+  drawParticles(ctx, w, h, kind, t) {
+    ctx.save();
+    for (const p of this.particles) {
+      const px = ((p.x + t * p.vx) % 1) * w;
+      const py = ((p.y + t * p.vy + Math.sin(t + p.phase) * 0.015) % 1) * h;
+      if (kind === 'spore') {
+        ctx.fillStyle = 'rgba(168, 224, 164, 0.55)';
+        ctx.beginPath();
+        ctx.arc(px, py, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (kind === 'leaf') {
+        ctx.fillStyle = 'rgba(208, 128, 56, 0.52)';
+        ctx.beginPath();
+        ctx.ellipse(px, py, p.r * 1.6, p.r * 0.8, t * 0.9 + p.phase, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (kind === 'ember') {
+        ctx.fillStyle = p.phase > 3.1 ? 'rgba(232, 168, 72, 0.52)' : 'rgba(210, 76, 60, 0.48)';
+        ctx.beginPath();
+        ctx.arc(px, (1 - ((p.y + t * p.vy * 1.4) % 1)) * h, p.r * 1.05, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(232, 164, 174, 0.52)';
+        ctx.beginPath();
+        ctx.ellipse(px, py, p.r * 1.4, p.r * 0.75, t + p.phase, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  renderMinimap(miniCanvas, state) {
+    const map = state.map;
+    if (!map || !miniCanvas) return;
+    const ctx = miniCanvas.getContext('2d');
+    const mw = miniCanvas.width;
+    const mh = miniCanvas.height;
+    ctx.clearRect(0, 0, mw, mh);
+
+    ctx.fillStyle = '#e8e4d7';
+    ctx.fillRect(0, 0, mw, mh);
+
+    const cw = mw / map.width;
+    const ch = mh / map.height;
+
+    for (let y = 0; y < map.height; y++) {
+      for (let x = 0; x < map.width; x++) {
+        const s = TERRAIN_STYLES[map.tiles[y][x]] || TERRAIN_STYLES.grass;
+        ctx.fillStyle = s.top;
+        ctx.fillRect(x * cw, y * ch, cw + 0.5, ch + 0.5);
+      }
+    }
+
+    // 墙体
+    ctx.fillStyle = '#4e544d';
+    for (const key of map.wallTiles.keys()) {
+      const [wx, wy] = key.split(',').map(Number);
+      ctx.fillRect(wx * cw, wy * ch, cw, ch);
+    }
+
+    // 地标点
+    for (const lm of map.landmarks) {
+      ctx.fillStyle = lm.category === '传送' ? '#3d9970' : '#c98a2e';
+      ctx.beginPath();
+      ctx.arc(lm.x * cw + cw * 0.5, lm.y * ch + ch * 0.5, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 主角
+    ctx.fillStyle = '#1f6f5e';
+    ctx.strokeStyle = '#fff5d1';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(state.player.x * cw + cw * 0.5, state.player.y * ch + ch * 0.5, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+
+class MacroRenderer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.lastNodes = [];
+  }
+
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = this.canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.floor(rect.width * dpr));
+    const h = Math.max(1, Math.floor(rect.height * dpr));
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+    return { w: rect.width, h: rect.height, dpr };
+  }
+
+  hitTest(clientX, clientY) {
+    const rect = this.canvas.getBoundingClientRect();
+    const mx = clientX - rect.left;
+    const my = clientY - rect.top;
+    for (let i = this.lastNodes.length - 1; i >= 0; i--) {
+      const n = this.lastNodes[i];
+      if (Math.hypot(mx - n.px, my - n.py) <= n.pr + 12) return n;
+    }
+    return null;
+  }
+
+  render(layer, selectedNodeId, hoverNodeId, timeSec, opts = {}) {
+    const { w, h, dpr } = this.resize();
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    // 宣纸 / 星图底色
+    const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+    if (layer.bgStyle === 'cosmic-scroll') {
+      grad.addColorStop(0, '#f0e7d4');
+      grad.addColorStop(0.65, '#dfd6c2');
+      grad.addColorStop(1, '#c2c8be');
+    } else if (layer.bgStyle === 'jade-dynasty') {
+      grad.addColorStop(0, '#eef1e4');
+      grad.addColorStop(0.7, '#d9e3d5');
+      grad.addColorStop(1, '#bccbc2');
+    } else {
+      grad.addColorStop(0, '#f3ecda');
+      grad.addColorStop(0.65, '#e2dcc7');
+      grad.addColorStop(1, '#cbcab8');
+    }
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    const padLeft = Math.min(72, w * 0.06);
+    const padRight = opts.directoryOpen && w > 820 ? 284 : Math.min(72, w * 0.06);
+    const padTop = Math.max(114, h * 0.14);
+    const padBottom = w > 820 ? 126 : 168;
+    const usableW = Math.max(160, w - padLeft - padRight);
+    const usableH = Math.max(160, h - padTop - padBottom);
+
+    // 细微舆图纬线与罗盘环（避开底部详栏与右侧目录栏）
+    this.drawCompassDecoration(ctx, w, h, timeSec, padRight, padBottom);
+
+    // 山水轮廓修饰
+    this.drawInkMountains(ctx, w, h, layer.id);
+
+    // 地域晕染块（与节点共享安全画布坐标系，标题放在椭圆顶部留白处）
+    for (const r of layer.regions || []) {
+      const cx = padLeft + r.x * usableW;
+      const cy = padTop + r.y * usableH;
+      const rx = r.rx * usableW;
+      const ry = r.ry * usableH;
+      ctx.save();
+      ctx.fillStyle = r.color;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(64, 86, 76, 0.22)';
+      ctx.setLineDash([6, 6]);
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      ctx.font = '700 13px "Songti SC", "Noto Serif SC", serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(42, 62, 54, 0.56)';
+      ctx.fillText(r.label, cx, cy - ry + 18);
+      ctx.restore();
+    }
+
+    const nodeMap = new Map();
+    this.lastNodes = layer.nodes.map((n) => {
+      const obj = {
+        ...n,
+        px: padLeft + n.x * usableW,
+        py: padTop + n.y * usableH,
+        pr: Math.max(14, Math.min(32, n.radius * Math.min(usableW / 860, 1.0))),
+      };
+      nodeMap.set(n.id, obj);
+      return obj;
+    });
+
+    // 连线与动态流光
+    const edgeLabels = [];
+    for (const edge of layer.edges || []) {
+      const a = nodeMap.get(edge.from);
+      const b = nodeMap.get(edge.to);
+      if (!a || !b) continue;
+      const mx = (a.px + b.px) * 0.5;
+      const my = (a.py + b.py) * 0.5 - (edge.style === 'airship' || edge.style === 'ascend' ? 38 : 16);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(a.px, a.py);
+      ctx.quadraticCurveTo(mx, my, b.px, b.py);
+      if (edge.style === 'airship' || edge.style === 'ascend') {
+        ctx.strokeStyle = 'rgba(184, 134, 42, 0.78)';
+        ctx.setLineDash([8, 6]);
+        ctx.lineWidth = 2.2;
+      } else if (edge.style === 'danger') {
+        ctx.strokeStyle = 'rgba(168, 68, 56, 0.62)';
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 1.8;
+      } else if (edge.style === 'guild') {
+        ctx.strokeStyle = 'rgba(184, 138, 46, 0.52)';
+        ctx.setLineDash([3, 5]);
+        ctx.lineWidth = 1.6;
+      } else {
+        ctx.strokeStyle = 'rgba(66, 94, 84, 0.42)';
+        ctx.lineWidth = 1.5;
+      }
+      ctx.stroke();
+
+      // 动态灵光珠
+      if (edge.style === 'airship' || edge.style === 'ascend' || edge.style === 'route') {
+        const u = (timeSec * 0.24 + (a.x + b.y)) % 1;
+        const qx = (1 - u) * (1 - u) * a.px + 2 * (1 - u) * u * mx + u * u * b.px;
+        const qy = (1 - u) * (1 - u) * a.py + 2 * (1 - u) * u * my + u * u * b.py;
+        ctx.setLineDash([]);
+        ctx.fillStyle = edge.style === 'airship' ? '#e5b84b' : '#2f8a75';
+        ctx.beginPath();
+        ctx.arc(qx, qy, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (edge.label) {
+        const tMid = edge.labelOffset ?? 0.5;
+        const inv = 1 - tMid;
+        const lx = inv * inv * a.px + 2 * inv * tMid * mx + tMid * tMid * b.px;
+        const ly = inv * inv * a.py + 2 * inv * tMid * my + tMid * tMid * b.py - 8;
+        edgeLabels.push({ text: edge.label, x: lx, y: ly });
+      }
+      ctx.restore();
+    }
+
+    // 节点绘制
+    for (const n of this.lastNodes) {
+      const isSelected = n.id === selectedNodeId;
+      const isHover = n.id === hoverNodeId;
+      const interactive = Boolean(n.drillLayer || n.sceneId);
+      const pulse = Math.sin(timeSec * 2.8 + n.x * 5) * 0.5 + 0.5;
+
+      if (interactive) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(n.px, n.py, n.pr + 6 + pulse * 6, 0, Math.PI * 2);
+        ctx.strokeStyle = n.sceneId ? 'rgba(43, 122, 105, 0.45)' : 'rgba(184, 134, 42, 0.46)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = 'rgba(32, 42, 38, 0.20)';
+      ctx.beginPath();
+      ctx.ellipse(n.px, n.py + n.pr * 0.3, n.pr, n.pr * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = n.color;
+      ctx.beginPath();
+      ctx.arc(n.px, n.py, isHover ? n.pr + 3 : n.pr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = isSelected ? '#fff2bd' : isHover ? '#f8e6b4' : 'rgba(246, 240, 224, 0.9)';
+      ctx.lineWidth = isSelected ? 3.5 : 2;
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 248, 226, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(n.px, n.py, n.pr * 0.68, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.font = '700 12px "Songti SC", "Noto Serif SC", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#fffaf0';
+      ctx.fillText(n.name.slice(0, 2), n.px, n.py + 0.5);
+
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = '700 12.5px "PingFang SC", "Noto Sans SC", sans-serif';
+      const titleY = n.py + n.pr + 17;
+      const tw = ctx.measureText(n.name).width + 12;
+      ctx.fillStyle = isSelected ? 'rgba(34, 62, 54, 0.92)' : 'rgba(248, 244, 232, 0.92)';
+      ctx.strokeStyle = interactive ? n.color : 'rgba(84, 88, 76, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(n.px - tw * 0.5, titleY - 12, tw, 19, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = isSelected ? '#fff6dc' : '#20312b';
+      ctx.fillText(n.name, n.px, titleY + 1);
+
+      if (n.badge) {
+        ctx.font = '600 10px "PingFang SC", "Noto Sans SC", sans-serif';
+        const bw = ctx.measureText(n.badge).width + 10;
+        ctx.fillStyle = 'rgba(246, 241, 228, 0.90)';
+        ctx.beginPath();
+        ctx.roundRect(n.px - bw * 0.5, titleY + 9, bw, 13, 3);
+        ctx.fill();
+        ctx.fillStyle = n.sceneId ? '#1e6e5c' : n.drillLayer ? '#9b6b1d' : 'rgba(66, 76, 70, 0.85)';
+        ctx.fillText(n.badge, n.px, titleY + 19);
+      }
+    }
+
+    // 避让节点本体与标题后再绘制带不透明宣纸衬底的连线标签
+    ctx.save();
+    ctx.font = '500 10px "PingFang SC", "Noto Sans SC", sans-serif';
+    ctx.textAlign = 'center';
+    const drawnEdges = [];
+    for (const el of edgeLabels) {
+      const collidesNode = this.lastNodes.some((n) => Math.hypot(el.x - n.px, el.y - (n.py + 16)) < n.pr + 42);
+      const collidesEdge = drawnEdges.some((d) => Math.abs(el.x - d.x) < 62 && Math.abs(el.y - d.y) < 16);
+      if (collidesNode || collidesEdge) continue;
+      drawnEdges.push(el);
+      const lw = ctx.measureText(el.text).width + 8;
+      ctx.fillStyle = 'rgba(248, 243, 230, 0.92)';
+      ctx.strokeStyle = 'rgba(72, 88, 80, 0.22)';
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
+      ctx.roundRect(el.x - lw * 0.5, el.y - 9, lw, 14, 3);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(42, 54, 48, 0.9)';
+      ctx.fillText(el.text, el.x, el.y + 1);
+    }
+    ctx.restore();
+
+    // 淡雾云带
+    const cloudDrift = (timeSec * 12) % (w + 260) - 130;
+    ctx.fillStyle = 'rgba(255, 253, 246, 0.24)';
+    ctx.beginPath();
+    ctx.ellipse(cloudDrift, h * 0.22, 100, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  drawCompassDecoration(ctx, w, h, t, padRight = 72, padBottom = 126) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(64, 88, 78, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(w * 0.45, h * 0.46, Math.min(w, h) * 0.34, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(w * 0.45, h * 0.46, Math.min(w, h) * 0.20, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 罗盘置于开放舆图区域右下角（高于底部详栏，避开右侧目录）
+    const cx = Math.max(56, w - padRight - 14);
+    const cy = Math.max(120, h - padBottom - 28);
+    ctx.strokeStyle = 'rgba(72, 92, 82, 0.28)';
+    ctx.fillStyle = 'rgba(246, 241, 228, 0.52)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(Math.sin(t * 0.3) * 0.06);
+    ctx.fillStyle = 'rgba(168, 68, 56, 0.65)';
+    ctx.beginPath();
+    ctx.moveTo(0, -18);
+    ctx.lineTo(4.5, 0);
+    ctx.lineTo(-4.5, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = 'rgba(62, 82, 74, 0.45)';
+    ctx.beginPath();
+    ctx.moveTo(0, 18);
+    ctx.lineTo(4.5, 0);
+    ctx.lineTo(-4.5, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    ctx.font = '600 10px "Songti SC", serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(54, 72, 64, 0.72)';
+    ctx.fillText('北', cx, cy - 28);
+    ctx.restore();
+  }
+
+  drawInkMountains(ctx, w, h, id) {
+    ctx.save();
+    const color = id === 'universe' ? 'rgba(62, 78, 92, 0.08)' : 'rgba(56, 92, 78, 0.09)';
+    ctx.fillStyle = color;
+    const peaks = id === 'muqin' ? [0.12, 0.34, 0.72, 0.88] : [0.18, 0.5, 0.82];
+    for (const px of peaks) {
+      const x = px * w;
+      const y = h * 0.92;
+      ctx.beginPath();
+      ctx.moveTo(x - 140, y);
+      ctx.quadraticCurveTo(x - 28, y - 130, x, y - 95);
+      ctx.quadraticCurveTo(x + 36, y - 145, x + 150, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+
+/**
+ * 原生 <dialog> 工具：支持不支持 closedby 属性的浏览器点击背景轻关闭
+ */
+function setupDialogFallbacks() {
+  if ('closedBy' in HTMLDialogElement.prototype) return;
+
+  const isOutside = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+
+  for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = isOutside(e, dialog);
+    });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e, dialog)) dialog.close();
+    });
+  }
+}
+function openLandmarkDialog(lm, onAction) {
+  const dialog = document.getElementById('landmark-dialog');
+  const titleEl = document.getElementById('landmark-dialog-title');
+  const kvEl = document.getElementById('landmark-dialog-kv');
+  const descEl = document.getElementById('landmark-dialog-desc');
+  const actionBtn = document.getElementById('landmark-action-btn');
+
+  titleEl.textContent = lm.name;
+  kvEl.innerHTML = '';
+  const items = [
+    ['分类', lm.category || '地标'],
+    ['原著章节', lm.chapter || '天铠大陆'],
+    ['所属势力', lm.faction || '藤甲城'],
+    ['相关人物', (lm.npcs || []).join('、') || '—'],
+  ];
+  for (const [k, v] of items) {
+    const wrap = document.createElement('div');
+    const dt = document.createElement('dt');
+    dt.textContent = k;
+    const dd = document.createElement('dd');
+    dd.textContent = v;
+    wrap.append(dt, dd);
+    kvEl.append(wrap);
+  }
+  descEl.textContent = lm.desc || '';
+
+  if (lm.action && lm.actionLabel) {
+    actionBtn.textContent = lm.actionLabel;
+    actionBtn.classList.remove('hidden');
+    actionBtn.onclick = () => {
+      dialog.close('action');
+      onAction(lm.action, lm);
+    };
+  } else {
+    actionBtn.classList.add('hidden');
+    actionBtn.onclick = null;
+  }
+
+  dialog.showModal();
+}
+function openJsonDialog(title, dataObj, filename) {
+  const dialog = document.getElementById('json-dialog');
+  const titleEl = document.getElementById('json-dialog-title');
+  const viewerEl = document.getElementById('json-viewer');
+  const downloadBtn = document.getElementById('json-download-btn');
+  const copyBtn = document.getElementById('json-copy-btn');
+
+  const jsonStr = JSON.stringify(dataObj, null, 2);
+  titleEl.textContent = `地图数据 · ${title}`;
+  viewerEl.textContent = jsonStr;
+
+  downloadBtn.onclick = () => {
+    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  copyBtn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(jsonStr);
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = '已复制';
+      setTimeout(() => { copyBtn.textContent = prev; }, 1200);
+    } catch {
+      copyBtn.textContent = '复制失败';
+    }
+  };
+
+  dialog.showModal();
+}
+
+
+
+
+
+
+
+const LAYER_ORDER = ['universe', 'tiankai', 'qingshuan', 'muqin'];
+
+const state = {
+  mode: 'scene', // 'scene' | 'macro'
+  macroData: null,
+  macroLayerId: 'muqin',
+  macroSelectedId: 'tengjia',
+  macroHoverId: null,
+  scenes: new Map(),
+  sceneId: 'tengjia-city',
+  map: null,
+  player: { x: 10, y: 15, facing: 'se', moving: false },
+  path: [],
+  camera: { x: 0, y: 0, zoom: 1.0, follow: true },
+  hoverTile: null,
+  selectedLandmarkId: null,
+  nearbyLandmarkId: null,
+  showDebug: false,
+  directoryOpen: window.innerWidth > 820,
+  steleAwakened: false,
+  bloodLooted: false,
+  tianshaActive: false,
+  airshipBoost: false,
+  arcaneCeremonyActive: false,
+  spellTowerActive: false,
+  swampHerbLooted: false,
+  royalPoolActive: false,
+  reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false,
+  keys: new Set(),
+};
+
+let isoRenderer;
+let macroRenderer;
+let toastTimer = null;
+
+function showToast(msg, duration = 3000) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), duration);
+}
+
+function setFade(active) {
+  const el = document.getElementById('scene-fade');
+  if (el) el.classList.toggle('active', active);
+}
+
+async function init() {
+  setupDialogFallbacks();
+
+  const isoCanvas = document.getElementById('iso-canvas');
+  const macroCanvas = document.getElementById('macro-canvas');
+  isoRenderer = new IsoRenderer(isoCanvas);
+  macroRenderer = new MacroRenderer(macroCanvas);
+
+  const [macroRaw, tengjiaRaw, forestRaw, duanyanRaw, swampRaw] = await Promise.all([
+    loadJsonData('macro-world', './data/macro-world.json'),
+    loadJsonData('tengjia-city', './data/tengjia-city.json'),
+    loadJsonData('annihilation-forest', './data/annihilation-forest.json'),
+    loadJsonData('duanyan-city', './data/duanyan-city.json'),
+    loadJsonData('blood-swamp', './data/blood-swamp.json'),
+  ]);
+
+  state.macroData = macroRaw;
+  state.scenes.set('tengjia-city', compileSceneMap(tengjiaRaw));
+  state.scenes.set('annihilation-forest', compileSceneMap(forestRaw));
+  state.scenes.set('duanyan-city', compileSceneMap(duanyanRaw));
+  state.scenes.set('blood-swamp', compileSceneMap(swampRaw));
+
+  bindUI(isoCanvas, macroCanvas);
+  enterScene('tengjia-city', null, true);
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const tSec = now / 1000;
+
+    if (state.mode === 'scene') {
+      updateSimulation(dt);
+      isoRenderer.render(state, tSec);
+      isoRenderer.renderMinimap(document.getElementById('minimap-canvas'), state);
+    } else if (state.macroData) {
+      const layer = state.macroData.layers[state.macroLayerId];
+      macroRenderer.render(layer, state.macroSelectedId, state.macroHoverId, tSec, { directoryOpen: state.directoryOpen });
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function bindUI(isoCanvas, macroCanvas) {
+  // 顶部视图切换
+  document.getElementById('tab-macro').addEventListener('click', () => switchMode('macro'));
+  document.getElementById('tab-tengjia').addEventListener('click', () => enterScene('tengjia-city'));
+  document.getElementById('tab-forest').addEventListener('click', () => enterScene('annihilation-forest'));
+  document.getElementById('tab-duanyan').addEventListener('click', () => enterScene('duanyan-city'));
+  document.getElementById('tab-swamp').addEventListener('click', () => enterScene('blood-swamp'));
+
+  // 工具按钮
+  document.getElementById('btn-debug').addEventListener('click', (e) => {
+    state.showDebug = !state.showDebug;
+    e.currentTarget.setAttribute('aria-pressed', String(state.showDebug));
+    showToast(state.showDebug ? '已开启：网格 / 碰撞掩码 / 分区叠加' : '已关闭调试叠加层', 1800);
+  });
+
+  document.getElementById('btn-directory').addEventListener('click', (e) => {
+    state.directoryOpen = !state.directoryOpen;
+    syncDirectoryPanel();
+    e.currentTarget.setAttribute('aria-pressed', String(state.directoryOpen));
+  });
+  document.getElementById('btn-close-dir').addEventListener('click', () => {
+    state.directoryOpen = false;
+    syncDirectoryPanel();
+    document.getElementById('btn-directory').setAttribute('aria-pressed', 'false');
+  });
+
+  document.getElementById('btn-recenter').addEventListener('click', () => {
+    state.camera.follow = true;
+    centerCameraOn(state.player.x, state.player.y);
+  });
+
+  document.getElementById('btn-zoom-in').addEventListener('click', () => adjustZoom(1.2));
+  document.getElementById('btn-zoom-out').addEventListener('click', () => adjustZoom(1 / 1.2));
+
+  document.getElementById('btn-json').addEventListener('click', () => {
+    if (state.mode === 'macro') {
+      openJsonDialog('四层宏观舆图', state.macroData, 'macro-world.json');
+    } else {
+      openJsonDialog(state.map.name, state.map.raw, `${state.map.id}.json`);
+    }
+  });
+
+  document.getElementById('btn-help').addEventListener('click', () => {
+    document.getElementById('help-dialog').showModal();
+  });
+
+  document.getElementById('interact-btn').addEventListener('click', () => triggerNearbyInteract());
+
+  // 弹窗关闭复位 returnValue
+  for (const dlg of document.querySelectorAll('dialog')) {
+    dlg.addEventListener('close', () => { dlg.returnValue = ''; });
+  }
+
+  // 键盘输入
+  window.addEventListener('keydown', (e) => {
+    if (document.querySelector('dialog[open]')) return;
+    const k = e.key.toLowerCase();
+    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
+    state.keys.add(k);
+    if (k === 'm') {
+      switchMode(state.mode === 'macro' ? 'scene' : 'macro');
+    } else if (k === 'g') {
+      document.getElementById('btn-debug').click();
+    } else if (k === 'c' && state.mode === 'scene') {
+      state.camera.follow = true;
+      centerCameraOn(state.player.x, state.player.y);
+    } else if (k === 'e' && state.mode === 'scene') {
+      triggerNearbyInteract();
+    }
+  });
+
+  window.addEventListener('keyup', (e) => state.keys.delete(e.key.toLowerCase()));
+  window.addEventListener('blur', () => state.keys.clear());
+
+  // 等距画布拖拽、缩放与点击寻路
+  let dragging = false;
+  let moved = false;
+  let startX = 0;
+  let startY = 0;
+  let camStartX = 0;
+  let camStartY = 0;
+
+  isoCanvas.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    camStartX = state.camera.x;
+    camStartY = state.camera.y;
+    isoCanvas.setPointerCapture(e.pointerId);
+    isoCanvas.classList.add('grabbing');
+  });
+
+  isoCanvas.addEventListener('pointermove', (e) => {
+    if (dragging) {
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) > 6) {
+        moved = true;
+        state.camera.follow = false;
+      }
+      if (moved) {
+        state.camera.x = camStartX + dx;
+        state.camera.y = camStartY + dy;
+      }
+    }
+    const world = screenToIsoWorld(isoCanvas, e.clientX, e.clientY);
+    state.hoverTile = pickTile(world.x, world.y, state.map);
+  });
+
+  isoCanvas.addEventListener('pointerup', (e) => {
+    if (!dragging) return;
+    dragging = false;
+    isoCanvas.classList.remove('grabbing');
+    isoCanvas.releasePointerCapture?.(e.pointerId);
+    if (!moved) {
+      handleSceneClick(isoCanvas, e.clientX, e.clientY);
+    }
+  });
+
+  isoCanvas.addEventListener('pointerleave', () => {
+    state.hoverTile = null;
+  });
+
+  isoCanvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    const rect = isoCanvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left - rect.width * 0.5;
+    const my = e.clientY - rect.top - rect.height * 0.5;
+    const oldZ = state.camera.zoom;
+    const newZ = Math.max(0.45, Math.min(2.2, oldZ * factor));
+    state.camera.x = mx - (mx - state.camera.x) * (newZ / oldZ);
+    state.camera.y = my - (my - state.camera.y) * (newZ / oldZ);
+    state.camera.zoom = newZ;
+  }, { passive: false });
+
+  // 雷达小地图点击快速跳转与寻路
+  const miniCanvas = document.getElementById('minimap-canvas');
+  miniCanvas.addEventListener('click', (e) => {
+    if (!state.map) return;
+    const rect = miniCanvas.getBoundingClientRect();
+    const gx = Math.floor(((e.clientX - rect.left) / rect.width) * state.map.width);
+    const gy = Math.floor(((e.clientY - rect.top) / rect.height) * state.map.height);
+    const path = findPath(state.map, state.player.x, state.player.y, gx, gy);
+    state.path = path;
+    state.camera.follow = true;
+    centerCameraOn(gx, gy);
+  });
+
+  // 宏观舆图点击与悬停
+  macroCanvas.addEventListener('pointermove', (e) => {
+    const hit = macroRenderer.hitTest(e.clientX, e.clientY);
+    state.macroHoverId = hit ? hit.id : null;
+    macroCanvas.classList.toggle('pointer', Boolean(hit));
+  });
+
+  macroCanvas.addEventListener('click', (e) => {
+    const hit = macroRenderer.hitTest(e.clientX, e.clientY);
+    if (!hit) return;
+    state.macroSelectedId = hit.id;
+    renderMacroDetail(hit);
+  });
+
+  macroCanvas.addEventListener('dblclick', (e) => {
+    const hit = macroRenderer.hitTest(e.clientX, e.clientY);
+    if (!hit) return;
+    if (hit.sceneId) enterScene(hit.sceneId);
+    else if (hit.drillLayer) setMacroLayer(hit.drillLayer);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 820 && state.directoryOpen) syncDirectoryPanel();
+  });
+}
+
+function screenToIsoWorld(canvas, clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  const sx = clientX - rect.left;
+  const sy = clientY - rect.top;
+  return {
+    x: (sx - rect.width * 0.5 - state.camera.x) / state.camera.zoom,
+    y: (sy - rect.height * 0.5 - state.camera.y) / state.camera.zoom,
+  };
+}
+
+function centerCameraOn(gx, gy) {
+  if (!state.map) return;
+  const elev = state.map.elevations[Math.round(gy)]?.[Math.round(gx)] || 0;
+  const pt = gridToIso(gx, gy, elev, state.map.tileWidth, state.map.tileHeight);
+  state.camera.x = -pt.x * state.camera.zoom;
+  state.camera.y = -pt.y * state.camera.zoom;
+}
+
+function adjustZoom(factor) {
+  const oldZ = state.camera.zoom;
+  const newZ = Math.max(0.45, Math.min(2.2, oldZ * factor));
+  state.camera.x *= newZ / oldZ;
+  state.camera.y *= newZ / oldZ;
+  state.camera.zoom = newZ;
+}
+
+function handleSceneClick(canvas, clientX, clientY) {
+  const world = screenToIsoWorld(canvas, clientX, clientY);
+  const tile = pickTile(world.x, world.y, state.map);
+  if (!tile) return;
+
+  // 优先判断是否点到地标附近（距离 <= 1.75）
+  let hitLm = null;
+  let bestD = 1.75;
+  for (const lm of state.map.landmarks) {
+    const d = Math.hypot(tile.x - lm.x, tile.y - lm.y);
+    if (d < bestD) {
+      bestD = d;
+      hitLm = lm;
+    }
+  }
+
+  // 如果点的是传送门或地标，直接打开信息卡或寻路
+  if (hitLm && (Math.hypot(state.player.x - hitLm.x, state.player.y - hitLm.y) <= 3.6 || !state.map.walkable[tile.y][tile.x])) {
+    state.selectedLandmarkId = hitLm.id;
+    syncDirectoryActive();
+    openLandmarkDialog(hitLm, handleLandmarkAction);
+    return;
+  }
+
+  const path = findPath(state.map, state.player.x, state.player.y, tile.x, tile.y);
+  if (path.length > 0) {
+    state.path = path;
+    state.camera.follow = true;
+  }
+  if (hitLm) {
+    state.selectedLandmarkId = hitLm.id;
+    syncDirectoryActive();
+  }
+}
+
+function handleLandmarkAction(action) {
+  if (action === 'awaken_stele') {
+    state.steleAwakened = true;
+    showToast('觉魂碑共鸣！三生铠魂觉醒：枯草 → 耀金 → 残破玉鼎，石碑轰然龟裂！', 4200);
+  } else if (action === 'call_airship') {
+    state.airshipBoost = !state.airshipBoost;
+    showToast(state.airshipBoost ? '幕秦侯府「乘风号」龙头飞舟正低空掠过神石广场！' : '「乘风号」已重新升入万里高空巡航。', 3200);
+  } else if (action === 'enter_forest') {
+    enterScene('annihilation-forest', { x: 6, y: 31 });
+  } else if (action === 'enter_city') {
+    enterScene('tengjia-city', { x: 6, y: 22 });
+  } else if (action === 'open_muqin') {
+    state.macroLayerId = 'muqin';
+    switchMode('macro');
+  } else if (action === 'loot_blood_rock') {
+    state.bloodLooted = true;
+    showToast('在血煞岩山谷击退一级元兽，获得奇宝线索（原著中柳家与佣兵联盟正于此争锋）！', 4000);
+  } else if (action === 'activate_tiansha') {
+    state.tianshaActive = true;
+    showToast('天煞冥眼幽光暴涨！万年前圣人留下的「远古洞府」开启，三件中级灵宝现世！', 4200);
+  } else if (action === 'start_arcane_ceremony') {
+    state.arcaneCeremonyActive = !state.arcaneCeremonyActive;
+    state.airshipBoost = state.arcaneCeremonyActive;
+    showToast('奥术大典钟鸣响彻断岩城！安定城苏阳、邺阳城周毅共聚高台。', 3800);
+  } else if (action === 'challenge_spell_tower') {
+    state.spellTowerActive = true;
+    showToast('灵咒塔九层禁制金光大作！破开精神威压，第八层封存四品元阵！', 4200);
+  } else if (action === 'enter_duanyan') {
+    enterScene('duanyan-city', { x: 40, y: 24 });
+  } else if (action === 'enter_swamp') {
+    enterScene('blood-swamp', { x: 6, y: 32 });
+  } else if (action === 'collect_swamp_herb') {
+    state.swampHerbLooted = true;
+    showToast('于血色泥潭边缘采得珍稀灵药，谨防沼泽下潜伏元兽偷袭！', 3600);
+  } else if (action === 'soak_royal_pool') {
+    state.royalPoolActive = true;
+    showToast('九极皇元池沸腾！三滴九轮皇极境精血纹理入体，修为直逼半步皇极境！', 4200);
+  }
+}
+
+function triggerNearbyInteract() {
+  if (!state.nearbyLandmarkId || !state.map) return;
+  const lm = state.map.landmarksById.get(state.nearbyLandmarkId);
+  if (lm) {
+    state.selectedLandmarkId = lm.id;
+    syncDirectoryActive();
+    openLandmarkDialog(lm, handleLandmarkAction);
+  }
+}
+
+function updateSimulation(dt) {
+  const map = state.map;
+  if (!map) return;
+
+  // 键盘移动矢量（映射至等距屏幕上下左右，操作直觉顺滑）
+  let sx = 0;
+  let sy = 0;
+  if (state.keys.has('w') || state.keys.has('arrowup')) sy -= 1;
+  if (state.keys.has('s') || state.keys.has('arrowdown')) sy += 1;
+  if (state.keys.has('a') || state.keys.has('arrowleft')) sx -= 1;
+  if (state.keys.has('d') || state.keys.has('arrowright')) sx += 1;
+
+  const speed = 5.4;
+  let moved = false;
+
+  if (sx !== 0 || sy !== 0) {
+    state.path = [];
+    // 屏幕方向 -> 等距网格方向
+    let dx = sx + sy;
+    let dy = sy - sx;
+    const len = Math.hypot(dx, dy) || 1;
+    dx /= len;
+    dy /= len;
+    const nx = state.player.x + dx * speed * dt;
+    const ny = state.player.y + dy * speed * dt;
+    if (isWalkablePos(map, nx, state.player.y)) {
+      state.player.x = nx;
+      moved = true;
+    }
+    if (isWalkablePos(map, state.player.x, ny)) {
+      state.player.y = ny;
+      moved = true;
+    }
+    state.player.facing = getFacingFromDelta(dx, dy) || state.player.facing;
+    state.camera.follow = true;
+  } else if (state.path.length > 0) {
+    const next = state.path[0];
+    const dx = next.x - state.player.x;
+    const dy = next.y - state.player.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 0.14) {
+      state.player.x = next.x;
+      state.player.y = next.y;
+      state.path.shift();
+    } else {
+      const step = Math.min(dist, speed * dt);
+      state.player.x += (dx / dist) * step;
+      state.player.y += (dy / dist) * step;
+      state.player.facing = getFacingFromDelta(dx, dy) || state.player.facing;
+    }
+    moved = true;
+  }
+
+  state.player.moving = moved;
+
+  // 跟随摄像机平滑插值
+  if (state.camera.follow) {
+    const elev = map.elevations[Math.round(state.player.y)]?.[Math.round(state.player.x)] || 0;
+    const pt = gridToIso(state.player.x, state.player.y, elev, map.tileWidth, map.tileHeight);
+    const tx = -pt.x * state.camera.zoom;
+    const ty = -pt.y * state.camera.zoom;
+    state.camera.x += (tx - state.camera.x) * Math.min(1, dt * 8);
+    state.camera.y += (ty - state.camera.y) * Math.min(1, dt * 8);
+  }
+
+  // 更新当前分区文字
+  const gx = Math.max(0, Math.min(map.width - 1, Math.round(state.player.x)));
+  const gy = Math.max(0, Math.min(map.height - 1, Math.round(state.player.y)));
+  const zId = map.zoneIds[gy][gx];
+  const zoneName = zId ? map.zonesById.get(zId)?.name : map.name;
+  document.getElementById('hud-zone').textContent = zoneName || map.name;
+  document.getElementById('hud-coords').textContent = `${map.name} · (${gx}, ${gy}) · 高程 ${map.elevations[gy][gx].toFixed(1)}`;
+
+  // 检测附近可交互地标
+  let near = null;
+  let nearD = 2.6;
+  for (const lm of map.landmarks) {
+    const d = Math.hypot(state.player.x - lm.x, state.player.y - lm.y);
+    if (d < nearD) {
+      nearD = d;
+      near = lm;
+    }
+  }
+  state.nearbyLandmarkId = near ? near.id : null;
+  const promptEl = document.getElementById('interact-prompt');
+  if (near) {
+    document.getElementById('interact-label').textContent = near.name;
+    document.getElementById('interact-btn').textContent = near.actionLabel || '查看典故 (E)';
+    promptEl.classList.remove('hidden');
+  } else {
+    promptEl.classList.add('hidden');
+  }
+}
+
+function isWalkablePos(map, x, y) {
+  const gx = Math.round(x);
+  const gy = Math.round(y);
+  if (gx < 0 || gy < 0 || gx >= map.width || gy >= map.height) return false;
+  return Boolean(map.walkable[gy][gx]);
+}
+
+function enterScene(sceneId, customSpawn = null, instant = false) {
+  const target = state.scenes.get(sceneId);
+  if (!target) return;
+
+  const apply = () => {
+    state.mode = 'scene';
+    state.sceneId = sceneId;
+    state.map = target;
+    const sp = customSpawn || target.spawn;
+    state.player.x = sp.x;
+    state.player.y = sp.y;
+    state.player.facing = sp.facing || 'se';
+    state.player.moving = false;
+    state.path = [];
+    state.selectedLandmarkId = null;
+    state.camera.zoom = sceneId === 'tengjia-city' ? 0.85 : 0.92;
+    state.camera.follow = true;
+    centerCameraOn(sp.x, sp.y);
+    syncModeUI();
+    buildDirectoryList();
+    setFade(false);
+    showToast(`已进入 ${target.name}（点击地面寻路，按 WASD 漫游）`, 2600);
+  };
+
+  if (instant) {
+    apply();
+  } else {
+    setFade(true);
+    setTimeout(apply, 220);
+  }
+}
+
+function switchMode(mode) {
+  state.mode = mode;
+  syncModeUI();
+  if (mode === 'macro') {
+    setMacroLayer(state.macroLayerId);
+  } else {
+    buildDirectoryList();
+  }
+}
+
+function setMacroLayer(layerId) {
+  state.macroLayerId = layerId;
+  const layer = state.macroData.layers[layerId];
+  if (!layer) return;
+
+  const strip = document.getElementById('layer-strip');
+  strip.innerHTML = '';
+  for (const id of LAYER_ORDER) {
+    const l = state.macroData.layers[id];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'layer-chip';
+    btn.textContent = l.breadcrumb;
+    btn.setAttribute('aria-current', id === layerId ? 'true' : 'false');
+    btn.addEventListener('click', () => setMacroLayer(id));
+    strip.append(btn);
+  }
+
+  document.getElementById('hud-zone').textContent = layer.name;
+  document.getElementById('hud-coords').textContent = layer.subtitle;
+
+  const firstInteractive = layer.nodes.find((n) => n.sceneId || n.drillLayer) || layer.nodes[0];
+  state.macroSelectedId = firstInteractive ? firstInteractive.id : null;
+  if (firstInteractive) renderMacroDetail(firstInteractive);
+  buildDirectoryList();
+}
+
+function renderMacroDetail(node) {
+  const card = document.getElementById('macro-detail-card');
+  if (!node) {
+    card.classList.add('hidden');
+    return;
+  }
+  card.classList.remove('hidden');
+  document.getElementById('macro-detail-title').textContent = node.name;
+  const meta = document.getElementById('macro-detail-meta');
+  meta.innerHTML = '';
+  for (const val of [node.chapter, node.realm, node.faction].filter(Boolean)) {
+    const span = document.createElement('span');
+    span.textContent = val;
+    meta.append(span);
+  }
+  document.getElementById('macro-detail-desc').textContent = node.summary || '';
+
+  const actions = document.getElementById('macro-detail-actions');
+  actions.innerHTML = '';
+  if (node.sceneId) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'primary-btn';
+    b.textContent = `进入 ${node.name}（2.5D 探索）`;
+    b.addEventListener('click', () => enterScene(node.sceneId));
+    actions.append(b);
+  }
+  if (node.drillLayer) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'primary-btn accent';
+    b.textContent = `下钻查看 ${state.macroData.layers[node.drillLayer].breadcrumb}`;
+    b.addEventListener('click', () => setMacroLayer(node.drillLayer));
+    actions.append(b);
+  }
+}
+
+function syncModeUI() {
+  const isMacro = state.mode === 'macro';
+  document.getElementById('iso-canvas').classList.toggle('hidden', isMacro);
+  document.getElementById('macro-canvas').classList.toggle('hidden', !isMacro);
+  document.getElementById('layer-strip').classList.toggle('hidden', !isMacro);
+  document.getElementById('macro-detail-card').classList.toggle('hidden', !isMacro);
+  document.getElementById('minimap-card').classList.toggle('hidden', isMacro);
+  document.getElementById('scene-controls').classList.toggle('hidden', isMacro);
+  document.getElementById('btn-debug').classList.toggle('hidden', isMacro);
+  if (isMacro) document.getElementById('interact-prompt').classList.add('hidden');
+
+  document.getElementById('tab-macro').setAttribute('aria-pressed', String(isMacro));
+  document.getElementById('tab-tengjia').setAttribute('aria-pressed', String(!isMacro && state.sceneId === 'tengjia-city'));
+  document.getElementById('tab-forest').setAttribute('aria-pressed', String(!isMacro && state.sceneId === 'annihilation-forest'));
+  document.getElementById('tab-duanyan').setAttribute('aria-pressed', String(!isMacro && state.sceneId === 'duanyan-city'));
+  document.getElementById('tab-swamp').setAttribute('aria-pressed', String(!isMacro && state.sceneId === 'blood-swamp'));
+
+  document.getElementById('hud-mode-badge').textContent = isMacro ? '宏观舆图' : '2.5D 场景';
+  syncDirectoryPanel();
+}
+
+function syncDirectoryPanel() {
+  document.getElementById('directory-panel').classList.toggle('collapsed', !state.directoryOpen);
+}
+
+function buildDirectoryList() {
+  const list = document.getElementById('directory-list');
+  const title = document.getElementById('directory-title');
+  list.innerHTML = '';
+
+  if (state.mode === 'macro') {
+    const layer = state.macroData.layers[state.macroLayerId];
+    title.textContent = `${layer.breadcrumb} · 节点`;
+    for (const n of layer.nodes) {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `landmark-item${state.macroSelectedId === n.id ? ' active' : ''}`;
+      btn.innerHTML = `
+        <div class="landmark-top">
+          <span class="landmark-name">${n.name}</span>
+          <span class="landmark-tag ${n.sceneId || n.drillLayer ? 'portal' : ''}">${n.sceneId ? '2.5D' : n.drillLayer ? '下钻' : '舆图'}</span>
+        </div>
+        <div class="landmark-sub">${n.faction || n.chapter || ''}</div>`;
+      btn.addEventListener('click', () => {
+        state.macroSelectedId = n.id;
+        renderMacroDetail(n);
+        buildDirectoryList();
+      });
+      li.append(btn);
+      list.append(li);
+    }
+    return;
+  }
+
+  title.textContent = `${state.map.name} · 地标`;
+  for (const lm of state.map.landmarks) {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `landmark-item${state.selectedLandmarkId === lm.id ? ' active' : ''}`;
+    btn.innerHTML = `
+      <div class="landmark-top">
+        <span class="landmark-name">${lm.name.split(' · ')[0]}</span>
+        <span class="landmark-tag ${lm.category === '传送' || lm.category === '宏观航线' ? 'portal' : ''}">${lm.category}</span>
+      </div>
+      <div class="landmark-sub">${lm.chapter || ''} · ${lm.faction || ''}</div>`;
+    btn.addEventListener('click', () => {
+      state.selectedLandmarkId = lm.id;
+      syncDirectoryActive();
+      const path = findPath(state.map, state.player.x, state.player.y, lm.x, lm.y);
+      if (path.length) state.path = path;
+      state.camera.follow = false;
+      centerCameraOn(lm.x, lm.y);
+      if (window.innerWidth <= 820) {
+        state.directoryOpen = false;
+        syncDirectoryPanel();
+      }
+    });
+    btn.addEventListener('dblclick', () => openLandmarkDialog(lm, handleLandmarkAction));
+    li.append(btn);
+    list.append(li);
+  }
+}
+
+function syncDirectoryActive() {
+  const buttons = document.querySelectorAll('#directory-list .landmark-item');
+  if (state.mode === 'scene') {
+    state.map.landmarks.forEach((lm, idx) => {
+      buttons[idx]?.classList.toggle('active', lm.id === state.selectedLandmarkId);
+    });
+  }
+}
+
+init().catch((err) => {
+  console.error(err);
+  showToast(`地图加载失败：${err.message}`, 6000);
+});
+
+})();
+</script>
+</body>
+</html>

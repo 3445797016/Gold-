@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《神魂至尊》2.5D 双层联动地图原型</title>
+  <meta name="description" content="贴合《神魂至尊》原著地理体系的 2.5D 等距斜视角双层地图原型，含四层宏观舆图与藤甲城、湮灭森林可探索场景。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239b3e33'/%3E%3Crect x='5' y='5' width='54' height='54' rx='9' fill='none' stroke='%23f7e7ba' stroke-width='2' stroke-opacity='0.6'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='serif' font-weight='700' fill='%23fff6e6'%3E%E9%AD%82%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">魂</span>
+        <div class="brand-text">
+          <h1>神魂至尊 · 舆图</h1>
+          <p>天铠大陆 2.5D 等距原型 · 忠于原著地理</p>
+        </div>
+      </div>
+
+      <nav class="scene-tabs" aria-label="地图视图切换">
+        <button id="tab-macro" class="tab-btn" type="button" aria-pressed="false">宏观舆图</button>
+        <button id="tab-tengjia" class="tab-btn" type="button" aria-pressed="true">藤甲城</button>
+        <button id="tab-forest" class="tab-btn" type="button" aria-pressed="false">湮灭森林</button>
+        <button id="tab-duanyan" class="tab-btn" type="button" aria-pressed="false">断岩城</button>
+        <button id="tab-swamp" class="tab-btn" type="button" aria-pressed="false">血色沼泽</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-debug" class="icon-btn" type="button" aria-pressed="false" title="切换网格与碰撞掩码 (G)">网格</button>
+        <button id="btn-directory" class="icon-btn" type="button" aria-pressed="true" title="展开/收起地标列表">地标</button>
+        <button id="btn-json" class="icon-btn" type="button" title="检视与下载当前地图 JSON">JSON</button>
+        <button id="btn-help" class="icon-btn" type="button" title="操作说明与快捷键">说明</button>
+      </div>
+    </header>
+
+    <main class="workspace" aria-label="交互地图舞台">
+      <div class="stage">
+        <canvas id="iso-canvas" class="map-canvas" aria-label="2.5D 等距斜视角可探索地图"></canvas>
+        <canvas id="macro-canvas" class="map-canvas hidden" aria-label="四层宏观世界舆图"></canvas>
+
+        <!-- 左上角状态与宏观层级栏 -->
+        <div class="float-top-left">
+          <div class="status-card" role="status" aria-live="polite">
+            <span id="hud-mode-badge" class="status-badge">2.5D 场景</span>
+            <div class="status-meta">
+              <strong id="hud-zone">卓家外院</strong>
+              <span id="hud-coords">藤甲城 · (10, 15)</span>
+            </div>
+          </div>
+
+          <nav id="layer-strip" class="layer-strip hidden" aria-label="宏观界域层级"></nav>
+        </div>
+
+        <!-- 右侧地标/节点目录 -->
+        <aside id="directory-panel" class="directory-panel" aria-label="地标与节点目录">
+          <div class="directory-header">
+            <h2 id="directory-title">藤甲城 · 地标</h2>
+            <button id="btn-close-dir" class="icon-btn" type="button" aria-label="收起地标栏">收起</button>
+          </div>
+          <ul id="directory-list" class="directory-list"></ul>
+        </aside>
+
+        <!-- 靠近地标交互提示 -->
+        <div id="interact-prompt" class="interact-prompt hidden" role="status">
+          <span id="interact-label">觉魂碑</span>
+          <button id="interact-btn" class="primary-btn accent" type="button">触碰觉魂碑</button>
+        </div>
+
+        <!-- 宏观节点详卡 -->
+        <section id="macro-detail-card" class="macro-detail-card hidden" aria-label="当前选中节点详情">
+          <div class="macro-detail-copy">
+            <div class="macro-detail-head">
+              <h3 id="macro-detail-title">藤甲城</h3>
+              <div id="macro-detail-meta" class="macro-detail-meta"></div>
+            </div>
+            <p id="macro-detail-desc"></p>
+          </div>
+          <div id="macro-detail-actions" class="macro-detail-actions"></div>
+        </section>
+
+        <!-- 底部左侧操作控件 -->
+        <div id="scene-controls" class="float-bottom-left">
+          <div class="hud-pill">
+            <button id="btn-zoom-out" class="icon-btn" type="button" aria-label="缩小地图">−</button>
+            <button id="btn-zoom-in" class="icon-btn" type="button" aria-label="放大地图">＋</button>
+            <button id="btn-recenter" class="icon-btn" type="button" title="居中跟随卓文 (C)">回主角</button>
+          </div>
+          <div class="hud-pill hud-hint-text">
+            <span><kbd class="kbd">WASD</kbd> / 点击寻路</span>
+            <span><kbd class="kbd">E</kbd> 交互</span>
+            <span><kbd class="kbd">M</kbd> 舆图</span>
+          </div>
+        </div>
+
+        <!-- 右下角小地图 -->
+        <div id="minimap-card" class="minimap-card">
+          <canvas id="minimap-canvas" width="136" height="136" aria-label="雷达小地图，点击可快速定位"></canvas>
+          <div class="minimap-label">
+            <span>雷达简图</span>
+            <span>点击跳转</span>
+          </div>
+        </div>
+
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+        <div id="scene-fade" class="scene-fade" aria-hidden="true"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 原生 <dialog>：地标典故与互动 -->
+  <dialog id="landmark-dialog" class="xianxia-dialog" closedby="any" aria-labelledby="landmark-dialog-title">
+    <div class="dialog-head">
+      <h1 id="landmark-dialog-title">地标详情</h1>
+      <form method="dialog">
+        <button class="icon-btn" type="submit" value="close" aria-label="关闭窗口">关闭</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <dl id="landmark-dialog-kv" class="dialog-kv"></dl>
+      <p id="landmark-dialog-desc"></p>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog">
+        <button class="icon-btn" type="submit" value="close">稍后再看</button>
+      </form>
+      <button id="landmark-action-btn" class="primary-btn accent hidden" type="button">触发事件</button>
+    </div>
+  </dialog>
+
+  <!-- 原生 <dialog>：JSON 检视与导出 -->
+  <dialog id="json-dialog" class="xianxia-dialog wide" closedby="any" aria-labelledby="json-dialog-title">
+    <div class="dialog-head">
+      <h1 id="json-dialog-title">地图 JSON 数据</h1>
+      <form method="dialog">
+        <button class="icon-btn" type="submit" value="close" aria-label="关闭窗口">关闭</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p>以下结构化数据可直接对接 Phaser / PixiJS / Godot / Unity 关卡加载管线。</p>
+      <pre id="json-viewer" class="json-viewer"></pre>
+    </div>
+    <div class="dialog-foot">
+      <button id="json-copy-btn" class="icon-btn" type="button">复制 JSON</button>
+      <button id="json-download-btn" class="primary-btn" type="button">下载文件</button>
+    </div>
+  </dialog>
+
+  <!-- 原生 <dialog>：操作说明 -->
+  <dialog id="help-dialog" class="xianxia-dialog" closedby="any" aria-labelledby="help-dialog-title">
+    <div class="dialog-head">
+      <h1 id="help-dialog-title">操作说明</h1>
+      <form method="dialog">
+        <button class="icon-btn" type="submit" value="close" aria-label="关闭窗口">关闭</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p>本原型为《神魂至尊》双层联动 2.5D 地图首版，包含「四层宏观舆图」及「藤甲城 / 湮灭森林」两张等距可探索场景。</p>
+      <ul class="guide-list">
+        <li><strong>移动与寻路</strong>：按 <kbd class="kbd">WASD</kbd> / 方向键操控卓文自由行走，或直接点击任意地面触发 A* 自动寻路。</li>
+        <li><strong>视角操控</strong>：拖拽画布自由漫游，滚轮以鼠标指针为中心缩放，点击右下小地图快速跳转，按 <kbd class="kbd">C</kbd> 回到主角。</li>
+        <li><strong>原著交互</strong>：靠近地标按 <kbd class="kbd">E</kbd> 或直接点击地标建筑，可测试<strong>觉魂碑</strong>、召唤<strong>乘风号</strong>、勘探<strong>血煞岩</strong>、开启<strong>天煞冥眼远古洞府</strong>，或从西门往返藤甲城与湮灭森林。</li>
+        <li><strong>开发调试</strong>：按 <kbd class="kbd">G</kbd> 开关网格线、碰撞掩码与分区边界；点击右上 <strong>JSON</strong> 可检视并导出当前地图配置。</li>
+      </ul>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog">
+        <button class="primary-btn" type="submit" value="ok" autofocus>开始探索</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

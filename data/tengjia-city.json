@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "1.0",
+  "id": "tengjia-city",
+  "name": "藤甲城",
+  "subtitle": "青玄皇朝 · 东南幕秦郡 · 低级城池",
+  "width": 44,
+  "height": 44,
+  "tileWidth": 64,
+  "tileHeight": 32,
+  "theme": "city-spring",
+  "ambient": {
+    "skyTint": "#e8f0e7",
+    "fogColor": "rgba(235, 240, 232, 0.22)",
+    "particle": "petal",
+    "airship": {
+      "name": "乘风号",
+      "targetX": 22,
+      "targetY": 19,
+      "enabled": true
+    }
+  },
+  "spawn": { "x": 10, "y": 15, "facing": "se" },
+  "defaultTerrain": "grass",
+  "zones": [
+    { "id": "zhuo-outer", "name": "卓家外院", "x": 6, "y": 13, "w": 6, "h": 5, "color": "rgba(47, 122, 109, 0.24)" },
+    { "id": "zhuo-inner", "name": "卓家内院 · 演武场", "x": 6, "y": 7, "w": 11, "h": 6, "color": "rgba(47, 122, 109, 0.34)" },
+    { "id": "zhuo-market", "name": "卓家坊市", "x": 7, "y": 19, "w": 8, "h": 5, "color": "rgba(184, 138, 46, 0.22)" },
+    { "id": "shenshi-plaza", "name": "神石广场", "x": 17, "y": 17, "w": 11, "h": 10, "color": "rgba(210, 178, 96, 0.28)" },
+    { "id": "trade-hall", "name": "交易会所", "x": 29, "y": 17, "w": 8, "h": 9, "color": "rgba(196, 118, 52, 0.25)" },
+    { "id": "wang-estate", "name": "王家大院", "x": 29, "y": 7, "w": 9, "h": 8, "color": "rgba(168, 68, 56, 0.22)" },
+    { "id": "wang-market", "name": "王家坊市", "x": 29, "y": 15, "w": 7, "h": 2, "color": "rgba(168, 98, 62, 0.22)" },
+    { "id": "liu-estate", "name": "柳家大院", "x": 7, "y": 28, "w": 10, "h": 8, "color": "rgba(110, 96, 148, 0.20)" },
+    { "id": "liu-market", "name": "柳家坊市", "x": 10, "y": 25, "w": 6, "h": 3, "color": "rgba(110, 96, 148, 0.18)" },
+    { "id": "lord-manor", "name": "城主府", "x": 18, "y": 30, "w": 9, "h": 7, "color": "rgba(38, 96, 108, 0.28)" },
+    { "id": "suburb-road", "name": "西郊官道 · 往湮灭森林", "x": 0, "y": 19, "w": 5, "h": 6, "color": "rgba(86, 122, 74, 0.26)" }
+  ],
+  "terrainRects": [
+    { "x": 0, "y": 0, "w": 44, "h": 44, "terrain": "grass", "elev": 0, "walkable": true },
+    { "x": 1, "y": 1, "w": 42, "h": 2, "terrain": "water", "elev": 0, "walkable": false },
+    { "x": 1, "y": 41, "w": 42, "h": 2, "terrain": "water", "elev": 0, "walkable": false },
+    { "x": 1, "y": 1, "w": 2, "h": 42, "terrain": "water", "elev": 0, "walkable": false },
+    { "x": 41, "y": 1, "w": 2, "h": 42, "terrain": "water", "elev": 0, "walkable": false },
+
+    { "x": 4, "y": 4, "w": 36, "h": 36, "terrain": "dirt", "elev": 0, "walkable": true },
+    { "x": 5, "y": 5, "w": 34, "h": 34, "terrain": "grass_city", "elev": 0, "walkable": true },
+
+    { "x": 21, "y": 40, "w": 3, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
+    { "x": 21, "y": 0, "w": 3, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
+    { "x": 0, "y": 21, "w": 5, "h": 3, "terrain": "bridge", "elev": 0, "walkable": true },
+    { "x": 39, "y": 21, "w": 5, "h": 3, "terrain": "bridge", "elev": 0, "walkable": true },
+
+    { "x": 4, "y": 21, "w": 36, "h": 3, "terrain": "road", "elev": 0, "walkable": true },
+    { "x": 21, "y": 4, "w": 3, "h": 36, "terrain": "road", "elev": 0, "walkable": true },
+    { "x": 12, "y": 16, "w": 24, "h": 2, "terrain": "road", "elev": 0, "walkable": true },
+    { "x": 16, "y": 27, "w": 18, "h": 2, "terrain": "road", "elev": 0, "walkable": true },
+    { "x": 28, "y": 7, "w": 1, "h": 29, "terrain": "road", "elev": 0, "walkable": true },
+    { "x": 16, "y": 7, "w": 1, "h": 30, "terrain": "road", "elev": 0, "walkable": true },
+
+    { "x": 17, "y": 17, "w": 11, "h": 10, "terrain": "jade_stone", "elev": 1, "walkable": true },
+    { "x": 21, "y": 23, "w": 3, "h": 3, "terrain": "arena", "elev": 1.35, "walkable": true },
+
+    { "x": 6, "y": 7, "w": 10, "h": 10, "terrain": "courtyard", "elev": 0, "walkable": true },
+    { "x": 10, "y": 11, "w": 5, "h": 4, "terrain": "flagstone", "elev": 0.4, "walkable": true },
+    { "x": 7, "y": 19, "w": 8, "h": 5, "terrain": "market", "elev": 0, "walkable": true },
+
+    { "x": 29, "y": 17, "w": 8, "h": 9, "terrain": "gold_stone", "elev": 0.5, "walkable": true },
+
+    { "x": 29, "y": 7, "w": 9, "h": 8, "terrain": "courtyard_warm", "elev": 0, "walkable": true },
+    { "x": 29, "y": 15, "w": 7, "h": 2, "terrain": "market", "elev": 0, "walkable": true },
+
+    { "x": 7, "y": 28, "w": 9, "h": 8, "terrain": "courtyard_cool", "elev": 0, "walkable": true },
+    { "x": 10, "y": 25, "w": 6, "h": 3, "terrain": "market", "elev": 0, "walkable": true },
+
+    { "x": 18, "y": 30, "w": 9, "h": 7, "terrain": "jade_stone", "elev": 0.65, "walkable": true },
+
+    { "x": 20, "y": 6, "w": 2, "h": 10, "terrain": "water", "elev": 0, "walkable": false },
+    { "x": 20, "y": 11, "w": 3, "h": 2, "terrain": "bridge", "elev": 0, "walkable": true },
+    { "x": 25, "y": 6, "w": 3, "h": 3, "terrain": "water", "elev": 0, "walkable": false },
+    { "x": 31, "y": 31, "w": 5, "h": 4, "terrain": "water", "elev": 0, "walkable": false },
+    { "x": 32, "y": 30, "w": 1, "h": 6, "terrain": "grass_city", "elev": 0, "walkable": true },
+    { "x": 32, "y": 32, "w": 2, "h": 2, "terrain": "bridge", "elev": 0, "walkable": true }
+  ],
+  "wallLoops": [
+    { "x1": 4, "y1": 4, "x2": 39, "y2": 39, "gaps": [[21, 39, 3, 1], [21, 4, 3, 1], [4, 21, 1, 3], [39, 21, 1, 3]], "style": "city_wall" }
+  ],
+  "courtyardWalls": [
+    { "x1": 6, "y1": 7, "x2": 15, "y2": 17, "gaps": [[10, 17, 2, 1], [15, 13, 1, 2]] },
+    { "x1": 29, "y1": 7, "x2": 37, "y2": 14, "gaps": [[32, 14, 2, 1], [29, 10, 1, 2]] },
+    { "x1": 7, "y1": 28, "x2": 15, "y2": 35, "gaps": [[11, 28, 2, 1], [15, 31, 1, 2]] },
+    { "x1": 18, "y1": 30, "x2": 26, "y2": 36, "gaps": [[21, 30, 3, 1], [21, 36, 3, 1]] }
+  ],
+  "buildings": [
+    { "id": "gate_south", "name": "藤甲城正门", "type": "gate", "x": 21, "y": 39, "w": 3, "h": 1, "walkable": true, "color": "#8f3d32", "landmarkId": "lm_south_gate" },
+    { "id": "gate_west", "name": "西门 · 城郊关口", "type": "gate", "x": 4, "y": 21, "w": 1, "h": 3, "walkable": true, "color": "#4f6b64", "landmarkId": "lm_west_gate" },
+    { "id": "gate_north", "name": "北门", "type": "gate", "x": 21, "y": 4, "w": 3, "h": 1, "walkable": true, "color": "#4f6b64" },
+    { "id": "gate_east", "name": "东门", "type": "gate", "x": 39, "y": 21, "w": 1, "h": 3, "walkable": true, "color": "#4f6b64" },
+
+    { "id": "tower_nw", "name": "西北角楼", "type": "watchtower", "x": 4, "y": 4, "w": 1, "h": 1 },
+    { "id": "tower_ne", "name": "东北角楼", "type": "watchtower", "x": 39, "y": 4, "w": 1, "h": 1 },
+    { "id": "tower_sw", "name": "西南角楼", "type": "watchtower", "x": 4, "y": 39, "w": 1, "h": 1 },
+    { "id": "tower_se", "name": "东南角楼", "type": "watchtower", "x": 39, "y": 39, "w": 1, "h": 1 },
+
+    { "id": "zhuo_attic", "name": "卓文阁楼", "type": "pavilion_old", "x": 8, "y": 15, "w": 1, "h": 1, "landmarkId": "lm_zhuo_outer" },
+    { "id": "zhuo_main", "name": "卓家内院主殿", "type": "hall_jade", "x": 9, "y": 8, "w": 3, "h": 2, "landmarkId": "lm_zhuo_inner" },
+    { "id": "zhuo_manual", "name": "功法阁", "type": "pagoda", "x": 14, "y": 8, "w": 2, "h": 2, "levels": 3, "roof": "#2d6f6a", "landmarkId": "lm_gongfa" },
+    { "id": "zhuo_qianlong", "name": "潜龙阁", "type": "pavilion", "x": 7, "y": 10, "w": 1, "h": 2, "roof": "#3c7c72", "landmarkId": "lm_qianlong" },
+    { "id": "zhuo_ningxiang", "name": "凝香阁", "type": "pavilion", "x": 14, "y": 12, "w": 1, "h": 1, "roof": "#b26d68", "landmarkId": "lm_ningxiang" },
+    { "id": "zhuo_bailian", "name": "白莲阁", "type": "pavilion", "x": 7, "y": 13, "w": 1, "h": 1, "roof": "#7b8fa0" },
+
+    { "id": "stele_soul", "name": "觉魂碑", "type": "stele_soul", "x": 12, "y": 12, "w": 1, "h": 1, "landmarkId": "lm_juahun" },
+    { "id": "stele_shenshi", "name": "神石方碑", "type": "monolith", "x": 22, "y": 21, "w": 1, "h": 1, "landmarkId": "lm_shenshi" },
+
+    { "id": "trade_main", "name": "交易会所主楼", "type": "guild_hall", "x": 32, "y": 20, "w": 3, "h": 2, "levels": 2, "roof": "#b8872c", "landmarkId": "lm_trade_hall" },
+    { "id": "trade_wing", "name": "奥术炼器坊", "type": "pavilion", "x": 35, "y": 23, "w": 2, "h": 1, "roof": "#a85f32" },
+
+    { "id": "wang_main", "name": "王家主殿", "type": "hall_cinnabar", "x": 32, "y": 9, "w": 3, "h": 2, "landmarkId": "lm_wang" },
+    { "id": "wang_side", "name": "王家武堂", "type": "pavilion", "x": 36, "y": 11, "w": 1, "h": 2, "roof": "#964638" },
+
+    { "id": "liu_main", "name": "柳家主殿", "type": "hall_slate", "x": 10, "y": 32, "w": 3, "h": 2, "landmarkId": "lm_liu" },
+    { "id": "liu_side", "name": "柳家议事厅", "type": "pavilion", "x": 14, "y": 30, "w": 1, "h": 2, "roof": "#585f78" },
+
+    { "id": "lord_main", "name": "城主府大殿", "type": "palace", "x": 21, "y": 33, "w": 4, "h": 2, "levels": 2, "roof": "#28606d", "landmarkId": "lm_lord" },
+
+    { "id": "inn_house", "name": "迎客酒楼", "type": "pavilion", "x": 34, "y": 29, "w": 2, "h": 1, "roof": "#8e5f36" },
+    { "id": "dock_sign", "name": "东北飞舟航标", "type": "beacon", "x": 37, "y": 5, "w": 1, "h": 1, "landmarkId": "lm_airship_route" },
+
+    { "id": "cauldron_1", "name": "青铜灵鼎", "type": "cauldron", "x": 18, "y": 18, "w": 1, "h": 1 },
+    { "id": "cauldron_2", "name": "青铜灵鼎", "type": "cauldron", "x": 26, "y": 18, "w": 1, "h": 1 },
+    { "id": "cauldron_3", "name": "青铜灵鼎", "type": "cauldron", "x": 18, "y": 25, "w": 1, "h": 1 },
+    { "id": "cauldron_4", "name": "青铜灵鼎", "type": "cauldron", "x": 26, "y": 25, "w": 1, "h": 1 },
+
+    { "id": "stall_z1", "name": "卓家坊市摊", "type": "stall", "x": 8, "y": 20, "w": 1, "h": 1, "roof": "#2f7a6d" },
+    { "id": "stall_z2", "name": "卓家坊市摊", "type": "stall", "x": 11, "y": 20, "w": 1, "h": 1, "roof": "#c48d36" },
+    { "id": "stall_z3", "name": "卓家坊市摊", "type": "stall", "x": 13, "y": 22, "w": 1, "h": 1, "roof": "#2f7a6d" },
+    { "id": "stall_z4", "name": "卓家坊市摊", "type": "stall", "x": 9, "y": 22, "w": 1, "h": 1, "roof": "#9e4d3e" },
+
+    { "id": "stall_w1", "name": "王家坊市摊", "type": "stall", "x": 30, "y": 15, "w": 1, "h": 1, "roof": "#a84438" },
+    { "id": "stall_w2", "name": "王家坊市摊", "type": "stall", "x": 33, "y": 15, "w": 1, "h": 1, "roof": "#c48d36" },
+    { "id": "stall_t1", "name": "珍宝商棚", "type": "stall", "x": 30, "y": 19, "w": 1, "h": 1, "roof": "#b8872c" },
+    { "id": "stall_t2", "name": "元晶商棚", "type": "stall", "x": 30, "y": 23, "w": 1, "h": 1, "roof": "#2f7a6d" },
+
+    { "id": "stall_l1", "name": "柳家坊市摊", "type": "stall", "x": 11, "y": 26, "w": 1, "h": 1, "roof": "#585f78" },
+    { "id": "stall_l2", "name": "柳家坊市摊", "type": "stall", "x": 14, "y": 26, "w": 1, "h": 1, "roof": "#7a638e" }
+  ],
+  "trees": [
+    { "x": 6, "y": 6, "kind": "pine" }, { "x": 18, "y": 6, "kind": "willow" }, { "x": 19, "y": 10, "kind": "willow" },
+    { "x": 23, "y": 7, "kind": "peach" }, { "x": 24, "y": 13, "kind": "peach" }, { "x": 26, "y": 10, "kind": "pine" },
+    { "x": 11, "y": 15, "kind": "peach" }, { "x": 13, "y": 14, "kind": "peach" }, { "x": 6, "y": 18, "kind": "maple" },
+    { "x": 19, "y": 28, "kind": "pine" }, { "x": 25, "y": 28, "kind": "pine" }, { "x": 30, "y": 30, "kind": "willow" },
+    { "x": 36, "y": 32, "kind": "peach" }, { "x": 35, "y": 36, "kind": "maple" }, { "x": 30, "y": 36, "kind": "pine" },
+    { "x": 6, "y": 36, "kind": "maple" }, { "x": 18, "y": 37, "kind": "pine" }, { "x": 27, "y": 37, "kind": "pine" },
+    { "x": 37, "y": 18, "kind": "maple" }, { "x": 37, "y": 26, "kind": "peach" }, { "x": 2, "y": 19, "kind": "pine" },
+    { "x": 2, "y": 25, "kind": "pine" }, { "x": 0, "y": 18, "kind": "pine" }, { "x": 0, "y": 26, "kind": "maple" },
+    { "x": 26, "y": 5, "kind": "willow" }, { "x": 32, "y": 5, "kind": "maple" }, { "x": 8, "y": 5, "kind": "pine" },
+    { "x": 13, "y": 5, "kind": "peach" }, { "x": 5, "y": 29, "kind": "pine" }, { "x": 5, "y": 34, "kind": "maple" },
+    { "x": 1, "y": 43, "kind": "pine" }, { "x": 10, "y": 43, "kind": "peach" }, { "x": 30, "y": 43, "kind": "maple" },
+    { "x": 38, "y": 43, "kind": "pine" }, { "x": 38, "y": 0, "kind": "pine" }, { "x": 10, "y": 0, "kind": "maple" }
+  ],
+  "npcs": [
+    { "id": "npc_zxd", "name": "卓向鼎", "title": "卓家家主", "x": 10, "y": 10, "color": "#2b6f63", "landmarkId": "lm_zhuo_inner" },
+    { "id": "npc_zdt", "name": "卓鼎天", "title": "大长老", "x": 12, "y": 10, "color": "#4f5f63", "landmarkId": "lm_zhuo_inner" },
+    { "id": "npc_zxe", "name": "卓香儿", "title": "核心弟子", "x": 13, "y": 13, "color": "#c26c72", "landmarkId": "lm_juahun" },
+    { "id": "npc_cm", "name": "仓木大师", "title": "三品奥术师", "x": 31, "y": 21, "color": "#b8872c", "landmarkId": "lm_trade_hall" },
+    { "id": "npc_gyt", "name": "古越天", "title": "藤甲城城主", "x": 22, "y": 34, "color": "#265d6e", "landmarkId": "lm_lord" },
+    { "id": "npc_gx", "name": "古心", "title": "城主府第一高手", "x": 24, "y": 31, "color": "#3d4f58", "landmarkId": "lm_lord" },
+    { "id": "npc_wyx", "name": "王元兴", "title": "王家家主", "x": 33, "y": 11, "color": "#9f3f35", "landmarkId": "lm_wang" },
+    { "id": "npc_lc", "name": "柳城", "title": "柳家家主", "x": 12, "y": 31, "color": "#585578", "landmarkId": "lm_liu" },
+    { "id": "npc_lj", "name": "灵雎", "title": "幕秦侯府九郡主", "x": 22, "y": 19, "color": "#b47b35", "landmarkId": "lm_shenshi" },
+    { "id": "npc_guard_s1", "name": "城门护卫", "title": "城主府卫队", "x": 20, "y": 38, "color": "#4f6268" },
+    { "id": "npc_guard_s2", "name": "城门护卫", "title": "城主府卫队", "x": 24, "y": 38, "color": "#4f6268" }
+  ],
+  "portals": [
+    {
+      "id": "portal_to_forest",
+      "name": "往湮灭森林",
+      "x": 2,
+      "y": 22,
+      "radius": 1.6,
+      "targetScene": "annihilation-forest",
+      "targetSpawn": { "x": 5, "y": 32 },
+      "color": "#4e8a62",
+      "description": "出藤甲城西门，经百里荒郊官道，一日行程即抵湮灭森林外围与血煞岩。"
+    },
+    {
+      "id": "portal_macro_airship",
+      "name": "乘风号航线 · 幕秦郡图",
+      "x": 22,
+      "y": 18,
+      "radius": 1.5,
+      "openMacroLayer": "muqin",
+      "color": "#c99636",
+      "description": "登临幕秦侯府龙头飞舟「乘风号」，俯瞰幕秦郡全境，遥望断岩城与郡都元气塔。"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_zhuo_outer",
+      "name": "卓家外院 · 破旧阁楼",
+      "category": "起点",
+      "chapter": "第0001章",
+      "faction": "卓家（外院）",
+      "npcs": ["卓文"],
+      "x": 9,
+      "y": 15,
+      "action": null,
+      "desc": "卓文穿越醒来、发现残破玉鼎并觉醒诡异「玉鼎铠魂」之处，亦是本原型出生点。自此以凝血境起步，一步步逆天改命。"
+    },
+    {
+      "id": "lm_juahun",
+      "name": "演武场 · 觉魂碑",
+      "category": "核心交互",
+      "chapter": "第0008–0013章",
+      "faction": "卓家",
+      "npcs": ["卓文", "卓香儿", "卓悲天"],
+      "x": 12,
+      "y": 12,
+      "action": "awaken_stele",
+      "actionLabel": "触碰觉魂碑测试铠魂",
+      "desc": "演武场中央屹立的古老石碑，卓家子弟觉醒第八魂「铠魂」的必经之地。原著中卓文三生铠魂爆发异象，竟令觉魂碑轰然碎裂！"
+    },
+    {
+      "id": "lm_zhuo_inner",
+      "name": "卓家内院主殿",
+      "category": "家族",
+      "chapter": "第0004–0120章",
+      "faction": "卓家",
+      "npcs": ["卓向鼎", "卓鼎天", "卓悲天"],
+      "x": 10,
+      "y": 9,
+      "action": null,
+      "desc": "卓家家主卓向鼎与长老们议事之所。自顶层远望，可直接凝视不远处的藤甲城中心神石广场。"
+    },
+    {
+      "id": "lm_gongfa",
+      "name": "功法阁",
+      "category": "建筑",
+      "chapter": "第0005–0030章",
+      "faction": "卓家",
+      "npcs": ["守阁长老"],
+      "x": 14,
+      "y": 9,
+      "action": null,
+      "desc": "卓家收藏武技与铠技典籍的三层重檐阁楼，外院与内院弟子突破后皆来此择选功法。"
+    },
+    {
+      "id": "lm_qianlong",
+      "name": "潜龙阁",
+      "category": "建筑",
+      "chapter": "第0006–0045章",
+      "faction": "卓家",
+      "npcs": ["卓天"],
+      "x": 7,
+      "y": 11,
+      "action": null,
+      "desc": "卓家外院三大阁之一，人才辈出。此外院中尚有凝香阁、白莲阁、卧龙阁、黑龙阁等分阁。"
+    },
+    {
+      "id": "lm_ningxiang",
+      "name": "凝香阁",
+      "category": "建筑",
+      "chapter": "第0003–0025章",
+      "faction": "卓家",
+      "npcs": ["女弟子"],
+      "x": 14,
+      "y": 12,
+      "action": null,
+      "desc": "卓家外院三大阁之一，清雅幽静，环植桃树。"
+    },
+    {
+      "id": "lm_shenshi",
+      "name": "神石广场 · 生死斗擂台",
+      "category": "核心地标",
+      "chapter": "第0050–0180章",
+      "faction": "城主府托管",
+      "npcs": ["灵雎（九郡主）", "三大家族"],
+      "x": 22,
+      "y": 21,
+      "action": "call_airship",
+      "actionLabel": "召唤乘风号降临广场",
+      "desc": "藤甲城最宏伟的中心建筑。五年一度「坊市之争」在此举办；幕秦侯府九郡主灵雎驾乘龙头飞舟「乘风号」亦降落于此。"
+    },
+    {
+      "id": "lm_trade_hall",
+      "name": "交易会所（仓木大师）",
+      "category": "商业",
+      "chapter": "第0025–0150章",
+      "faction": "奥术师分会背景",
+      "npcs": ["仓木大师（三品奥术师）"],
+      "x": 32,
+      "y": 21,
+      "action": null,
+      "desc": "整个藤甲城最豪华繁华的地段，内部商铺林立、元晶汇聚，由三品奥术师仓木大师掌管，利润更胜坊市。"
+    },
+    {
+      "id": "lm_lord",
+      "name": "城主府",
+      "category": "势力",
+      "chapter": "第0070–0210章",
+      "faction": "城主府（第一势力）",
+      "npcs": ["古越天", "古尚", "古心"],
+      "x": 22,
+      "y": 33,
+      "action": null,
+      "desc": "原文明载「城主府位于藤甲城的正门所在处」。守卫森严、高手云集，平时不插手三大家族坊市纷争。"
+    },
+    {
+      "id": "lm_wang",
+      "name": "王家大院与坊市",
+      "category": "家族",
+      "chapter": "第0040–0140章",
+      "faction": "王家",
+      "npcs": ["王元兴", "王猛"],
+      "x": 33,
+      "y": 10,
+      "action": null,
+      "desc": "藤甲城三大家族之一，曾暗联合柳家企图在城主与仓木离城之际吞并卓家。"
+    },
+    {
+      "id": "lm_liu",
+      "name": "柳家大院与坊市",
+      "category": "家族",
+      "chapter": "第0040–0180章",
+      "faction": "柳家",
+      "npcs": ["柳城", "柳继武", "柳继天"],
+      "x": 12,
+      "y": 31,
+      "action": null,
+      "desc": "藤甲城三大家族之一，曾联合佣兵联盟闯入湮灭森林血煞岩夺取奇宝。"
+    },
+    {
+      "id": "lm_west_gate",
+      "name": "西门 · 通往城郊与湮灭森林",
+      "category": "传送",
+      "chapter": "第0040章+",
+      "faction": "城郊官道",
+      "npcs": ["行旅佣兵"],
+      "x": 4,
+      "y": 22,
+      "action": "enter_forest",
+      "actionLabel": "前往湮灭森林（2.5D）",
+      "desc": "出城西行百里为无人荒郊，继续前行一日行程即可抵达妖兽纵横的「湮灭森林」。"
+    },
+    {
+      "id": "lm_south_gate",
+      "name": "藤甲城正门",
+      "category": "城门",
+      "chapter": "藤甲城",
+      "faction": "城主府守备",
+      "npcs": ["城门卫队"],
+      "x": 22,
+      "y": 39,
+      "action": null,
+      "desc": "朱漆巍峨正门，外跨碧水护城河拱桥，内接城主府前坪。"
+    },
+    {
+      "id": "lm_airship_route",
+      "name": "东北飞舟航向 · 幕秦郡都",
+      "category": "宏观航线",
+      "chapter": "第0120–0460章",
+      "faction": "幕秦侯府",
+      "npcs": ["乘风号船队"],
+      "x": 37,
+      "y": 5,
+      "action": "open_muqin",
+      "actionLabel": "查看幕秦郡域图",
+      "desc": "幕秦侯府「乘风号」自藤甲城东北万里高空飞驰而至。往断岩城需数十万里马车半月行程，往郡都则需高阶飞舟。"
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "1.0",
+  "id": "duanyan-city",
+  "name": "断岩城",
+  "subtitle": "幕秦郡超级城池 · 奥术公会分部与玄宝阁所在",
+  "width": 48,
+  "height": 48,
+  "tileWidth": 64,
+  "tileHeight": 32,
+  "theme": "city-autumn",
+  "ambient": {
+    "skyTint": "#ebe6da",
+    "fogColor": "rgba(232, 224, 206, 0.22)",
+    "particle": "leaf",
+    "airship": {
+      "name": "奥术飞舟",
+      "targetX": 24,
+      "targetY": 16,
+      "enabled": true
+    }
+  },
+  "spawn": { "x": 10, "y": 35, "facing": "ne" },
+  "defaultTerrain": "grass",
+  "zones": [
+    { "id": "arcane-plaza", "name": "奥术大典广场", "x": 17, "y": 14, "w": 14, "h": 11, "color": "rgba(184, 134, 42, 0.28)" },
+    { "id": "arcane-guild", "name": "奥术公会分部", "x": 18, "y": 6, "w": 12, "h": 8, "color": "rgba(196, 146, 48, 0.30)" },
+    { "id": "spell-tower", "name": "灵咒塔禁区", "x": 31, "y": 7, "w": 9, "h": 9, "color": "rgba(62, 118, 128, 0.28)" },
+    { "id": "xuanbao-pavilion", "name": "玄宝阁商业街", "x": 30, "y": 19, "w": 11, "h": 9, "color": "rgba(196, 112, 46, 0.26)" },
+    { "id": "zhao-estate", "name": "赵家大院（四大家族）", "x": 6, "y": 7, "w": 10, "h": 10, "color": "rgba(168, 68, 56, 0.24)" },
+    { "id": "lin-estate", "name": "林家大院（四大家族）", "x": 6, "y": 20, "w": 9, "h": 9, "color": "rgba(72, 108, 98, 0.22)" },
+    { "id": "cangmu-manor", "name": "仓木大师宅邸", "x": 6, "y": 31, "w": 9, "h": 8, "color": "rgba(180, 142, 72, 0.26)" },
+    { "id": "lord-manor", "name": "断岩城城主府", "x": 19, "y": 31, "w": 11, "h": 9, "color": "rgba(38, 96, 108, 0.28)" },
+    { "id": "east-road", "name": "东门 · 往血色沼泽", "x": 42, "y": 21, "w": 6, "h": 6, "color": "rgba(148, 56, 52, 0.24)" }
+  ],
+  "terrainRects": [
+    { "x": 0, "y": 0, "w": 48, "h": 48, "terrain": "grass", "elev": 0, "walkable": true },
+    { "x": 1, "y": 1, "w": 46, "h": 2, "terrain": "water", "elev": 0, "walkable": false },
+    { "x": 1, "y": 45, "w": 46, "h": 2, "terrain": "water", "elev": 0, "walkable": false },
+    { "x": 1, "y": 1, "w": 2, "h": 46, "terrain": "water", "elev": 0, "walkable": false },
+    { "x": 45, "y": 1, "w": 2, "h": 46, "terrain": "water", "elev": 0, "walkable": false },
+
+    { "x": 4, "y": 4, "w": 40, "h": 40, "terrain": "dirt", "elev": 0, "walkable": true },
+    { "x": 5, "y": 5, "w": 38, "h": 38, "terrain": "grass_city", "elev": 0, "walkable": true },
+
+    { "x": 22, "y": 44, "w": 4, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
+    { "x": 22, "y": 0, "w": 4, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
+    { "x": 0, "y": 22, "w": 5, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
+    { "x": 43, "y": 22, "w": 5, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
+
+    { "x": 4, "y": 22, "w": 40, "h": 4, "terrain": "road", "elev": 0, "walkable": true },
+    { "x": 22, "y": 4, "w": 4, "h": 40, "terrain": "road", "elev": 0, "walkable": true },
+    { "x": 6, "y": 17, "w": 36, "h": 2, "terrain": "road", "elev": 0, "walkable": true },
+    { "x": 6, "y": 29, "w": 36, "h": 2, "terrain": "road", "elev": 0, "walkable": true },
+    { "x": 16, "y": 6, "w": 2, "h": 35, "terrain": "road", "elev": 0, "walkable": true },
+    { "x": 29, "y": 6, "w": 2, "h": 35, "terrain": "road", "elev": 0, "walkable": true },
+
+    { "x": 18, "y": 14, "w": 11, "h": 11, "terrain": "gold_stone", "elev": 0.9, "walkable": true },
+    { "x": 22, "y": 18, "w": 4, "h": 4, "terrain": "arena", "elev": 1.25, "walkable": true },
+
+    { "x": 18, "y": 6, "w": 11, "h": 8, "terrain": "jade_stone", "elev": 1.0, "walkable": true },
+    { "x": 31, "y": 7, "w": 9, "h": 9, "terrain": "dark_stone", "elev": 1.2, "walkable": true },
+    { "x": 33, "y": 9, "w": 5, "h": 5, "terrain": "jade_stone", "elev": 1.5, "walkable": true },
+
+    { "x": 31, "y": 19, "w": 10, "h": 9, "terrain": "gold_stone", "elev": 0.5, "walkable": true },
+
+    { "x": 6, "y": 7, "w": 9, "h": 9, "terrain": "courtyard_warm", "elev": 0, "walkable": true },
+    { "x": 6, "y": 20, "w": 9, "h": 8, "terrain": "courtyard", "elev": 0, "walkable": true },
+    { "x": 6, "y": 31, "w": 9, "h": 8, "terrain": "courtyard_warm", "elev": 0.35, "walkable": true },
+    { "x": 19, "y": 31, "w": 9, "h": 9, "terrain": "jade_stone", "elev": 0.7, "walkable": true },
+
+    { "x": 34, "y": 32, "w": 6, "h": 5, "terrain": "water", "elev": 0, "walkable": false },
+    { "x": 36, "y": 31, "w": 2, "h": 7, "terrain": "bridge", "elev": 0, "walkable": true }
+  ],
+  "wallLoops": [
+    { "x1": 4, "y1": 4, "x2": 43, "y2": 43, "gaps": [[22, 43, 4, 1], [22, 4, 4, 1], [4, 22, 1, 4], [43, 22, 1, 4]], "style": "city_wall" }
+  ],
+  "courtyardWalls": [
+    { "x1": 6, "y1": 7, "x2": 14, "y2": 15, "gaps": [[10, 15, 2, 1], [14, 11, 1, 2]] },
+    { "x1": 6, "y1": 20, "x2": 14, "y2": 27, "gaps": [[10, 27, 2, 1], [14, 23, 1, 2]] },
+    { "x1": 6, "y1": 31, "x2": 14, "y2": 38, "gaps": [[10, 31, 2, 1], [14, 34, 1, 2]] },
+    { "x1": 19, "y1": 31, "x2": 27, "y2": 39, "gaps": [[22, 31, 3, 1], [22, 39, 3, 1]] }
+  ],
+  "buildings": [
+    { "id": "dy_gate_south", "name": "断岩城南门", "type": "gate", "x": 22, "y": 43, "w": 4, "h": 1, "walkable": true, "color": "#8e5f36" },
+    { "id": "dy_gate_north", "name": "断岩城北门", "type": "gate", "x": 22, "y": 4, "w": 4, "h": 1, "walkable": true, "color": "#556468" },
+    { "id": "dy_gate_west", "name": "西门 · 往藤甲城", "type": "gate", "x": 4, "y": 22, "w": 1, "h": 4, "walkable": true, "color": "#2f7a6d", "landmarkId": "lm_dy_to_tj" },
+    { "id": "dy_gate_east", "name": "东门 · 往血色沼泽", "type": "gate", "x": 43, "y": 22, "w": 1, "h": 4, "walkable": true, "color": "#8f342d", "landmarkId": "lm_dy_to_swamp" },
+
+    { "id": "dy_tw_nw", "name": "西北角楼", "type": "watchtower", "x": 4, "y": 4, "w": 1, "h": 1 },
+    { "id": "dy_tw_ne", "name": "东北角楼", "type": "watchtower", "x": 43, "y": 4, "w": 1, "h": 1 },
+    { "id": "dy_tw_sw", "name": "西南角楼", "type": "watchtower", "x": 4, "y": 43, "w": 1, "h": 1 },
+    { "id": "dy_tw_se", "name": "东南角楼", "type": "watchtower", "x": 43, "y": 43, "w": 1, "h": 1 },
+
+    { "id": "guild_hq", "name": "奥术公会分部主殿", "type": "guild_hall", "x": 22, "y": 7, "w": 4, "h": 2, "levels": 2, "roof": "#b8872c", "landmarkId": "lm_dy_guild" },
+    { "id": "guild_side_l", "name": "奥术注册堂", "type": "pavilion", "x": 19, "y": 9, "w": 1, "h": 2, "roof": "#9e7428" },
+    { "id": "guild_side_r", "name": "元阵研习阁", "type": "pavilion", "x": 27, "y": 9, "w": 1, "h": 2, "roof": "#9e7428" },
+
+    { "id": "spell_tower_main", "name": "灵咒塔（九层精神宝塔）", "type": "spell_tower", "x": 35, "y": 11, "w": 2, "h": 2, "levels": 4, "roof": "#2d6f7a", "landmarkId": "lm_spell_tower" },
+
+    { "id": "xuanbao_main", "name": "玄宝阁总楼", "type": "guild_hall", "x": 35, "y": 21, "w": 3, "h": 2, "levels": 2, "roof": "#a8522e", "landmarkId": "lm_xuanbao" },
+    { "id": "xuanbao_puppet", "name": "傀儡炼材坊", "type": "pavilion", "x": 38, "y": 25, "w": 2, "h": 1, "roof": "#8f4a2d" },
+    { "id": "xb_stall_1", "name": "灵晶铺", "type": "stall", "x": 32, "y": 20, "w": 1, "h": 1, "roof": "#b8872c" },
+    { "id": "xb_stall_2", "name": "元阵铺", "type": "stall", "x": 32, "y": 24, "w": 1, "h": 1, "roof": "#2d6f7a" },
+    { "id": "xb_stall_3", "name": "皇元丹铺", "type": "stall", "x": 35, "y": 26, "w": 1, "h": 1, "roof": "#9f3f35" },
+
+    { "id": "zhao_main", "name": "赵家主殿", "type": "hall_cinnabar", "x": 9, "y": 9, "w": 3, "h": 2, "landmarkId": "lm_zhao" },
+    { "id": "zhao_hall", "name": "赵家演武堂", "type": "pavilion", "x": 12, "y": 12, "w": 1, "h": 2, "roof": "#8e3a30" },
+
+    { "id": "lin_main", "name": "林家主殿", "type": "hall_jade", "x": 9, "y": 22, "w": 3, "h": 2, "landmarkId": "lm_lin" },
+
+    { "id": "cangmu_house", "name": "仓木豪宅楼阁", "type": "pavilion", "x": 8, "y": 34, "w": 2, "h": 2, "roof": "#a67d34", "landmarkId": "lm_cangmu" },
+
+    { "id": "dy_lord_main", "name": "断岩城主府大殿", "type": "palace", "x": 22, "y": 34, "w": 4, "h": 2, "levels": 2, "roof": "#245c6b", "landmarkId": "lm_dy_lord" },
+
+    { "id": "dy_cauldron_1", "name": "奥术青铜鼎", "type": "cauldron", "x": 19, "y": 15, "w": 1, "h": 1 },
+    { "id": "dy_cauldron_2", "name": "奥术青铜鼎", "type": "cauldron", "x": 27, "y": 15, "w": 1, "h": 1 },
+    { "id": "dy_cauldron_3", "name": "奥术青铜鼎", "type": "cauldron", "x": 19, "y": 23, "w": 1, "h": 1 },
+    { "id": "dy_cauldron_4", "name": "奥术青铜鼎", "type": "cauldron", "x": 27, "y": 23, "w": 1, "h": 1 },
+    { "id": "dy_stele", "name": "大典演武碑", "type": "monolith", "x": 23, "y": 19, "w": 1, "h": 1, "landmarkId": "lm_arcane_plaza" },
+    { "id": "dy_beacon_ne", "name": "郡都航标", "type": "beacon", "x": 41, "y": 6, "w": 1, "h": 1, "landmarkId": "lm_dy_macro" }
+  ],
+  "trees": [
+    { "x": 6, "y": 5, "kind": "maple" }, { "x": 15, "y": 5, "kind": "maple" }, { "x": 30, "y": 5, "kind": "pine" },
+    { "x": 39, "y": 5, "kind": "pine" }, { "x": 41, "y": 13, "kind": "maple" }, { "x": 41, "y": 18, "kind": "peach" },
+    { "x": 33, "y": 31, "kind": "willow" }, { "x": 40, "y": 32, "kind": "willow" }, { "x": 34, "y": 38, "kind": "maple" },
+    { "x": 40, "y": 39, "kind": "pine" }, { "x": 18, "y": 41, "kind": "pine" }, { "x": 29, "y": 41, "kind": "pine" },
+    { "x": 6, "y": 41, "kind": "maple" }, { "x": 14, "y": 41, "kind": "peach" }, { "x": 12, "y": 36, "kind": "peach" },
+    { "x": 7, "y": 14, "kind": "maple" }, { "x": 2, "y": 20, "kind": "pine" }, { "x": 2, "y": 27, "kind": "maple" },
+    { "x": 46, "y": 20, "kind": "maple" }, { "x": 46, "y": 27, "kind": "dark_pine" }
+  ],
+  "npcs": [
+    { "id": "dy_npc_qc", "name": "裘仇", "title": "奥术公会副会长", "x": 22, "y": 11, "color": "#b8872c", "landmarkId": "lm_dy_guild" },
+    { "id": "dy_npc_ky", "name": "枯崖大师", "title": "德高望重奥术师", "x": 25, "y": 11, "color": "#6f5d42", "landmarkId": "lm_dy_guild" },
+    { "id": "dy_npc_xn", "name": "雪乃", "title": "断岩年轻第一人", "x": 34, "y": 14, "color": "#5d8fa2", "landmarkId": "lm_spell_tower" },
+    { "id": "dy_npc_sy", "name": "苏阳", "title": "安定城天才", "x": 21, "y": 20, "color": "#4f6f8a", "landmarkId": "lm_arcane_plaza" },
+    { "id": "dy_npc_zy", "name": "周毅", "title": "邺阳城天才", "x": 25, "y": 20, "color": "#685a7c", "landmarkId": "lm_arcane_plaza" },
+    { "id": "dy_npc_hy", "name": "火云大师", "title": "受邀奥术大师", "x": 23, "y": 16, "color": "#a84438", "landmarkId": "lm_arcane_plaza" },
+    { "id": "dy_npc_oy", "name": "欧阳云图", "title": "断岩城城主", "x": 23, "y": 33, "color": "#245c6b", "landmarkId": "lm_dy_lord" },
+    { "id": "dy_npc_zxt", "name": "赵玄武", "title": "赵家家主", "x": 10, "y": 12, "color": "#943b31", "landmarkId": "lm_zhao" },
+    { "id": "dy_npc_zyt", "name": "赵又廷", "title": "赵家长子", "x": 12, "y": 11, "color": "#a65042", "landmarkId": "lm_zhao" },
+    { "id": "dy_npc_cm", "name": "仓木大师", "title": "三品奥术师", "x": 10, "y": 36, "color": "#b4822c", "landmarkId": "lm_cangmu" }
+  ],
+  "portals": [
+    {
+      "id": "dy_portal_tj",
+      "name": "往藤甲城",
+      "x": 2,
+      "y": 24,
+      "radius": 1.6,
+      "targetScene": "tengjia-city",
+      "targetSpawn": { "x": 6, "y": 22 },
+      "color": "#2f7a6d",
+      "description": "沿官道西南行数十万里（马车半月行程）可返藤甲城。"
+    },
+    {
+      "id": "dy_portal_swamp",
+      "name": "往血色沼泽",
+      "x": 45,
+      "y": 24,
+      "radius": 1.6,
+      "targetScene": "blood-swamp",
+      "targetSpawn": { "x": 5, "y": 33 },
+      "color": "#9b342c",
+      "description": "出东门直赴血色沼泽，与安定城三局两胜争夺九极皇元池！"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_cangmu",
+      "name": "仓木大师宅邸",
+      "category": "起点",
+      "chapter": "第0225章",
+      "faction": "仓木大师",
+      "npcs": ["仓木大师", "卓文"],
+      "x": 10,
+      "y": 35,
+      "action": null,
+      "desc": "仓木大师凭三品奥术师身家在断岩城置办的阔绰楼阁。初抵断岩城参加奥术大典的卓文即落脚于此。"
+    },
+    {
+      "id": "lm_dy_guild",
+      "name": "奥术公会分部",
+      "category": "第一势力",
+      "chapter": "第0220–0295章",
+      "faction": "奥术师公会",
+      "npcs": ["裘仇", "枯崖大师", "雪乃"],
+      "x": 23,
+      "y": 10,
+      "action": null,
+      "desc": "断岩城势力最庞大的机构，地位甚至凌驾城主府之上。可注册奥术师徽章、研习高品元阵。"
+    },
+    {
+      "id": "lm_arcane_plaza",
+      "name": "奥术大典广场",
+      "category": "核心地标",
+      "chapter": "第0250–0290章",
+      "faction": "三城奥术会盟",
+      "npcs": ["卓文", "苏阳", "周毅", "火云大师"],
+      "x": 23,
+      "y": 19,
+      "action": "start_arcane_ceremony",
+      "actionLabel": "开启奥术大典异象",
+      "desc": "断岩城奥术大典举办地，安定城苏阳与邺阳城周毅皆来赴会。卓文强势夺冠，赢下珍稀四品元阵！"
+    },
+    {
+      "id": "lm_spell_tower",
+      "name": "灵咒塔（九层精神宝塔）",
+      "category": "核心交互",
+      "chapter": "第0270–0290章",
+      "faction": "奥术公会先辈遗宝",
+      "npcs": ["雪乃", "枯崖大师"],
+      "x": 35,
+      "y": 12,
+      "action": "challenge_spell_tower",
+      "actionLabel": "闯入灵咒塔九层禁制",
+      "desc": "完全由精神力交织而成的宝塔，外罩可挡皇极境一击的禁制。共九层，第八层封存奥术大典终奖——四品元阵！"
+    },
+    {
+      "id": "lm_xuanbao",
+      "name": "玄宝阁（断岩第一店铺）",
+      "category": "商业",
+      "chapter": "第0295–0305章",
+      "faction": "玄宝阁",
+      "npcs": ["阁主老者"],
+      "x": 35,
+      "y": 22,
+      "action": null,
+      "desc": "幕秦郡颇负盛名的断岩城第一大铺，资源应有尽有，连半步皇极境强者都常来采办傀儡与皇元丹材料。"
+    },
+    {
+      "id": "lm_dy_lord",
+      "name": "断岩城城主府",
+      "category": "势力",
+      "chapter": "第0298–0306章",
+      "faction": "欧阳城主府",
+      "npcs": ["欧阳云图", "欧阳若离"],
+      "x": 23,
+      "y": 33,
+      "action": null,
+      "desc": "城主欧阳云图乃皇极境强者，力排众议将血色沼泽「九极皇元池」三个名额之一托付给卓文。"
+    },
+    {
+      "id": "lm_zhao",
+      "name": "赵家大院（四大家族）",
+      "category": "家族",
+      "chapter": "第0220–0300章",
+      "faction": "赵家",
+      "npcs": ["赵玄武", "赵又廷", "赵彤玉"],
+      "x": 10,
+      "y": 11,
+      "action": null,
+      "desc": "断岩城除城主府与奥术公会外最强四大家族之一，与卓家过往（卓眉瑾）渊源颇深。"
+    },
+    {
+      "id": "lm_lin",
+      "name": "林家大院（四大家族）",
+      "category": "家族",
+      "chapter": "第0240章+",
+      "faction": "林家",
+      "npcs": ["林家族长"],
+      "x": 10,
+      "y": 24,
+      "action": null,
+      "desc": "断岩城四大家族之一，坐镇城西内街。"
+    },
+    {
+      "id": "lm_dy_to_tj",
+      "name": "西门 · 返回藤甲城",
+      "category": "传送",
+      "chapter": "官道",
+      "faction": "商队马车",
+      "npcs": ["商旅"],
+      "x": 4,
+      "y": 24,
+      "action": "enter_city",
+      "actionLabel": "返回藤甲城（2.5D）",
+      "desc": "藤甲城距断岩城数十万里，快车需半月行程。此处可一键传回藤甲城西门。"
+    },
+    {
+      "id": "lm_dy_to_swamp",
+      "name": "东门 · 前往血色沼泽",
+      "category": "传送",
+      "chapter": "第0306章",
+      "faction": "秘境远征",
+      "npcs": ["欧阳云图", "断岩城战队"],
+      "x": 43,
+      "y": 24,
+      "action": "enter_swamp",
+      "actionLabel": "前往血色沼泽（2.5D）",
+      "desc": "城东险地「血色沼泽」，三滴九轮皇极境精血化成的「九极皇元池」正藏于其深处。"
+    },
+    {
+      "id": "lm_dy_macro",
+      "name": "东北航标 · 幕秦郡域图",
+      "category": "宏观航线",
+      "chapter": "第0420章+",
+      "faction": "幕秦侯府",
+      "npcs": [],
+      "x": 41,
+      "y": 6,
+      "action": "open_muqin",
+      "actionLabel": "返回幕秦郡域图",
+      "desc": "俯瞰安定城、邺阳城、欧阳城与幕秦郡郡都元气塔的宏观航线。"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "shenhun-zhizun-map-25d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "《神魂至尊》原著贴合 2.5D 等距斜视角双层地图原型（Web Canvas）",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build-singlefile.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
