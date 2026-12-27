@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《神魂至尊》2.5D 东方玄幻开放世界 · 藤甲城 3D 垂直切片</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316181c' stroke='%23d4b06a' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36' fill='%23f2d99c' font-family='serif'%3E%E9%AD%82%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="label-layer" aria-hidden="true"></div>
+
+  <!-- Loading Veil -->
+  <div id="loading-veil">
+    <div class="loading-box">
+      <div class="loading-seal">魂</div>
+      <h1>神魂至尊 · 藤甲城 3D</h1>
+      <p id="loading-status">正在加载模块化古建与 PBR 材质 (0 / 27)...</p>
+      <div class="loading-bar"><div id="loading-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Immersive Oriental Xianxia RPG HUD -->
+  <div id="hud">
+    <!-- Top-Left: Character Portrait, Realm, HP/Qi, Quest Tracker -->
+    <section class="char-card">
+      <div class="portrait-ring">
+        <img src="./assets/ui/portrait_zhuowen.png" alt="卓文" />
+      </div>
+      <div class="char-meta">
+        <div class="char-title-row">
+          <span class="char-name">卓文</span>
+          <span class="char-realm">凝血境 · 初期</span>
+        </div>
+        <div class="stat-bar hp"><div class="stat-fill" style="width:100%"></div><span>气血 100 / 100</span></div>
+        <div class="stat-bar qi"><div class="stat-fill" id="qi-fill" style="width:68%"></div><span id="qi-text">元力 68 / 100</span></div>
+      </div>
+    </section>
+
+    <aside class="quest-card">
+      <div class="quest-head">主线 · 残破的玉鼎</div>
+      <div class="quest-body" id="quest-desc">在破旧阁楼察看残破玉鼎，随后前往演武场触碰觉魂碑</div>
+    </aside>
+
+    <!-- Top-Right: Circular Minimap + Zone & Time Plaque -->
+    <section class="minimap-wrap">
+      <div class="minimap-ring">
+        <canvas id="minimap" width="144" height="144"></canvas>
+      </div>
+      <div class="zone-plaque">
+        <div id="zone-name">卓家外院</div>
+        <button id="time-btn" type="button" title="按 N 切换昼/暮/夜">午时 · 晴岚 [N]</button>
+      </div>
+    </section>
+
+    <!-- Top-Center Toast / Dialogue Banner -->
+    <div id="toast" class="hidden"></div>
+
+    <!-- Bottom-Center: Contextual Interaction Prompt + 6-Slot Hotbar -->
+    <div id="interact-prompt" class="hidden">[E] 交互</div>
+    <nav class="hotbar" aria-label="快捷栏">
+      <button class="slot" data-slot="1" type="button"><em>1</em><span>玉鼎</span></button>
+      <button class="slot" data-slot="2" type="button"><em>2</em><span>拳诀</span></button>
+      <button class="slot" data-slot="3" type="button"><em>3</em><span>身法</span></button>
+      <button class="slot" data-slot="4" type="button"><em>4</em><span>回元丹</span></button>
+      <button class="slot" data-slot="5" type="button"><em>5</em><span>灵草</span></button>
+      <button class="slot" data-slot="M" type="button"><em>M</em><span>舆图</span></button>
+    </nav>
+
+    <div class="controls-hint">WASD / 点击地面移动 · Shift 疾行 · 滚轮缩放 · E 交互 · N 昼夜 · M 舆图 · F12 调试</div>
+  </div>
+
+  <!-- [M] Macro World Map Overlay (Separated from 3D Exploration) -->
+  <div id="world-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="宏观舆图">
+    <div class="modal-card">
+      <header class="modal-head">
+        <div>
+          <h2>天铠大陆 · 宏观舆图与五级世界层级</h2>
+          <p>与 3D 探索场景共享世界 ID 与状态；未解锁区域禁止传送</p>
+        </div>
+        <button id="world-close" type="button" class="close-btn">关闭 [M]</button>
+      </header>
+      <div id="world-tree" class="world-tree"></div>
+    </div>
+  </div>
+
+  <!-- [F12] Isolated Developer Panel -->
+  <aside id="dev-panel" class="dev-panel hidden">
+    <div class="dev-head">开发者调试 [F12]</div>
+    <pre id="dev-stats">FPS: --</pre>
+    <div class="dev-jumps">
+      <button data-jump="loft" type="button">破旧阁楼</button>
+      <button data-jump="outer" type="button">卓家外院</button>
+      <button data-jump="arena" type="button">演武场</button>
+      <button data-jump="inner" type="button">凝香阁</button>
+      <button data-jump="market" type="button">商业街</button>
+    </div>
+  </aside>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
