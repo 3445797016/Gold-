@@ -3,3 +3,5 @@ node_modules/
 *.log
 ShenHunZhiZun/.godot/
 shenhun_zhizun.txt
+__pycache__/
+*.pyc
