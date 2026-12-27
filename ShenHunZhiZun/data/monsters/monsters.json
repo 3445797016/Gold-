@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "canon_monsters": [
+    { "id": "mob_canon_blood_swamp_huangji", "name": "皇极境元兽", "location": "血色沼泽", "realm_label": "皇极境", "source_chapters": [318], "canon_verified": true, "coordinates": null, "drop_rate": null }
+  ],
+  "game_design_placeholders": [
+    { "id": "mob_gd_wild_beast_low", "name": "荒野低阶元兽（占位）", "realm_label": "凝血境（游戏参数）", "canon_verified": false, "note": "城郊荒地战斗接口预留占位，非特定原著名。" }
+  ]
+}

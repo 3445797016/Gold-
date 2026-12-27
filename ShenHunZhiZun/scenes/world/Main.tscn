@@ -1,0 +1,24 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/main_controller.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/world/map_host.gd" id="2_host"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/WorldMapUI.tscn" id="5_wmap"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DebugPanel.tscn" id="6_dbg"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="MapHost" type="Node2D" parent="."]
+script = ExtResource("2_host")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="UILayer" instance=ExtResource("4_hud")]
+
+[node name="WorldMapUI" parent="UILayer" instance=ExtResource("5_wmap")]
+
+[node name="DebugPanel" parent="UILayer" instance=ExtResource("6_dbg")]

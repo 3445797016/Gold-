@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "npcs": [
+    { "id": "npc_chuner", "name": "春儿", "faction": "zhuo_clan", "canon_verified": true, "source_chapters": [1], "role": "贴身侍女", "dialogue": ["三少爷，您终于醒了！", "这是我从厨房讨来的热粥，您趁热喝些。"] },
+    { "id": "npc_kitchen_cook", "name": "厨房伙夫", "faction": "zhuo_clan", "canon_verified": false, "source_chapters": [1], "role": "厨房占位NPC", "dialogue": ["外院的饭菜就这些，领完赶紧回去。", "（原著第1章有厨房，具体伙夫姓名属游戏占位）"] },
+    { "id": "npc_martial_deacon", "name": "演武场执事", "faction": "zhuo_clan", "canon_verified": false, "source_chapters": [1], "role": "觉魂仪式执事（占位）", "dialogue": ["觉魂仪式将启，依次上前触碰觉魂碑。", "唯有觉醒铠魂，方能真正踏上铠士之路。"] },
+    { "id": "npc_zhuo_elder", "name": "卓家管事", "faction": "zhuo_clan", "canon_verified": false, "source_chapters": [1], "role": "外院管事（占位）", "dialogue": ["内院元气充沛，只供嫡亲与核心弟子修炼。"] },
+    { "id": "npc_cangmu", "name": "仓木大师", "faction": "wanbao_pavilion", "canon_verified": true, "source_chapters": [62, 65], "role": "万宝阁相关名家", "dialogue": ["老夫在万宝阁等候多时了，年轻人可有中意之物？"] },
+    { "id": "npc_black_rose", "name": "黑玫瑰", "faction": "liuyan_mercenary", "canon_verified": true, "source_chapters": [29], "role": "流炎佣兵团相关人物", "dialogue": ["想出城往湮灭森林？先备足补给与实力。"] },
+    { "id": "npc_city_guard", "name": "城门守卫", "faction": "city_lord_office", "canon_verified": false, "source_chapters": [31], "role": "城门守卫（占位）", "dialogue": ["藤甲城虽为低级城池，城内不得私斗。", "出南门直通城郊荒地，切莫大意。"] },
+    { "id": "npc_armor_guard", "name": "甲卫", "faction": "zhuo_clan", "canon_verified": true, "source_chapters": [2], "role": "城郊截杀危机关联角色", "dialogue": ["三少爷，这百里荒地无人居住……休怪在下奉命行事！"] },
+    { "id": "npc_temple_keeper", "name": "后山守庙人", "faction": "neutral", "canon_verified": false, "source_chapters": [39, 40], "role": "土地庙守庙占位NPC", "dialogue": ["土地庙后便是化龙池传说之地，不可轻易亵渎。"] }
+  ]
+}

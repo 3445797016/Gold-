@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[node name="DebugPanel" type="PanelContainer"]
+visible = false
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 460.0
+offset_bottom = 260.0
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "开发者调试面板 [G / F3]（仅 Debug 构建生效）"
+
+[node name="StatsLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = ""
+
+[node name="JumpBar" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6

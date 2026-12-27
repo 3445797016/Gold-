@@ -1,0 +1,31 @@
+; Engine configuration file.
+; ShenHunZhiZun (《神魂至尊》) 2.5D Isometric Open-World Map Engine — Godot 4.3
+
+config_version=5
+
+[application]
+
+config/name="ShenHunZhiZun"
+config/description="Canon-faithful 2.5D isometric open-world RPG map system based on 八异《神魂至尊》."
+run/main_scene="res://scenes/world/Main.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[autoload]
+
+WorldState="*res://scripts/world/world_state.gd"
+MapLoader="*res://scripts/world/map_loader.gd"
+WorldManager="*res://scripts/world/world_manager.gd"
+PortalManager="*res://scripts/world/portal_manager.gd"
+QuestManager="*res://scripts/quests/quest_manager.gd"
+SaveManager="*res://scripts/save/save_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=1
+environment/defaults/default_clear_color=Color(0.11, 0.1, 0.09, 1)

@@ -1,0 +1,195 @@
+{
+  "id": "zhuo_martial_hall",
+  "name": "演武场与觉魂碑",
+  "type": "courtyard",
+  "parent_id": "tengjia_city",
+  "canon": {
+    "level": "L4",
+    "world": "天铠大陆",
+    "region": "东土",
+    "empire": "青玄皇朝",
+    "county": "幕秦郡",
+    "initial_rank": "卓家仪式场地",
+    "description": "卓家举行觉魂仪式的演武场，中央耸立检测铠魂品质的觉魂碑（Ch.1）。",
+    "source_chapters": [
+      1
+    ],
+    "coordinates": null,
+    "canon_verified": true,
+    "notes": "32×32 独立演武广场与周边石阶为游戏原创。"
+  },
+  "game_design": {
+    "scene": "res://scenes/interiors/InteriorMap.tscn",
+    "projection": "isometric_2_1",
+    "map_size": [
+      32,
+      32
+    ],
+    "tile_size": [
+      128,
+      64
+    ],
+    "free_exploration": true,
+    "default_spawn_id": "from_courtyard",
+    "is_original_layout": true,
+    "layout_disclaimer": "演武场网格尺寸与碑位坐标属工程设计。",
+    "theme": "stone_martial_arena",
+    "ambient_tint": "#f5ecd8"
+  },
+  "source_chapters": [
+    1
+  ],
+  "factions": [
+    "zhuo_clan"
+  ],
+  "terrain": {
+    "base_tile": "ritual_tile",
+    "seed": 7,
+    "rects": [
+      {
+        "x": 6,
+        "y": 6,
+        "w": 20,
+        "h": 20,
+        "tile": "plaza_stone"
+      },
+      {
+        "x": 12,
+        "y": 11,
+        "w": 8,
+        "h": 8,
+        "tile": "jade_court"
+      }
+    ],
+    "paths": [
+      {
+        "x": 15,
+        "y": 19,
+        "w": 2,
+        "h": 11,
+        "tile": "flagstone"
+      }
+    ],
+    "elevation_zones": [
+      {
+        "x": 12,
+        "y": 11,
+        "w": 8,
+        "h": 8,
+        "elevation": 1
+      }
+    ],
+    "wall_loops": [
+      {
+        "id": "martial_wall",
+        "x": 3,
+        "y": 3,
+        "w": 26,
+        "h": 26,
+        "sprite": "city_wall",
+        "gates": [
+          {
+            "side": "south",
+            "x": 16,
+            "y": 29,
+            "width": 2
+          }
+        ]
+      }
+    ],
+    "courtyard_walls": [],
+    "trees": [
+      {
+        "x": 5,
+        "y": 5,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 26,
+        "y": 5,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 5,
+        "y": 26,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 26,
+        "y": 26,
+        "sprite": "bamboo"
+      }
+    ],
+    "rocks": []
+  },
+  "buildings": [
+    {
+      "id": "b_main_stele",
+      "name": "觉魂碑",
+      "sprite": "juexhun_stele",
+      "x": 15,
+      "y": 13,
+      "w": 2,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": false,
+      "canon_verified": true,
+      "source_chapters": [
+        1
+      ],
+      "district": "演武台",
+      "note": "检测铠魂及品质的石碑。"
+    }
+  ],
+  "resources": [],
+  "monsters": [],
+  "npc_spawns": [
+    {
+      "id": "sp_martial_deacon",
+      "npc_id": "npc_martial_deacon",
+      "x": 13,
+      "y": 16
+    }
+  ],
+  "player_spawns": [
+    {
+      "id": "from_courtyard",
+      "x": 16,
+      "y": 26,
+      "facing": "north"
+    }
+  ],
+  "portals": [
+    {
+      "id": "p_exit_martial",
+      "label": "返回 卓家外院",
+      "x": 16,
+      "y": 28,
+      "target_map_id": "tengjia_city",
+      "target_spawn_id": "from_martial_hall",
+      "kind": "door",
+      "bidirectional": true,
+      "requirements": {}
+    }
+  ],
+  "quest_triggers": [
+    {
+      "id": "qt_touch_stele",
+      "quest_id": "vs_q02_martial_stele",
+      "x": 16,
+      "y": 15,
+      "radius": 3,
+      "label": "触碰觉魂碑检测铠魂（Ch.1）"
+    }
+  ],
+  "unlock_conditions": {
+    "default_unlocked": true
+  },
+  "chunk_config": {
+    "enabled": false,
+    "chunk_size": 16,
+    "load_radius": 1,
+    "unload_hysteresis": 1,
+    "unload_delay_sec": 3.0
+  }
+}

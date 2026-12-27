@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="RegionPlaceholder" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+text = "待扩展区域（原著 L2 节点已在 world_hierarchy.json 注册）"

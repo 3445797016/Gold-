@@ -1,0 +1,1019 @@
+{
+  "id": "city_suburb_wasteland",
+  "name": "城郊荒地",
+  "type": "suburb",
+  "parent_id": "tengjia_city",
+  "canon": {
+    "level": "L3",
+    "world": "天铠大陆",
+    "region": "东土",
+    "empire": "青玄皇朝",
+    "county": "幕秦郡",
+    "initial_rank": "城郊无人荒地",
+    "description": "描述性名称：第0002章记载「藤甲城城郊的一块荒地，根本就没有人居住，而且距离卓家也足有百里之远」，甲卫截杀卓文、玉鼎铠魂初现之地。",
+    "source_chapters": [
+      2
+    ],
+    "coordinates": null,
+    "canon_verified": true,
+    "notes": "游戏示意性压缩「百里距离」以衔接藤甲城南门，256×256 地形分布属原创设计。"
+  },
+  "game_design": {
+    "scene": "res://scenes/cities/TengjiaCity.tscn",
+    "projection": "isometric_2_1",
+    "map_size": [
+      256,
+      256
+    ],
+    "tile_size": [
+      128,
+      64
+    ],
+    "free_exploration": true,
+    "default_spawn_id": "from_tengjia_north",
+    "is_original_layout": true,
+    "layout_disclaimer": "百里距离经游戏性压缩；岩石与荒道分布属原创。",
+    "theme": "desolate_suburb",
+    "ambient_tint": "#eadfc8"
+  },
+  "source_chapters": [
+    2
+  ],
+  "factions": [
+    "zhuo_clan"
+  ],
+  "terrain": {
+    "base_tile": "wasteland",
+    "seed": 202,
+    "rects": [
+      {
+        "x": 96,
+        "y": 112,
+        "w": 64,
+        "h": 44,
+        "tile": "dirt"
+      },
+      {
+        "x": 64,
+        "y": 100,
+        "w": 24,
+        "h": 32,
+        "tile": "mountain_rock"
+      },
+      {
+        "x": 168,
+        "y": 116,
+        "w": 26,
+        "h": 28,
+        "tile": "mountain_rock"
+      }
+    ],
+    "paths": [
+      {
+        "x": 126,
+        "y": 24,
+        "w": 4,
+        "h": 190,
+        "tile": "dirt"
+      }
+    ],
+    "elevation_zones": [
+      {
+        "x": 64,
+        "y": 100,
+        "w": 24,
+        "h": 32,
+        "elevation": 1
+      },
+      {
+        "x": 168,
+        "y": 116,
+        "w": 26,
+        "h": 28,
+        "elevation": 1
+      }
+    ],
+    "wall_loops": [],
+    "courtyard_walls": [],
+    "trees": [
+      {
+        "x": 138,
+        "y": 205,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 160,
+        "y": 144,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 90,
+        "y": 90,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 213,
+        "y": 141,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 54,
+        "y": 149,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 153,
+        "y": 155,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 49,
+        "y": 175,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 100,
+        "y": 166,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 201,
+        "y": 196,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 204,
+        "y": 173,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 89,
+        "y": 142,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 72,
+        "y": 148,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 159,
+        "y": 208,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 49,
+        "y": 173,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 103,
+        "y": 105,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 154,
+        "y": 160,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 166,
+        "y": 109,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 51,
+        "y": 85,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 200,
+        "y": 65,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 49,
+        "y": 137,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 106,
+        "y": 42,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 85,
+        "y": 94,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 91,
+        "y": 71,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 96,
+        "y": 216,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 207,
+        "y": 90,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 151,
+        "y": 100,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 118,
+        "y": 206,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 116,
+        "y": 114,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 102,
+        "y": 129,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 54,
+        "y": 196,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 89,
+        "y": 138,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 140,
+        "y": 173,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 186,
+        "y": 128,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 80,
+        "y": 101,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 182,
+        "y": 129,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 90,
+        "y": 190,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 60,
+        "y": 210,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 169,
+        "y": 139,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 185,
+        "y": 121,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 66,
+        "y": 113,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 83,
+        "y": 104,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 192,
+        "y": 213,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 167,
+        "y": 117,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 207,
+        "y": 206,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 72,
+        "y": 183,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 87,
+        "y": 210,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 182,
+        "y": 159,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 74,
+        "y": 152,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 53,
+        "y": 43,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 84,
+        "y": 128,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 206,
+        "y": 153,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 159,
+        "y": 194,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 74,
+        "y": 46,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 167,
+        "y": 65,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 88,
+        "y": 184,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 80,
+        "y": 203,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 43,
+        "y": 55,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 206,
+        "y": 62,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 167,
+        "y": 138,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 41,
+        "y": 133,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 89,
+        "y": 173,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 214,
+        "y": 212,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 62,
+        "y": 92,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 145,
+        "y": 159,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 49,
+        "y": 178,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 105,
+        "y": 149,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 167,
+        "y": 102,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 206,
+        "y": 99,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 210,
+        "y": 160,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 194,
+        "y": 84,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 58,
+        "y": 97,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 156,
+        "y": 160,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 198,
+        "y": 99,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 61,
+        "y": 181,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 93,
+        "y": 45,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 50,
+        "y": 146,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 55,
+        "y": 205,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 120,
+        "y": 169,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 200,
+        "y": 192,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 170,
+        "y": 204,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 136,
+        "y": 140,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 184,
+        "y": 164,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 135,
+        "y": 119,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 79,
+        "y": 103,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 88,
+        "y": 65,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 194,
+        "y": 181,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 177,
+        "y": 183,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 154,
+        "y": 166,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 138,
+        "y": 177,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 182,
+        "y": 70,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 104,
+        "y": 102,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 202,
+        "y": 116,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 209,
+        "y": 165,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 180,
+        "y": 70,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 197,
+        "y": 111,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 96,
+        "y": 134,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 195,
+        "y": 146,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 198,
+        "y": 159,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 78,
+        "y": 53,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 191,
+        "y": 181,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 91,
+        "y": 161,
+        "sprite": "withered_tree"
+      }
+    ],
+    "rocks": [
+      {
+        "x": 100,
+        "y": 199,
+        "sprite": "rock"
+      },
+      {
+        "x": 188,
+        "y": 95,
+        "sprite": "rock"
+      },
+      {
+        "x": 98,
+        "y": 61,
+        "sprite": "rock"
+      },
+      {
+        "x": 135,
+        "y": 214,
+        "sprite": "rock"
+      },
+      {
+        "x": 105,
+        "y": 202,
+        "sprite": "rock"
+      },
+      {
+        "x": 89,
+        "y": 90,
+        "sprite": "rock"
+      },
+      {
+        "x": 117,
+        "y": 90,
+        "sprite": "rock"
+      },
+      {
+        "x": 80,
+        "y": 153,
+        "sprite": "rock"
+      },
+      {
+        "x": 45,
+        "y": 51,
+        "sprite": "rock"
+      },
+      {
+        "x": 127,
+        "y": 113,
+        "sprite": "rock"
+      },
+      {
+        "x": 126,
+        "y": 91,
+        "sprite": "rock"
+      },
+      {
+        "x": 75,
+        "y": 76,
+        "sprite": "rock"
+      },
+      {
+        "x": 141,
+        "y": 43,
+        "sprite": "rock"
+      },
+      {
+        "x": 45,
+        "y": 49,
+        "sprite": "rock"
+      },
+      {
+        "x": 117,
+        "y": 143,
+        "sprite": "rock"
+      },
+      {
+        "x": 121,
+        "y": 75,
+        "sprite": "rock"
+      },
+      {
+        "x": 189,
+        "y": 59,
+        "sprite": "rock"
+      },
+      {
+        "x": 138,
+        "y": 52,
+        "sprite": "rock"
+      },
+      {
+        "x": 208,
+        "y": 186,
+        "sprite": "rock"
+      },
+      {
+        "x": 155,
+        "y": 133,
+        "sprite": "rock"
+      },
+      {
+        "x": 213,
+        "y": 72,
+        "sprite": "rock"
+      },
+      {
+        "x": 112,
+        "y": 107,
+        "sprite": "rock"
+      },
+      {
+        "x": 181,
+        "y": 149,
+        "sprite": "rock"
+      },
+      {
+        "x": 123,
+        "y": 84,
+        "sprite": "rock"
+      },
+      {
+        "x": 88,
+        "y": 106,
+        "sprite": "rock"
+      },
+      {
+        "x": 211,
+        "y": 209,
+        "sprite": "rock"
+      },
+      {
+        "x": 94,
+        "y": 145,
+        "sprite": "rock"
+      },
+      {
+        "x": 209,
+        "y": 128,
+        "sprite": "rock"
+      },
+      {
+        "x": 155,
+        "y": 201,
+        "sprite": "rock"
+      },
+      {
+        "x": 100,
+        "y": 113,
+        "sprite": "rock"
+      },
+      {
+        "x": 91,
+        "y": 45,
+        "sprite": "rock"
+      },
+      {
+        "x": 200,
+        "y": 172,
+        "sprite": "rock"
+      },
+      {
+        "x": 155,
+        "y": 95,
+        "sprite": "rock"
+      },
+      {
+        "x": 92,
+        "y": 179,
+        "sprite": "rock"
+      },
+      {
+        "x": 44,
+        "y": 128,
+        "sprite": "rock"
+      },
+      {
+        "x": 126,
+        "y": 95,
+        "sprite": "rock"
+      },
+      {
+        "x": 56,
+        "y": 174,
+        "sprite": "rock"
+      },
+      {
+        "x": 211,
+        "y": 194,
+        "sprite": "rock"
+      },
+      {
+        "x": 100,
+        "y": 125,
+        "sprite": "rock"
+      },
+      {
+        "x": 119,
+        "y": 91,
+        "sprite": "rock"
+      },
+      {
+        "x": 133,
+        "y": 199,
+        "sprite": "rock"
+      },
+      {
+        "x": 113,
+        "y": 82,
+        "sprite": "rock"
+      },
+      {
+        "x": 154,
+        "y": 191,
+        "sprite": "rock"
+      },
+      {
+        "x": 137,
+        "y": 133,
+        "sprite": "rock"
+      },
+      {
+        "x": 150,
+        "y": 137,
+        "sprite": "rock"
+      },
+      {
+        "x": 191,
+        "y": 109,
+        "sprite": "rock"
+      },
+      {
+        "x": 178,
+        "y": 176,
+        "sprite": "rock"
+      },
+      {
+        "x": 89,
+        "y": 59,
+        "sprite": "rock"
+      },
+      {
+        "x": 62,
+        "y": 134,
+        "sprite": "rock"
+      },
+      {
+        "x": 96,
+        "y": 96,
+        "sprite": "rock"
+      },
+      {
+        "x": 210,
+        "y": 84,
+        "sprite": "rock"
+      },
+      {
+        "x": 51,
+        "y": 103,
+        "sprite": "rock"
+      },
+      {
+        "x": 147,
+        "y": 189,
+        "sprite": "rock"
+      },
+      {
+        "x": 106,
+        "y": 164,
+        "sprite": "rock"
+      },
+      {
+        "x": 101,
+        "y": 41,
+        "sprite": "rock"
+      },
+      {
+        "x": 57,
+        "y": 63,
+        "sprite": "rock"
+      },
+      {
+        "x": 167,
+        "y": 59,
+        "sprite": "rock"
+      },
+      {
+        "x": 53,
+        "y": 120,
+        "sprite": "rock"
+      },
+      {
+        "x": 136,
+        "y": 127,
+        "sprite": "rock"
+      },
+      {
+        "x": 172,
+        "y": 113,
+        "sprite": "rock"
+      },
+      {
+        "x": 92,
+        "y": 107,
+        "sprite": "rock"
+      },
+      {
+        "x": 45,
+        "y": 133,
+        "sprite": "rock"
+      },
+      {
+        "x": 100,
+        "y": 55,
+        "sprite": "rock"
+      },
+      {
+        "x": 91,
+        "y": 127,
+        "sprite": "rock"
+      },
+      {
+        "x": 179,
+        "y": 151,
+        "sprite": "rock"
+      }
+    ]
+  },
+  "buildings": [
+    {
+      "id": "b_ruin_shrine",
+      "name": "荒地残石堆（原创）",
+      "sprite": "temple_small",
+      "x": 118,
+      "y": 128,
+      "w": 2,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": false,
+      "canon_verified": false,
+      "source_chapters": [],
+      "district": "荒地"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res_sw_stone",
+      "name": "低阶元晶碎石（占位）",
+      "resource_ref": "res_gd_yuan_stone",
+      "x": 135,
+      "y": 136,
+      "kind": "ore",
+      "canon_verified": false,
+      "source_chapters": []
+    }
+  ],
+  "monsters": [
+    {
+      "id": "mob_sw_01",
+      "monster_ref": "mob_gd_wild_beast_low",
+      "x": 144,
+      "y": 148,
+      "patrol_radius": 6
+    }
+  ],
+  "npc_spawns": [
+    {
+      "id": "sp_armor_guard",
+      "npc_id": "npc_armor_guard",
+      "x": 128,
+      "y": 132
+    }
+  ],
+  "player_spawns": [
+    {
+      "id": "from_tengjia_north",
+      "x": 128,
+      "y": 118,
+      "facing": "south"
+    }
+  ],
+  "portals": [
+    {
+      "id": "p_back_tengjia",
+      "label": "北返 藤甲城南门",
+      "x": 128,
+      "y": 112,
+      "target_map_id": "tengjia_city",
+      "target_spawn_id": "from_south_suburb",
+      "kind": "road_exit",
+      "bidirectional": true,
+      "requirements": {}
+    }
+  ],
+  "quest_triggers": [
+    {
+      "id": "qt_suburb_ambush",
+      "quest_id": "vs_q03_suburb_crisis",
+      "x": 128,
+      "y": 134,
+      "radius": 4,
+      "label": "甲卫截杀危机与玉鼎觉醒（Ch.2）"
+    }
+  ],
+  "unlock_conditions": {
+    "default_unlocked": true
+  },
+  "chunk_config": {
+    "enabled": true,
+    "chunk_size": 32,
+    "load_radius": 2,
+    "unload_hysteresis": 1,
+    "unload_delay_sec": 3.0
+  }
+}

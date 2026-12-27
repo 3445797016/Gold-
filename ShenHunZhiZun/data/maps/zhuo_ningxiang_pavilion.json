@@ -1,0 +1,191 @@
+{
+  "id": "zhuo_ningxiang_pavilion",
+  "name": "凝香阁",
+  "type": "interior",
+  "parent_id": "tengjia_city",
+  "canon": {
+    "level": "L4",
+    "world": "天铠大陆",
+    "region": "东土",
+    "empire": "青玄皇朝",
+    "county": "幕秦郡",
+    "initial_rank": "卓家内院阁楼",
+    "description": "卓文被贬前原本居住的内院阁楼，元气相对充沛（Ch.1）。",
+    "source_chapters": [
+      1
+    ],
+    "coordinates": null,
+    "canon_verified": true,
+    "notes": "24×24 室内玉砖庭阁布局属游戏原创。"
+  },
+  "game_design": {
+    "scene": "res://scenes/interiors/InteriorMap.tscn",
+    "projection": "isometric_2_1",
+    "map_size": [
+      24,
+      24
+    ],
+    "tile_size": [
+      128,
+      64
+    ],
+    "free_exploration": true,
+    "default_spawn_id": "from_inner_court",
+    "is_original_layout": true,
+    "layout_disclaimer": "室内尺寸与摆设属工程设计。",
+    "theme": "ornate_jade_pavilion",
+    "ambient_tint": "#eef7f2"
+  },
+  "source_chapters": [
+    1
+  ],
+  "factions": [
+    "zhuo_clan"
+  ],
+  "terrain": {
+    "base_tile": "jade_court",
+    "seed": 11,
+    "rects": [
+      {
+        "x": 4,
+        "y": 4,
+        "w": 16,
+        "h": 16,
+        "tile": "jade_court"
+      },
+      {
+        "x": 8,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "tile": "wood_floor"
+      },
+      {
+        "x": 10,
+        "y": 4,
+        "w": 4,
+        "h": 3,
+        "tile": "pool_water"
+      }
+    ],
+    "paths": [
+      {
+        "x": 11,
+        "y": 16,
+        "w": 2,
+        "h": 6,
+        "tile": "flagstone"
+      }
+    ],
+    "elevation_zones": [],
+    "wall_loops": [
+      {
+        "id": "nx_wall",
+        "x": 3,
+        "y": 3,
+        "w": 18,
+        "h": 18,
+        "sprite": "city_wall",
+        "gates": [
+          {
+            "side": "south",
+            "x": 12,
+            "y": 21,
+            "width": 2
+          }
+        ]
+      }
+    ],
+    "courtyard_walls": [],
+    "trees": [
+      {
+        "x": 6,
+        "y": 6,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 18,
+        "y": 6,
+        "sprite": "bamboo"
+      }
+    ],
+    "rocks": [
+      {
+        "x": 6,
+        "y": 17,
+        "sprite": "rock"
+      }
+    ]
+  },
+  "buildings": [
+    {
+      "id": "prop_nx_altar",
+      "name": "凝香聚元席（占位）",
+      "sprite": "jade_cauldron",
+      "x": 11,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "blocks_movement": true,
+      "has_fade_roof": false,
+      "canon_verified": false,
+      "source_chapters": [],
+      "district": "凝香阁"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res_nx_qi",
+      "name": "内院元气灵草（占位）",
+      "resource_ref": "res_gd_herb_spirit",
+      "x": 16,
+      "y": 10,
+      "kind": "herb",
+      "canon_verified": false,
+      "source_chapters": []
+    }
+  ],
+  "monsters": [],
+  "npc_spawns": [],
+  "player_spawns": [
+    {
+      "id": "from_inner_court",
+      "x": 12,
+      "y": 19,
+      "facing": "north"
+    }
+  ],
+  "portals": [
+    {
+      "id": "p_exit_ningxiang",
+      "label": "返回 卓家内院",
+      "x": 12,
+      "y": 20,
+      "target_map_id": "tengjia_city",
+      "target_spawn_id": "from_ningxiang",
+      "kind": "door",
+      "bidirectional": true,
+      "requirements": {}
+    }
+  ],
+  "quest_triggers": [
+    {
+      "id": "qt_reclaim_nx",
+      "quest_id": "vs_q05_reclaim_ningxiang",
+      "x": 12,
+      "y": 11,
+      "radius": 3,
+      "label": "触发夺回凝香阁剧情节点（Ch.1）"
+    }
+  ],
+  "unlock_conditions": {
+    "default_unlocked": true
+  },
+  "chunk_config": {
+    "enabled": false,
+    "chunk_size": 16,
+    "load_radius": 1,
+    "unload_hysteresis": 1,
+    "unload_delay_sec": 3.0
+  }
+}

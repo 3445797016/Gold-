@@ -1,0 +1,1674 @@
+{
+  "id": "tengjia_city",
+  "name": "藤甲城",
+  "type": "city",
+  "parent_id": "muqin_county",
+  "canon": {
+    "level": "L3",
+    "world": "天铠大陆",
+    "region": "东土",
+    "empire": "青玄皇朝",
+    "county": "幕秦郡",
+    "initial_rank": "低级城池",
+    "description": "卓文出生地所在的低级城池；城内有卓家（外院、内院、凝香阁、演武场、觉魂碑、厨房、破旧阁楼）、王家、陈家、柳家、城主府、神石广场、万宝阁、交易会所、流炎佣兵团及后山土地庙/化龙池。",
+    "source_chapters": [
+      1,
+      2,
+      6,
+      13,
+      16,
+      18,
+      29,
+      31,
+      38,
+      39,
+      40,
+      51,
+      58,
+      59,
+      62,
+      65,
+      75,
+      103
+    ],
+    "coordinates": null,
+    "canon_verified": true,
+    "notes": "原著仅记载城主府近城门及各建筑存在，城墙形状、方位与网格坐标均属游戏原创布局。"
+  },
+  "game_design": {
+    "scene": "res://scenes/cities/TengjiaCity.tscn",
+    "projection": "isometric_2_1",
+    "map_size": [
+      256,
+      256
+    ],
+    "tile_size": [
+      128,
+      64
+    ],
+    "free_exploration": true,
+    "default_spawn_id": "zhuo_outer_courtyard_spawn",
+    "is_original_layout": true,
+    "layout_disclaimer": "256×256 地块布局、城墙矩形 [96..160]、建筑坐标与道路走向均为工程设计提案，非原著官方坐标。",
+    "theme": "rustic_frontier_city",
+    "ambient_tint": "#f4efe4"
+  },
+  "source_chapters": [
+    1,
+    2,
+    6,
+    13,
+    16,
+    18,
+    29,
+    31,
+    38,
+    39,
+    40,
+    51,
+    58,
+    59,
+    62,
+    65,
+    75,
+    103
+  ],
+  "factions": [
+    "zhuo_clan",
+    "wang_clan",
+    "chen_clan",
+    "liu_clan",
+    "city_lord_office",
+    "wanbao_pavilion",
+    "liuyan_mercenary",
+    "mercenary_alliance"
+  ],
+  "terrain": {
+    "base_tile": "grass",
+    "seed": 103,
+    "rects": [
+      {
+        "x": 74,
+        "y": 40,
+        "w": 108,
+        "h": 46,
+        "tile": "mountain_rock"
+      },
+      {
+        "x": 124,
+        "y": 64,
+        "w": 10,
+        "h": 8,
+        "tile": "pool_water"
+      },
+      {
+        "x": 96,
+        "y": 96,
+        "w": 64,
+        "h": 64,
+        "tile": "outer_earth"
+      },
+      {
+        "x": 98,
+        "y": 98,
+        "w": 28,
+        "h": 24,
+        "tile": "jade_court"
+      },
+      {
+        "x": 98,
+        "y": 122,
+        "w": 28,
+        "h": 18,
+        "tile": "outer_earth"
+      },
+      {
+        "x": 102,
+        "y": 118,
+        "w": 12,
+        "h": 8,
+        "tile": "ritual_tile"
+      },
+      {
+        "x": 128,
+        "y": 124,
+        "w": 16,
+        "h": 14,
+        "tile": "plaza_stone"
+      },
+      {
+        "x": 142,
+        "y": 144,
+        "w": 14,
+        "h": 12,
+        "tile": "dirt"
+      },
+      {
+        "x": 124,
+        "y": 160,
+        "w": 8,
+        "h": 86,
+        "tile": "dirt"
+      }
+    ],
+    "paths": [
+      {
+        "x": 126,
+        "y": 72,
+        "w": 4,
+        "h": 170,
+        "tile": "flagstone"
+      },
+      {
+        "x": 96,
+        "y": 129,
+        "w": 64,
+        "h": 4,
+        "tile": "flagstone"
+      },
+      {
+        "x": 110,
+        "y": 104,
+        "w": 2,
+        "h": 34,
+        "tile": "flagstone"
+      }
+    ],
+    "elevation_zones": [
+      {
+        "x": 74,
+        "y": 40,
+        "w": 108,
+        "h": 46,
+        "elevation": 1
+      },
+      {
+        "x": 98,
+        "y": 98,
+        "w": 28,
+        "h": 24,
+        "elevation": 0
+      }
+    ],
+    "wall_loops": [
+      {
+        "id": "tengjia_city_wall",
+        "x": 96,
+        "y": 96,
+        "w": 64,
+        "h": 64,
+        "sprite": "city_wall",
+        "gates": [
+          {
+            "side": "south",
+            "x": 127,
+            "y": 160,
+            "width": 4
+          },
+          {
+            "side": "north",
+            "x": 127,
+            "y": 96,
+            "width": 4
+          },
+          {
+            "side": "west",
+            "x": 96,
+            "y": 129,
+            "width": 4
+          },
+          {
+            "side": "east",
+            "x": 160,
+            "y": 129,
+            "width": 4
+          }
+        ]
+      }
+    ],
+    "courtyard_walls": [
+      {
+        "id": "zhuo_outer_wall",
+        "x": 98,
+        "y": 98,
+        "w": 28,
+        "h": 42,
+        "gate_side": "east",
+        "gate_pos": 130
+      }
+    ],
+    "trees": [
+      {
+        "x": 142,
+        "y": 88,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 111,
+        "y": 88,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 161,
+        "y": 51,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 143,
+        "y": 65,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 99,
+        "y": 75,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 112,
+        "y": 81,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 87,
+        "y": 46,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 97,
+        "y": 88,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 150,
+        "y": 62,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 136,
+        "y": 81,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 137,
+        "y": 58,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 157,
+        "y": 83,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 131,
+        "y": 56,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 172,
+        "y": 83,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 116,
+        "y": 62,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 151,
+        "y": 73,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 151,
+        "y": 62,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 102,
+        "y": 52,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 116,
+        "y": 50,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 128,
+        "y": 50,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 168,
+        "y": 88,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 123,
+        "y": 75,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 99,
+        "y": 80,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 96,
+        "y": 68,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 154,
+        "y": 74,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 134,
+        "y": 68,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 140,
+        "y": 60,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 92,
+        "y": 55,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 89,
+        "y": 64,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 85,
+        "y": 78,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 114,
+        "y": 83,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 133,
+        "y": 53,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 166,
+        "y": 86,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 145,
+        "y": 73,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 154,
+        "y": 53,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 125,
+        "y": 61,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 113,
+        "y": 78,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 142,
+        "y": 63,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 107,
+        "y": 55,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 151,
+        "y": 82,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 162,
+        "y": 84,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 168,
+        "y": 87,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 101,
+        "y": 65,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 92,
+        "y": 45,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 133,
+        "y": 84,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 136,
+        "y": 71,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 120,
+        "y": 82,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 153,
+        "y": 64,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 118,
+        "y": 77,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 160,
+        "y": 72,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 137,
+        "y": 53,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 140,
+        "y": 87,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 168,
+        "y": 81,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 146,
+        "y": 45,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 103,
+        "y": 59,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 170,
+        "y": 68,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 117,
+        "y": 87,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 160,
+        "y": 87,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 98,
+        "y": 83,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 102,
+        "y": 77,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 90,
+        "y": 79,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 115,
+        "y": 60,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 95,
+        "y": 62,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 158,
+        "y": 74,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 136,
+        "y": 86,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 157,
+        "y": 76,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 159,
+        "y": 58,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 97,
+        "y": 66,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 162,
+        "y": 88,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 94,
+        "y": 74,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 90,
+        "y": 86,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 86,
+        "y": 52,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 150,
+        "y": 50,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 125,
+        "y": 62,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 132,
+        "y": 65,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 97,
+        "y": 48,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 124,
+        "y": 73,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 119,
+        "y": 53,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 125,
+        "y": 64,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 119,
+        "y": 50,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 98,
+        "y": 63,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 122,
+        "y": 54,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 145,
+        "y": 65,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 151,
+        "y": 64,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 154,
+        "y": 85,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 102,
+        "y": 75,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 136,
+        "y": 44,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 165,
+        "y": 84,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 138,
+        "y": 50,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 98,
+        "y": 60,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 154,
+        "y": 86,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 170,
+        "y": 45,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 153,
+        "y": 56,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 86,
+        "y": 65,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 131,
+        "y": 44,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 91,
+        "y": 117,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 106,
+        "y": 182,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 107,
+        "y": 189,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 203,
+        "y": 195,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 170,
+        "y": 133,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 163,
+        "y": 122,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 119,
+        "y": 188,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 95,
+        "y": 183,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 82,
+        "y": 172,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 203,
+        "y": 192,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 173,
+        "y": 165,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 74,
+        "y": 119,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 83,
+        "y": 94,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 88,
+        "y": 183,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 138,
+        "y": 186,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 85,
+        "y": 122,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 77,
+        "y": 182,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 145,
+        "y": 171,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 87,
+        "y": 171,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 148,
+        "y": 175,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 201,
+        "y": 100,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 176,
+        "y": 143,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 165,
+        "y": 127,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 53,
+        "y": 130,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 80,
+        "y": 164,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 102,
+        "y": 180,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 74,
+        "y": 193,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 196,
+        "y": 155,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 181,
+        "y": 160,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 199,
+        "y": 186,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 148,
+        "y": 192,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 137,
+        "y": 187,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 149,
+        "y": 183,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 186,
+        "y": 156,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 75,
+        "y": 118,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 155,
+        "y": 194,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 61,
+        "y": 150,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 83,
+        "y": 185,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 91,
+        "y": 151,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 162,
+        "y": 185,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 155,
+        "y": 179,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 63,
+        "y": 167,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 204,
+        "y": 132,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 153,
+        "y": 186,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 171,
+        "y": 169,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 93,
+        "y": 184,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 155,
+        "y": 180,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 77,
+        "y": 140,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 139,
+        "y": 196,
+        "sprite": "pine_tree"
+      },
+      {
+        "x": 181,
+        "y": 182,
+        "sprite": "withered_tree"
+      },
+      {
+        "x": 104,
+        "y": 110,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 112,
+        "y": 108,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 118,
+        "y": 110,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 103,
+        "y": 120,
+        "sprite": "bamboo"
+      },
+      {
+        "x": 121,
+        "y": 120,
+        "sprite": "bamboo"
+      }
+    ],
+    "rocks": [
+      {
+        "x": 98,
+        "y": 80,
+        "sprite": "rock"
+      },
+      {
+        "x": 82,
+        "y": 64,
+        "sprite": "rock"
+      },
+      {
+        "x": 152,
+        "y": 72,
+        "sprite": "rock"
+      },
+      {
+        "x": 141,
+        "y": 77,
+        "sprite": "rock"
+      },
+      {
+        "x": 163,
+        "y": 50,
+        "sprite": "rock"
+      },
+      {
+        "x": 89,
+        "y": 64,
+        "sprite": "rock"
+      },
+      {
+        "x": 99,
+        "y": 86,
+        "sprite": "rock"
+      },
+      {
+        "x": 97,
+        "y": 52,
+        "sprite": "rock"
+      },
+      {
+        "x": 152,
+        "y": 49,
+        "sprite": "rock"
+      },
+      {
+        "x": 83,
+        "y": 82,
+        "sprite": "rock"
+      },
+      {
+        "x": 130,
+        "y": 85,
+        "sprite": "rock"
+      },
+      {
+        "x": 88,
+        "y": 71,
+        "sprite": "rock"
+      },
+      {
+        "x": 82,
+        "y": 76,
+        "sprite": "rock"
+      },
+      {
+        "x": 94,
+        "y": 64,
+        "sprite": "rock"
+      },
+      {
+        "x": 91,
+        "y": 71,
+        "sprite": "rock"
+      },
+      {
+        "x": 155,
+        "y": 68,
+        "sprite": "rock"
+      },
+      {
+        "x": 153,
+        "y": 68,
+        "sprite": "rock"
+      },
+      {
+        "x": 82,
+        "y": 56,
+        "sprite": "rock"
+      },
+      {
+        "x": 144,
+        "y": 81,
+        "sprite": "rock"
+      },
+      {
+        "x": 145,
+        "y": 48,
+        "sprite": "rock"
+      },
+      {
+        "x": 102,
+        "y": 69,
+        "sprite": "rock"
+      },
+      {
+        "x": 133,
+        "y": 57,
+        "sprite": "rock"
+      },
+      {
+        "x": 137,
+        "y": 83,
+        "sprite": "rock"
+      },
+      {
+        "x": 91,
+        "y": 82,
+        "sprite": "rock"
+      },
+      {
+        "x": 140,
+        "y": 53,
+        "sprite": "rock"
+      },
+      {
+        "x": 111,
+        "y": 79,
+        "sprite": "rock"
+      },
+      {
+        "x": 105,
+        "y": 75,
+        "sprite": "rock"
+      },
+      {
+        "x": 149,
+        "y": 70,
+        "sprite": "rock"
+      }
+    ]
+  },
+  "buildings": [
+    {
+      "id": "b_old_loft",
+      "name": "破旧阁楼",
+      "sprite": "old_loft",
+      "x": 102,
+      "y": 133,
+      "w": 3,
+      "h": 3,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        1,
+        6
+      ],
+      "district": "卓家外院",
+      "note": "描述性名称：卓文开局住所，屋顶可打坐突破（Ch.6）。"
+    },
+    {
+      "id": "b_kitchen",
+      "name": "卓家厨房",
+      "sprite": "kitchen",
+      "x": 115,
+      "y": 134,
+      "w": 3,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        1
+      ],
+      "district": "卓家外院",
+      "note": "春儿取食之处。"
+    },
+    {
+      "id": "b_martial_gate",
+      "name": "卓家演武场",
+      "sprite": "clan_hall",
+      "x": 106,
+      "y": 121,
+      "w": 4,
+      "h": 3,
+      "blocks_movement": true,
+      "has_fade_roof": false,
+      "canon_verified": true,
+      "source_chapters": [
+        1
+      ],
+      "district": "卓家",
+      "note": "觉魂仪式所在，可进入演武场详图。"
+    },
+    {
+      "id": "b_stele_outdoor",
+      "name": "觉魂碑（外庭标）",
+      "sprite": "juexhun_stele",
+      "x": 112,
+      "y": 120,
+      "w": 1,
+      "h": 1,
+      "blocks_movement": true,
+      "has_fade_roof": false,
+      "canon_verified": true,
+      "source_chapters": [
+        1
+      ],
+      "district": "卓家"
+    },
+    {
+      "id": "b_ningxiang",
+      "name": "凝香阁",
+      "sprite": "ningxiang_pavilion",
+      "x": 101,
+      "y": 103,
+      "w": 3,
+      "h": 3,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        1
+      ],
+      "district": "卓家内院",
+      "note": "卓文原有居所。"
+    },
+    {
+      "id": "b_qianlong",
+      "name": "潜龙阁",
+      "sprite": "inner_hall",
+      "x": 110,
+      "y": 102,
+      "w": 4,
+      "h": 3,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        13
+      ],
+      "district": "卓家内院"
+    },
+    {
+      "id": "b_wolong",
+      "name": "卧龙阁",
+      "sprite": "inner_hall",
+      "x": 118,
+      "y": 103,
+      "w": 3,
+      "h": 3,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        8
+      ],
+      "district": "卓家内院"
+    },
+    {
+      "id": "b_gongfa",
+      "name": "功法阁",
+      "sprite": "clan_hall",
+      "x": 118,
+      "y": 112,
+      "w": 3,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        18
+      ],
+      "district": "卓家内院"
+    },
+    {
+      "id": "b_siguo",
+      "name": "思过阁",
+      "sprite": "common_house",
+      "x": 100,
+      "y": 113,
+      "w": 2,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        38
+      ],
+      "district": "卓家"
+    },
+    {
+      "id": "b_black_jail",
+      "name": "地下黑牢入口",
+      "sprite": "jail_entrance",
+      "x": 122,
+      "y": 114,
+      "w": 2,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": false,
+      "canon_verified": true,
+      "source_chapters": [
+        16
+      ],
+      "district": "卓家"
+    },
+    {
+      "id": "b_wang_clan",
+      "name": "王家府邸",
+      "sprite": "clan_hall",
+      "x": 140,
+      "y": 104,
+      "w": 4,
+      "h": 3,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        31
+      ],
+      "district": "东城"
+    },
+    {
+      "id": "b_chen_clan",
+      "name": "陈家别院",
+      "sprite": "clan_hall",
+      "x": 148,
+      "y": 112,
+      "w": 4,
+      "h": 3,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        31
+      ],
+      "district": "东城"
+    },
+    {
+      "id": "b_liu_clan",
+      "name": "柳家大院",
+      "sprite": "clan_hall",
+      "x": 148,
+      "y": 122,
+      "w": 4,
+      "h": 3,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        51
+      ],
+      "district": "东城"
+    },
+    {
+      "id": "b_wanbao",
+      "name": "万宝阁",
+      "sprite": "wanbao_pavilion",
+      "x": 136,
+      "y": 121,
+      "w": 3,
+      "h": 3,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        62,
+        65
+      ],
+      "district": "神石广场",
+      "note": "仓木大师相关标志建筑（纠偏：非草木大师）。"
+    },
+    {
+      "id": "b_trade_hall",
+      "name": "交易会所",
+      "sprite": "common_house",
+      "x": 131,
+      "y": 135,
+      "w": 3,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        59
+      ],
+      "district": "神石广场"
+    },
+    {
+      "id": "b_city_lord",
+      "name": "城主府",
+      "sprite": "city_lord_office",
+      "x": 118,
+      "y": 149,
+      "w": 4,
+      "h": 3,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        31
+      ],
+      "district": "南门",
+      "note": "原著记载城主府位于城门附近。"
+    },
+    {
+      "id": "b_liuyan_camp",
+      "name": "流炎佣兵团驻地",
+      "sprite": "mercenary_camp",
+      "x": 144,
+      "y": 146,
+      "w": 3,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        29
+      ],
+      "district": "东南城区"
+    },
+    {
+      "id": "b_mercenary_alliance",
+      "name": "佣兵联盟",
+      "sprite": "clan_hall",
+      "x": 134,
+      "y": 149,
+      "w": 3,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        58
+      ],
+      "district": "南城区"
+    },
+    {
+      "id": "b_house_01",
+      "name": "西巷民居",
+      "sprite": "common_house",
+      "x": 102,
+      "y": 146,
+      "w": 2,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": false,
+      "source_chapters": [],
+      "district": "西城区",
+      "note": "低级城池民居氛围填充（游戏原创）。"
+    },
+    {
+      "id": "b_house_02",
+      "name": "西市铺子",
+      "sprite": "common_house",
+      "x": 108,
+      "y": 146,
+      "w": 2,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": false,
+      "source_chapters": [],
+      "district": "西城区",
+      "note": "游戏原创民居填充。"
+    },
+    {
+      "id": "b_earth_temple",
+      "name": "后山土地庙",
+      "sprite": "temple_small",
+      "x": 120,
+      "y": 72,
+      "w": 2,
+      "h": 2,
+      "blocks_movement": true,
+      "has_fade_roof": true,
+      "canon_verified": true,
+      "source_chapters": [
+        39
+      ],
+      "district": "后山"
+    },
+    {
+      "id": "b_dragon_pool",
+      "name": "化龙池",
+      "sprite": "dragon_pool",
+      "x": 129,
+      "y": 68,
+      "w": 4,
+      "h": 3,
+      "blocks_movement": false,
+      "has_fade_roof": false,
+      "canon_verified": true,
+      "source_chapters": [
+        40
+      ],
+      "district": "后山"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res_tj_rooftop",
+      "name": "破屋屋顶（打坐突破点）",
+      "resource_ref": "res_gd_herb_spirit",
+      "x": 106,
+      "y": 134,
+      "kind": "cultivation_spot",
+      "canon_verified": true,
+      "source_chapters": [
+        6
+      ]
+    },
+    {
+      "id": "res_tj_dragon_water",
+      "name": "化龙池灵泉",
+      "resource_ref": "res_gd_dragon_water",
+      "x": 129,
+      "y": 70,
+      "kind": "pool",
+      "canon_verified": true,
+      "source_chapters": [
+        40
+      ]
+    },
+    {
+      "id": "res_tj_herb_01",
+      "name": "后山灵草（占位）",
+      "resource_ref": "res_gd_herb_spirit",
+      "x": 116,
+      "y": 66,
+      "kind": "herb",
+      "canon_verified": false,
+      "source_chapters": []
+    }
+  ],
+  "monsters": [],
+  "npc_spawns": [
+    {
+      "id": "sp_npc_chuner",
+      "npc_id": "npc_chuner",
+      "x": 106,
+      "y": 135
+    },
+    {
+      "id": "sp_npc_cook",
+      "npc_id": "npc_kitchen_cook",
+      "x": 116,
+      "y": 137
+    },
+    {
+      "id": "sp_npc_elder",
+      "npc_id": "npc_zhuo_elder",
+      "x": 112,
+      "y": 128
+    },
+    {
+      "id": "sp_npc_cangmu",
+      "npc_id": "npc_cangmu",
+      "x": 137,
+      "y": 125
+    },
+    {
+      "id": "sp_npc_rose",
+      "npc_id": "npc_black_rose",
+      "x": 144,
+      "y": 149
+    },
+    {
+      "id": "sp_npc_guard",
+      "npc_id": "npc_city_guard",
+      "x": 127,
+      "y": 157
+    },
+    {
+      "id": "sp_npc_temple",
+      "npc_id": "npc_temple_keeper",
+      "x": 122,
+      "y": 75
+    }
+  ],
+  "player_spawns": [
+    {
+      "id": "zhuo_outer_courtyard_spawn",
+      "x": 108,
+      "y": 136,
+      "facing": "north"
+    },
+    {
+      "id": "from_old_loft",
+      "x": 103,
+      "y": 137,
+      "facing": "south"
+    },
+    {
+      "id": "from_ningxiang",
+      "x": 102,
+      "y": 107,
+      "facing": "south"
+    },
+    {
+      "id": "from_martial_hall",
+      "x": 108,
+      "y": 125,
+      "facing": "south"
+    },
+    {
+      "id": "from_south_suburb",
+      "x": 128,
+      "y": 164,
+      "facing": "north"
+    }
+  ],
+  "portals": [
+    {
+      "id": "p_enter_old_loft",
+      "label": "进入 破旧阁楼",
+      "x": 103,
+      "y": 136,
+      "target_map_id": "zhuo_old_loft",
+      "target_spawn_id": "from_courtyard",
+      "kind": "door",
+      "bidirectional": true,
+      "requirements": {}
+    },
+    {
+      "id": "p_enter_ningxiang",
+      "label": "进入 凝香阁",
+      "x": 102,
+      "y": 106,
+      "target_map_id": "zhuo_ningxiang_pavilion",
+      "target_spawn_id": "from_inner_court",
+      "kind": "door",
+      "bidirectional": true,
+      "requirements": {}
+    },
+    {
+      "id": "p_enter_martial",
+      "label": "进入 演武场与觉魂碑",
+      "x": 108,
+      "y": 124,
+      "target_map_id": "zhuo_martial_hall",
+      "target_spawn_id": "from_courtyard",
+      "kind": "door",
+      "bidirectional": true,
+      "requirements": {}
+    },
+    {
+      "id": "p_exit_suburb",
+      "label": "出南门 前往城郊荒地",
+      "x": 128,
+      "y": 166,
+      "target_map_id": "city_suburb_wasteland",
+      "target_spawn_id": "from_tengjia_north",
+      "kind": "gate",
+      "bidirectional": true,
+      "requirements": {}
+    }
+  ],
+  "quest_triggers": [
+    {
+      "id": "qt_rooftop_meditate",
+      "quest_id": "vs_q04_rooftop_breakthrough",
+      "x": 106,
+      "y": 134,
+      "radius": 2,
+      "label": "攀登破屋屋顶打坐突破（Ch.6）"
+    }
+  ],
+  "unlock_conditions": {
+    "default_unlocked": true
+  },
+  "chunk_config": {
+    "enabled": true,
+    "chunk_size": 32,
+    "load_radius": 2,
+    "unload_hysteresis": 1,
+    "unload_delay_sec": 3.0
+  }
+}

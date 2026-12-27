@@ -1,0 +1,173 @@
+{
+  "id": "zhuo_old_loft",
+  "name": "破旧阁楼",
+  "type": "interior",
+  "parent_id": "tengjia_city",
+  "canon": {
+    "level": "L4",
+    "world": "天铠大陆",
+    "region": "东土",
+    "empire": "青玄皇朝",
+    "county": "幕秦郡",
+    "initial_rank": "卓家外院住所",
+    "description": "描述性名称：第0001章「藤甲城，卓家。一座破旧的阁楼里，卓文缓缓的醒来。」摆放残破玉鼎，侍女春儿照顾左右。",
+    "source_chapters": [
+      1,
+      6
+    ],
+    "coordinates": null,
+    "canon_verified": true,
+    "notes": "16×16 室内木板布局为游戏原创。"
+  },
+  "game_design": {
+    "scene": "res://scenes/interiors/InteriorMap.tscn",
+    "projection": "isometric_2_1",
+    "map_size": [
+      16,
+      16
+    ],
+    "tile_size": [
+      128,
+      64
+    ],
+    "free_exploration": true,
+    "default_spawn_id": "start_awakening",
+    "is_original_layout": true,
+    "layout_disclaimer": "室内尺寸、家具摆位属工程设计。",
+    "theme": "shabby_wood_loft",
+    "ambient_tint": "#eadcc8"
+  },
+  "source_chapters": [
+    1,
+    6
+  ],
+  "factions": [
+    "zhuo_clan"
+  ],
+  "terrain": {
+    "base_tile": "wood_floor",
+    "seed": 1,
+    "rects": [
+      {
+        "x": 2,
+        "y": 2,
+        "w": 12,
+        "h": 12,
+        "tile": "wood_floor"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 2,
+        "tile": "dungeon_stone"
+      },
+      {
+        "x": 0,
+        "y": 14,
+        "w": 16,
+        "h": 2,
+        "tile": "dungeon_stone"
+      }
+    ],
+    "paths": [],
+    "elevation_zones": [],
+    "wall_loops": [
+      {
+        "id": "loft_wall",
+        "x": 2,
+        "y": 2,
+        "w": 12,
+        "h": 12,
+        "sprite": "city_wall",
+        "gates": [
+          {
+            "side": "south",
+            "x": 8,
+            "y": 14,
+            "width": 2
+          }
+        ]
+      }
+    ],
+    "courtyard_walls": [],
+    "trees": [],
+    "rocks": []
+  },
+  "buildings": [
+    {
+      "id": "prop_jade_ding",
+      "name": "残破玉鼎",
+      "sprite": "jade_cauldron",
+      "x": 7,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "blocks_movement": true,
+      "has_fade_roof": false,
+      "canon_verified": true,
+      "source_chapters": [
+        1
+      ],
+      "district": "室内",
+      "note": "第1章核心觉醒器物。"
+    }
+  ],
+  "resources": [],
+  "monsters": [],
+  "npc_spawns": [
+    {
+      "id": "sp_loft_chuner",
+      "npc_id": "npc_chuner",
+      "x": 9,
+      "y": 7
+    }
+  ],
+  "player_spawns": [
+    {
+      "id": "start_awakening",
+      "x": 8,
+      "y": 9,
+      "facing": "north"
+    },
+    {
+      "id": "from_courtyard",
+      "x": 8,
+      "y": 12,
+      "facing": "north"
+    }
+  ],
+  "portals": [
+    {
+      "id": "p_exit_loft",
+      "label": "推门前往 卓家外院",
+      "x": 8,
+      "y": 13,
+      "target_map_id": "tengjia_city",
+      "target_spawn_id": "from_old_loft",
+      "kind": "door",
+      "bidirectional": true,
+      "requirements": {}
+    }
+  ],
+  "quest_triggers": [
+    {
+      "id": "qt_inspect_ding",
+      "quest_id": "vs_q01_awakening",
+      "x": 7,
+      "y": 6,
+      "radius": 2,
+      "label": "察看残破玉鼎（Ch.1）"
+    }
+  ],
+  "unlock_conditions": {
+    "default_unlocked": true
+  },
+  "chunk_config": {
+    "enabled": false,
+    "chunk_size": 16,
+    "load_radius": 1,
+    "unload_hysteresis": 1,
+    "unload_delay_sec": 3.0
+  }
+}

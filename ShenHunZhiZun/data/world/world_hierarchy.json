@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "hierarchy_note": "L0–L4 五级架构为游戏工程分级，并非原著正式地理等级；未核实的跨位面拓扑关系以 parent_id=null 或 relation_status=pending 表示。",
+  "levels": {
+    "L0": "宇宙世界层",
+    "L1": "大陆、天域、界域层",
+    "L2": "皇朝、郡域、星域、山脉等区域层",
+    "L3": "城池、宗门、森林、荒地、矿区等自由探索层",
+    "L4": "建筑内部、洞府、秘境、地下空间等独立场景层"
+  },
+  "nodes": [
+    { "id": "shenhun_cosmos", "name": "神魂至尊大宇宙", "level": "L0", "parent_id": null, "status": "engineering_root", "canon_verified": false, "source_chapters": [], "coordinates": null, "note": "工程根节点，用于统一挂载天铠大陆、八大天域、洪荒/玄牝天域与界外百域。" },
+
+    { "id": "tiankai_continent", "name": "天铠大陆", "level": "L1", "parent_id": "shenhun_cosmos", "status": "locked_macro", "canon_verified": true, "source_chapters": [1, 335], "coordinates": null, "note": "第一阶段大陆；分为东土、西域、南蛮、北极、中原五大区域（Ch.335）。" },
+    { "id": "eight_sky_domains", "name": "八大天域", "level": "L1", "parent_id": "shenhun_cosmos", "status": "locked_macro", "canon_verified": true, "source_chapters": [1896], "coordinates": null, "note": "帝释天域、兜率天、六欲天、大梵天、无量光天、夜摩天、大自在天、华夏天域（Ch.1896）。" },
+    { "id": "honghuang_domain", "name": "洪荒天域", "level": "L1", "parent_id": "shenhun_cosmos", "status": "locked_macro", "canon_verified": true, "source_chapters": [2515], "coordinates": null, "note": "高于八大天域的星空位面（Ch.2515）；与天铠大陆具体空间拓扑 pending。" },
+    { "id": "xuanpin_domain", "name": "玄牝天域", "level": "L1", "parent_id": "shenhun_cosmos", "status": "locked_macro", "canon_verified": true, "source_chapters": [2515], "coordinates": null, "note": "第九天域，人族从洪荒天域分裂而来（Ch.2515）。" },
+    { "id": "jiewai_baiyu", "name": "界外百域", "level": "L1", "parent_id": "shenhun_cosmos", "status": "locked_macro", "canon_verified": true, "source_chapters": [3397, 3708, 4102, 4662], "coordinates": null, "note": "后期高阶世界集合；含赫胥界域、巫神界域、深渊界域、太古大陆等。" },
+    { "id": "taigu_continent", "name": "太古大陆", "level": "L1", "parent_id": "jiewai_baiyu", "status": "locked_macro", "canon_verified": true, "source_chapters": [4505], "coordinates": null, "note": "约八成区域由巨峰构成，太古天道院坐镇，凌霄村人口超百万，南边有神舰码头（Ch.4505）。" },
+
+    { "id": "dongtu", "name": "东土", "level": "L2", "parent_id": "tiankai_continent", "status": "locked_macro", "canon_verified": true, "source_chapters": [335], "coordinates": null, "note": "天铠大陆五大区域之一；青龙殿为首，嘉神学院次之（Ch.39/108/335）。" },
+    { "id": "xiyu", "name": "西域", "level": "L2", "parent_id": "tiankai_continent", "status": "locked_macro", "canon_verified": true, "source_chapters": [335], "coordinates": null, "note": "天铠大陆五大区域之一，势力待考证。" },
+    { "id": "nanman", "name": "南蛮", "level": "L2", "parent_id": "tiankai_continent", "status": "locked_macro", "canon_verified": true, "source_chapters": [335, 645], "coordinates": null, "note": "天铠大陆五大区域之一；主宰势力为焚天宗（Ch.644–645）。" },
+    { "id": "beiji", "name": "北极", "level": "L2", "parent_id": "tiankai_continent", "status": "locked_macro", "canon_verified": true, "source_chapters": [335], "coordinates": null, "note": "天铠大陆五大区域之一，势力待考证。" },
+    { "id": "zhongyuan", "name": "中原", "level": "L2", "parent_id": "tiankai_continent", "status": "locked_macro", "canon_verified": true, "source_chapters": [335], "coordinates": null, "note": "天铠大陆五大区域之一，势力待考证。" },
+
+    { "id": "qingxuan_dynasty", "name": "青玄皇朝", "level": "L2", "parent_id": "dongtu", "status": "locked_macro", "canon_verified": true, "source_chapters": [103, 324, 648, 661], "coordinates": null, "note": "下辖九郡：皇都、冰封、流炎、离火、幕秦、甘蒙、西疆、南枫、川桂（Ch.648作川贵）。" },
+    { "id": "huangdu_county", "name": "皇都郡", "level": "L2", "parent_id": "qingxuan_dynasty", "status": "locked_macro", "canon_verified": true, "source_chapters": [103, 324], "coordinates": null, "note": "中央郡域，青帝坐镇，疆域约占青玄皇朝三分之一（Ch.324）。" },
+    { "id": "muqin_county", "name": "幕秦郡", "level": "L2", "parent_id": "qingxuan_dynasty", "status": "locked_macro", "canon_verified": true, "source_chapters": [13, 103, 359], "coordinates": null, "note": "青玄皇朝东南郡域；幕秦侯坐镇郡都。" },
+    { "id": "duanyan_city", "name": "断岩城", "level": "L3", "parent_id": "muqin_county", "status": "locked_planned", "canon_verified": true, "source_chapters": [188, 220], "coordinates": null, "note": "距藤甲城最近的超级城池，设奥术公会分部（Ch.188）。" },
+    { "id": "annihilation_forest", "name": "湮灭森林", "level": "L3", "parent_id": "muqin_county", "status": "locked_planned", "canon_verified": true, "source_chapters": [27, 120, 125, 158], "coordinates": null, "note": "藤甲城外危险区域，后续可扩展血煞岩、天煞冥眼、远古洞府。" },
+
+    { "id": "tengjia_city", "name": "藤甲城", "level": "L3", "parent_id": "muqin_county", "status": "playable", "canon_verified": true, "source_chapters": [1, 103], "coordinates": null, "map_file": "res://data/maps/tengjia_city.json", "note": "初期低级城池，垂直切片核心可探索地图（256×256，32×32 Chunk）。" },
+    { "id": "city_suburb_wasteland", "name": "城郊荒地", "level": "L3", "parent_id": "tengjia_city", "status": "playable", "canon_verified": true, "source_chapters": [2], "coordinates": null, "map_file": "res://data/maps/city_suburb_wasteland.json", "note": "描述性名称：原文载距卓家百里、无人居住的荒地（Ch.2）；游戏通过南门外驿道衔接。" },
+    { "id": "zhuo_old_loft", "name": "破旧阁楼", "level": "L4", "parent_id": "tengjia_city", "status": "playable", "canon_verified": true, "source_chapters": [1, 6], "coordinates": null, "map_file": "res://data/maps/zhuo_old_loft.json", "note": "描述性名称：卓家外院破旧阁楼，主角开局出生点（春儿、残破玉鼎）。" },
+    { "id": "zhuo_ningxiang_pavilion", "name": "凝香阁", "level": "L4", "parent_id": "tengjia_city", "status": "playable", "canon_verified": true, "source_chapters": [1], "coordinates": null, "map_file": "res://data/maps/zhuo_ningxiang_pavilion.json", "note": "卓家内院卓文原有居所。" },
+    { "id": "zhuo_martial_hall", "name": "演武场与觉魂碑", "level": "L4", "parent_id": "tengjia_city", "status": "playable", "canon_verified": true, "source_chapters": [1], "coordinates": null, "map_file": "res://data/maps/zhuo_martial_hall.json", "note": "卓家演武场与觉魂碑觉醒仪式场景（亦可自城内直接进入）。" }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "audit_entries": [
+    {
+      "id": "loc_0016",
+      "subject": "破旧阁楼",
+      "issue_type": "descriptive_label_clarified",
+      "v5_value": "破旧阁楼",
+      "reconciled_value": "破旧阁楼",
+      "source": "primary_txt",
+      "detail": "第0001章原文为「一座破旧的阁楼里」，非专有名词，作描述性场景名保留。"
+    },
+    {
+      "id": "loc_0020",
+      "subject": "城郊荒地",
+      "issue_type": "descriptive_label_clarified",
+      "v5_value": "城郊荒地",
+      "reconciled_value": "城郊荒地",
+      "source": "primary_txt",
+      "detail": "第0002章原文为「藤甲城城郊的一块荒地，根本就没有人居住，而且距离卓家也足有百里之远」。"
+    },
+    {
+      "id": "loc_0024",
+      "subject": "焚天宗",
+      "issue_type": "missing_chapter_fixed",
+      "v5_value": null,
+      "reconciled_value": "Ch.644-645",
+      "source": "primary_txt",
+      "detail": "原著第645章明确出现焚天宗与南蛮主宰势力定位。"
+    },
+    {
+      "id": "loc_0050",
+      "subject": "南部码头",
+      "issue_type": "descriptive_label_clarified",
+      "v5_value": "南部码头",
+      "reconciled_value": "南部码头",
+      "source": "primary_txt",
+      "detail": "第4505章原文为「大陆南边的一处码头」，非专有名词，作描述性场景名保留。"
+    },
+    {
+      "id": "audit_county_001",
+      "subject": "青玄皇朝强郡排名差异",
+      "issue_type": "canon_internal_inconsistency",
+      "v5_value": "仅记录冰封郡、流炎郡（Ch.359）",
+      "reconciled_value": "同时保留 Ch.359（冰封/流炎）与 Ch.648（冰封/离火）原文口径",
+      "source": "primary_txt",
+      "detail": "原著第359章称除皇都郡外冰封郡、流炎郡最强；第648章称冰封郡、离火郡最强。游戏保留两种原文说明，不擅自删改。"
+    },
+    {
+      "id": "audit_county_002",
+      "subject": "川贵郡 / 川桂郡",
+      "issue_type": "novel_spelling_variant",
+      "v5_value": "V5 未收录",
+      "reconciled_value": "川桂郡（别名：川贵郡）",
+      "source": "primary_txt",
+      "detail": "第648章写作「川贵郡」，第661章写作「川桂郡」。"
+    },
+    {
+      "id": "audit_ref_png_001",
+      "subject": "参考草图误标纠偏",
+      "issue_type": "fan_image_error_rejected",
+      "v5_value": "巨石广场/草木大师/蓝魋阁/阜文居所/青溪河/佣兵小镇/寒冰池/刑罚堂/黑甲卫/死牢",
+      "reconciled_value": "神石广场/仓木大师/蓝魅阁/卓文居所/无此河名/流炎佣兵团/无此池名/思过阁/甲卫/地下黑牢",
+      "source": "primary_txt",
+      "detail": "上述误标在第1–225章检索为 0 命中，已拒绝写入 canon 字段。"
+    },
+    {
+      "id": "quest_004",
+      "subject": "元气塔第二层通道",
+      "issue_type": "location_label_needs_review",
+      "v5_value": "Ch.375 元气塔第二层通道",
+      "reconciled_value": "Ch.375（元气塔第一层上空出现巨大岛屿）",
+      "source": "primary_txt",
+      "detail": "Ch.375 正文未直接出现「第二层通道」字样，仅描述第一层上空出现巨大岛屿。"
+    }
+  ]
+}

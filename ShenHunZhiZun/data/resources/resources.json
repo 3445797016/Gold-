@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "canon_resources_v4": [
+    { "id": "res_canon_001", "name": "淬炼晶玉（翠晶玉）", "type": "矿产", "location": "地下甬道", "chapter": 372, "canon_verified": true, "coordinates": null, "respawn": null, "drop_rate": null },
+    { "id": "res_canon_002", "name": "灵药", "type": "药材", "location": "庄园药园", "chapter": 537, "canon_verified": true, "coordinates": null, "respawn": null, "drop_rate": null },
+    { "id": "res_canon_003", "name": "五座远古传承", "type": "传承", "location": "元气塔第四层传承之地", "chapter": 544, "canon_verified": true, "coordinates": null, "respawn": null, "drop_rate": null },
+    { "id": "res_canon_004", "name": "玄黄矿脉", "type": "矿产", "location": "宋家玄黄矿脉", "chapter": 1956, "canon_verified": true, "coordinates": null, "respawn": null, "drop_rate": null },
+    { "id": "res_canon_005", "name": "天噬矿脉", "type": "矿产", "location": "噬王所在大殿", "chapter": 2212, "canon_verified": true, "coordinates": null, "respawn": null, "drop_rate": null },
+    { "id": "res_canon_006", "name": "天然神丹", "type": "丹药", "location": "丹炉星域神丹秘境", "chapter": 2354, "canon_verified": true, "coordinates": null, "respawn": null, "drop_rate": null },
+    { "id": "res_canon_007", "name": "神药", "type": "药材", "location": "神药谷", "chapter": 2818, "canon_verified": true, "coordinates": null, "respawn": null, "drop_rate": null },
+    { "id": "res_canon_008", "name": "碧石矿脉", "type": "矿产", "location": "死亡峡谷", "chapter": 3135, "canon_verified": true, "coordinates": null, "respawn": null, "drop_rate": null },
+    { "id": "res_canon_009", "name": "皇极境元兽精血（参考）", "type": "元兽", "location": "血色沼泽", "chapter": 318, "canon_verified": true, "coordinates": null, "respawn": null, "drop_rate": null }
+  ],
+  "game_design_placeholder_resources": [
+    { "id": "res_gd_herb_spirit", "name": "普通灵草（占位）", "type": "药材", "canon_verified": false, "note": "仅用于垂直切片采集接口演示，非原著特定灵药名。" },
+    { "id": "res_gd_yuan_stone", "name": "低阶元晶碎石（占位）", "type": "矿产", "canon_verified": false, "note": "仅用于垂直切片采集接口演示。" },
+    { "id": "res_gd_dragon_water", "name": "化龙池灵泉", "type": "修炼", "canon_verified": true, "source_chapters": [40], "note": "原著后山化龙池典故；具体数值增益属游戏设计。" }
+  ]
+}

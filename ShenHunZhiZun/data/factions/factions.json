@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "factions": [
+    { "id": "zhuo_clan", "name": "卓家", "scope": "tengjia_city", "rank": "藤甲城早期三大家族", "canon_verified": true, "source_chapters": [1, 31], "alignment": "player_origin" },
+    { "id": "wang_clan", "name": "王家", "scope": "tengjia_city", "rank": "藤甲城早期三大家族", "canon_verified": true, "source_chapters": [31], "alignment": "rival" },
+    { "id": "chen_clan", "name": "陈家", "scope": "tengjia_city", "rank": "藤甲城早期三大家族", "canon_verified": true, "source_chapters": [31], "alignment": "rival" },
+    { "id": "liu_clan", "name": "柳家", "scope": "tengjia_city", "rank": "藤甲城后期新兴家族", "canon_verified": true, "source_chapters": [51], "alignment": "hostile_later" },
+    { "id": "city_lord_office", "name": "城主府", "scope": "tengjia_city", "rank": "藤甲城官方管辖", "canon_verified": true, "source_chapters": [31], "alignment": "neutral_law" },
+    { "id": "wanbao_pavilion", "name": "万宝阁", "scope": "tengjia_city", "rank": "商贸宝阁（关联仓木大师）", "canon_verified": true, "source_chapters": [62, 65], "alignment": "neutral_merchant" },
+    { "id": "liuyan_mercenary", "name": "流炎佣兵团", "scope": "tengjia_city", "rank": "地方佣兵团（关联黑玫瑰）", "canon_verified": true, "source_chapters": [29], "alignment": "neutral" },
+    { "id": "mercenary_alliance", "name": "佣兵联盟", "scope": "tengjia_city", "rank": "佣兵组织", "canon_verified": true, "source_chapters": [58], "alignment": "neutral" },
+    { "id": "muqin_marquis", "name": "幕秦侯府", "scope": "muqin_county", "rank": "郡级统治势力", "canon_verified": true, "source_chapters": [13, 336], "alignment": "authority" },
+    { "id": "arcanist_guild", "name": "奥术公会", "scope": "tiankai_continent", "rank": "跨皇朝专业公会（断岩城有分部）", "canon_verified": true, "source_chapters": [188], "alignment": "neutral" },
+    { "id": "qinglong_hall", "name": "青龙殿", "scope": "dongtu", "rank": "东土之首", "canon_verified": true, "source_chapters": [39, 335], "alignment": "major_sect" },
+    { "id": "jiashen_academy", "name": "嘉神学院", "scope": "dongtu", "rank": "东土第二", "canon_verified": true, "source_chapters": [108, 335], "alignment": "major_academy" },
+    { "id": "fentian_sect", "name": "焚天宗", "scope": "nanman", "rank": "南蛮主宰势力", "canon_verified": true, "source_chapters": [644, 645], "alignment": "major_sect" }
+  ]
+}
