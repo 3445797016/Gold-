@@ -23,6 +23,10 @@ const TERRAIN_STYLES = {
   abyss_ring: { top: '#4b4559', topAlt: '#433d50', left: '#302b3a', right: '#24202d', stroke: 'rgba(130,96,170,0.25)' },
   blood_mud: { top: '#7f352f', topAlt: '#752f29', left: '#521f1c', right: '#421815', stroke: 'rgba(168,84,72,0.22)' },
   royal_pool: { top: '#c98838', topAlt: '#bf7c2c', left: '#8f5920', right: '#784819', stroke: 'rgba(248,224,132,0.34)' },
+  sea: { top: '#3c7f91', topAlt: '#347486', left: '#295d6c', right: '#214c59', stroke: 'rgba(206,242,248,0.16)' },
+  sand: { top: '#d9bc7e', topAlt: '#cfb072', left: '#9e824c', right: '#886e40', stroke: 'rgba(140,108,52,0.18)' },
+  sand_stone: { top: '#cfb98e', topAlt: '#c4ad82', left: '#96825c', right: '#806e4d', stroke: 'rgba(112,92,58,0.25)' },
+  marble: { top: '#e2e5de', topAlt: '#d7dcd4', left: '#a6afa4', right: '#8f988d', stroke: 'rgba(92,108,98,0.22)' },
 };
 
 function drawDiamond(ctx, cx, cy, hw, hh) {
@@ -217,6 +221,14 @@ export class IsoRenderer {
       bgGrad.addColorStop(0, '#cfc0bd');
       bgGrad.addColorStop(0.5, '#ddd1ce');
       bgGrad.addColorStop(1, '#c2b0ac');
+    } else if (map.theme === 'desert-island') {
+      bgGrad.addColorStop(0, '#d2e2e8');
+      bgGrad.addColorStop(0.5, '#ebe5d4');
+      bgGrad.addColorStop(1, '#cfdce0');
+    } else if (map.theme === 'imperial-jade') {
+      bgGrad.addColorStop(0, '#d6e3df');
+      bgGrad.addColorStop(0.5, '#ebe7db');
+      bgGrad.addColorStop(1, '#d0dbd6');
     } else {
       bgGrad.addColorStop(0, '#dbe6de');
       bgGrad.addColorStop(0.5, '#eae7dc');
@@ -251,10 +263,13 @@ export class IsoRenderer {
         const alt = (x + y) % 2 === 0;
         let topFill = alt ? style.top : style.topAlt;
 
-        // 水面 / 血沼 / 皇元池动态波光
+        // 水面 / 海浪 / 血沼 / 皇元池动态波光
         if (terrain === 'water') {
           const wave = Math.sin(timeSec * 2.1 + x * 0.8 + y * 0.6) * 0.5 + 0.5;
           topFill = wave > 0.65 ? '#5c9ba4' : alt ? '#4c8891' : '#457e87';
+        } else if (terrain === 'sea') {
+          const wave = Math.sin(timeSec * 1.7 + x * 0.55 + y * 0.45) * 0.5 + 0.5;
+          topFill = wave > 0.7 ? '#4d93a6' : alt ? '#3c7f91' : '#357485';
         } else if (terrain === 'blood_mud') {
           const bubble = Math.sin(timeSec * 1.9 + x * 1.1 + y * 0.9) * 0.5 + 0.5;
           topFill = bubble > 0.72 ? '#913c35' : alt ? '#7c342e' : '#702d28';
@@ -264,7 +279,7 @@ export class IsoRenderer {
         }
 
         // 高程侧面裙边
-        const skirt = elev > 0 ? elev * ELEV_STEP_PX + 10 : terrain === 'water' || terrain === 'blood_mud' ? 6 : 8;
+        const skirt = elev > 0 ? elev * ELEV_STEP_PX + 10 : terrain === 'water' || terrain === 'sea' || terrain === 'blood_mud' ? 6 : 8;
         ctx.beginPath();
         ctx.moveTo(cx - hw, cy);
         ctx.lineTo(cx, cy + hh);
@@ -393,7 +408,9 @@ export class IsoRenderer {
       const anchorY = b.y + bh - 0.5;
       const elev = map.elevations[Math.min(map.height - 1, b.y + bh - 1)]?.[Math.min(map.width - 1, b.x + bw - 1)] || 0;
       drawList.push({
-        depth: b.type === 'vortex' || b.type === 'royal_pool' ? anchorX + anchorY - 1.5 : anchorX + anchorY + 0.08,
+        depth: ['vortex', 'royal_pool', 'island_core', 'airship_dock'].includes(b.type)
+          ? anchorX + anchorY - 1.5
+          : anchorX + anchorY + 0.08,
         draw: () => this.drawBuilding(ctx, b, elev, tw, th, timeSec, state),
       });
     }
@@ -858,6 +875,78 @@ export class IsoRenderer {
         ctx.stroke();
       }
       ctx.restore();
+      return;
+    }
+
+    if (b.type === 'island_core') {
+      const cap = state.islandCoreCaptured;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, 0.52);
+      const r = cap ? 64 : 48;
+      const g = ctx.createRadialGradient(0, 0, 6, 0, 0, r);
+      g.addColorStop(0, cap ? '#fff6c4' : '#ffe29c');
+      g.addColorStop(0.55, cap ? 'rgba(60, 178, 152, 0.55)' : 'rgba(196, 146, 48, 0.45)');
+      g.addColorStop(1, 'rgba(196, 146, 48, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = cap ? '#78f0cc' : '#e8be5a';
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([10, 7]);
+      ctx.rotate(t * (cap ? 1.8 : 0.7));
+      ctx.beginPath();
+      ctx.arc(0, 0, 34, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      drawIsoBox(ctx, cx, cy, 14, 7, cap ? 44 : 30, cap ? '#f9e69a' : '#d8b768', '#997a38', '#785e28');
+      return;
+    }
+
+    if (b.type === 'yuanqi_tower') {
+      drawIsoBox(ctx, cx, cy, hw * 0.98, hh * 0.98, 14, '#dfe6de', '#9aa69e', '#7e8a82');
+      let curY = cy - 14;
+      const levels = b.levels || 5;
+      for (let i = 0; i < levels; i++) {
+        const s = 1 - i * 0.14;
+        drawIsoBox(ctx, cx, curY, hw * 0.56 * s, hh * 0.56 * s, 26, '#e9ece6', '#2c6f63', '#1f544b');
+        ctx.fillStyle = state.yuanqiTowerActive ? '#ffe48c' : '#a8e2ce';
+        ctx.fillRect(cx - 4.5 * s, curY - 14, 9 * s, 10);
+        drawChineseRoof(ctx, cx, curY - 26, hw * 0.7 * s, hh * 0.7 * s, 16 * s, b.roof || '#236b61', '#e5c15f', 1.28);
+        curY -= 26 + 11 * s;
+      }
+      // 虚空光幕与元气光环
+      if (state.yuanqiTowerActive) {
+        const pulse = Math.sin(t * 3.2) * 8;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(242, 206, 98, 0.78)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - 82, 56 + pulse, 18 + pulse * 0.25, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.strokeStyle = '#e5be5e';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx, curY + 2);
+      ctx.lineTo(cx, curY - 20);
+      ctx.stroke();
+      ctx.fillStyle = '#ffdf78';
+      ctx.beginPath();
+      ctx.arc(cx, curY - 20, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+
+    if (b.type === 'airship_dock') {
+      drawIsoBox(ctx, cx, cy, hw * 0.9, hh * 0.9, 6, '#b8986c', '#82643f', '#6b5030');
+      ctx.strokeStyle = '#e0b756';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - 6, 30, 15, 0, 0, Math.PI * 2);
+      ctx.stroke();
     }
   }
 
@@ -1197,6 +1286,16 @@ export class IsoRenderer {
         ctx.fillStyle = p.phase > 3.1 ? 'rgba(232, 168, 72, 0.52)' : 'rgba(210, 76, 60, 0.48)';
         ctx.beginPath();
         ctx.arc(px, (1 - ((p.y + t * p.vy * 1.4) % 1)) * h, p.r * 1.05, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (kind === 'sand') {
+        ctx.fillStyle = 'rgba(218, 186, 118, 0.48)';
+        ctx.beginPath();
+        ctx.ellipse(((p.x + t * p.vx * 2.4) % 1) * w, py, p.r * 2.0, p.r * 0.55, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (kind === 'qi') {
+        ctx.fillStyle = p.phase > 3 ? 'rgba(242, 206, 98, 0.50)' : 'rgba(98, 206, 178, 0.46)';
+        ctx.beginPath();
+        ctx.arc(px, (1 - ((p.y + t * p.vy * 1.2) % 1)) * h, p.r * 1.1, 0, Math.PI * 2);
         ctx.fill();
       } else {
         ctx.fillStyle = 'rgba(232, 164, 174, 0.52)';

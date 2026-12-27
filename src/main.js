@@ -31,6 +31,8 @@ const state = {
   spellTowerActive: false,
   swampHerbLooted: false,
   royalPoolActive: false,
+  islandCoreCaptured: false,
+  yuanqiTowerActive: false,
   reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false,
   keys: new Set(),
 };
@@ -61,12 +63,14 @@ async function init() {
   isoRenderer = new IsoRenderer(isoCanvas);
   macroRenderer = new MacroRenderer(macroCanvas);
 
-  const [macroRaw, tengjiaRaw, forestRaw, duanyanRaw, swampRaw] = await Promise.all([
+  const [macroRaw, tengjiaRaw, forestRaw, duanyanRaw, swampRaw, sandrockRaw, capitalRaw] = await Promise.all([
     loadJsonData('macro-world', './data/macro-world.json'),
     loadJsonData('tengjia-city', './data/tengjia-city.json'),
     loadJsonData('annihilation-forest', './data/annihilation-forest.json'),
     loadJsonData('duanyan-city', './data/duanyan-city.json'),
     loadJsonData('blood-swamp', './data/blood-swamp.json'),
+    loadJsonData('sandrock-island', './data/sandrock-island.json'),
+    loadJsonData('muqin-capital', './data/muqin-capital.json'),
   ]);
 
   state.macroData = macroRaw;
@@ -74,6 +78,8 @@ async function init() {
   state.scenes.set('annihilation-forest', compileSceneMap(forestRaw));
   state.scenes.set('duanyan-city', compileSceneMap(duanyanRaw));
   state.scenes.set('blood-swamp', compileSceneMap(swampRaw));
+  state.scenes.set('sandrock-island', compileSceneMap(sandrockRaw));
+  state.scenes.set('muqin-capital', compileSceneMap(capitalRaw));
 
   bindUI(isoCanvas, macroCanvas);
   enterScene('tengjia-city', null, true);
@@ -104,6 +110,8 @@ function bindUI(isoCanvas, macroCanvas) {
   document.getElementById('tab-forest').addEventListener('click', () => enterScene('annihilation-forest'));
   document.getElementById('tab-duanyan').addEventListener('click', () => enterScene('duanyan-city'));
   document.getElementById('tab-swamp').addEventListener('click', () => enterScene('blood-swamp'));
+  document.getElementById('tab-sandrock').addEventListener('click', () => enterScene('sandrock-island'));
+  document.getElementById('tab-capital').addEventListener('click', () => enterScene('muqin-capital'));
 
   // 工具按钮
   document.getElementById('btn-debug').addEventListener('click', (e) => {
@@ -371,6 +379,19 @@ function handleLandmarkAction(action) {
   } else if (action === 'soak_royal_pool') {
     state.royalPoolActive = true;
     showToast('九极皇元池沸腾！三滴九轮皇极境精血纹理入体，修为直逼半步皇极境！', 4200);
+  } else if (action === 'capture_island_core') {
+    state.islandCoreCaptured = true;
+    showToast('砂岩圣城中枢易主！藤甲城成为有史以来唯一突破四大高级城围堵晋级元气塔第二层的低级城池！', 4500);
+  } else if (action === 'enter_capital') {
+    enterScene('muqin-capital', { x: 24, y: 29 });
+  } else if (action === 'activate_yuanqi_tower') {
+    state.yuanqiTowerActive = true;
+    showToast('元气塔虚空光幕亮起！百年一度盛事开启，前百天骄将随幕秦侯出征皇都「九郡大战」！', 4400);
+  } else if (action === 'enter_sandrock') {
+    enterScene('sandrock-island', { x: 8, y: 35 });
+  } else if (action === 'open_qingshuan') {
+    state.macroLayerId = 'qingshuan';
+    switchMode('macro');
   }
 }
 
@@ -607,6 +628,8 @@ function syncModeUI() {
   document.getElementById('tab-forest').setAttribute('aria-pressed', String(!isMacro && state.sceneId === 'annihilation-forest'));
   document.getElementById('tab-duanyan').setAttribute('aria-pressed', String(!isMacro && state.sceneId === 'duanyan-city'));
   document.getElementById('tab-swamp').setAttribute('aria-pressed', String(!isMacro && state.sceneId === 'blood-swamp'));
+  document.getElementById('tab-sandrock').setAttribute('aria-pressed', String(!isMacro && state.sceneId === 'sandrock-island'));
+  document.getElementById('tab-capital').setAttribute('aria-pressed', String(!isMacro && state.sceneId === 'muqin-capital'));
 
   document.getElementById('hud-mode-badge').textContent = isMacro ? '宏观舆图' : '2.5D 场景';
   syncDirectoryPanel();

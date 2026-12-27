@@ -27,6 +27,8 @@ const dataBundle = {
   'annihilation-forest': JSON.parse(read('data/annihilation-forest.json')),
   'duanyan-city': JSON.parse(read('data/duanyan-city.json')),
   'blood-swamp': JSON.parse(read('data/blood-swamp.json')),
+  'sandrock-island': JSON.parse(read('data/sandrock-island.json')),
+  'muqin-capital': JSON.parse(read('data/muqin-capital.json')),
 };
 
 const jsParts = [
