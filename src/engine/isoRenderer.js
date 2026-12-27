@@ -316,6 +316,23 @@ export class IsoRenderer {
           ctx.fill();
         }
 
+        // 调试：Chunk 分块边界（按 game_design.chunk_size）
+        const cSize = map.game_design?.chunk_size || 32;
+        if (state.showDebug && (x % cSize === 0 || y % cSize === 0)) {
+          ctx.strokeStyle = 'rgba(202, 138, 28, 0.72)';
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          if (x % cSize === 0) {
+            ctx.moveTo(cx - hw, cy);
+            ctx.lineTo(cx, cy - hh);
+          }
+          if (y % cSize === 0) {
+            ctx.moveTo(cx, cy - hh);
+            ctx.lineTo(cx + hw, cy);
+          }
+          ctx.stroke();
+        }
+
         // 调试：分区着色
         if (state.showDebug && map.zoneIds[y][x]) {
           const z = map.zonesById.get(map.zoneIds[y][x]);

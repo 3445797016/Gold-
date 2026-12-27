@@ -20,7 +20,7 @@ export function setupDialogFallbacks() {
   }
 }
 
-export function openLandmarkDialog(lm, onAction) {
+export function openLandmarkDialog(lm, onAction, map = null) {
   const dialog = document.getElementById('landmark-dialog');
   const titleEl = document.getElementById('landmark-dialog-title');
   const kvEl = document.getElementById('landmark-dialog-kv');
@@ -32,9 +32,13 @@ export function openLandmarkDialog(lm, onAction) {
   const items = [
     ['分类', lm.category || '地标'],
     ['原著章节', lm.chapter || '天铠大陆'],
-    ['所属势力', lm.faction || '藤甲城'],
+    ['所属势力', lm.faction || '—'],
     ['相关人物', (lm.npcs || []).join('、') || '—'],
   ];
+  if (map?.canon) {
+    items.push(['五级层级 / 状态', `${map.canon.level} · 原著已核实`]);
+    items.push(['坐标来源', 'game_design 原创布局（非原著测绘）']);
+  }
   for (const [k, v] of items) {
     const wrap = document.createElement('div');
     const dt = document.createElement('dt');

@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
-    "build": "node scripts/build-singlefile.mjs"
+    "build": "node scripts/build-singlefile.mjs",
+    "validate": "node tools/validate-maps.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "id": "muqin-capital",
   "name": "幕秦郡郡都 · 元气塔",
   "subtitle": "青玄皇朝东南首府 · 百年元气塔之争与侯府中枢",
@@ -19,106 +19,793 @@
       "enabled": true
     }
   },
-  "spawn": { "x": 24, "y": 29, "facing": "n" },
+  "spawn": {
+    "x": 24,
+    "y": 29,
+    "facing": "n"
+  },
   "defaultTerrain": "grass",
   "zones": [
-    { "id": "yuanqi-plaza", "name": "元气塔 · 虚空光幕广场", "x": 17, "y": 17, "w": 14, "h": 13, "color": "rgba(40, 118, 102, 0.30)" },
-    { "id": "houfu", "name": "幕秦侯府（吕南天）", "x": 17, "y": 5, "w": 14, "h": 10, "color": "rgba(196, 146, 48, 0.30)" },
-    { "id": "baichuan", "name": "百川侯府（五大势力）", "x": 6, "y": 7, "w": 9, "h": 9, "color": "rgba(168, 68, 56, 0.24)" },
-    { "id": "yunxing", "name": "陨星苑（五大势力）", "x": 6, "y": 20, "w": 9, "h": 9, "color": "rgba(88, 96, 148, 0.24)" },
-    { "id": "yunv", "name": "玉女星苑（五大势力）", "x": 6, "y": 32, "w": 9, "h": 9, "color": "rgba(182, 118, 134, 0.24)" },
-    { "id": "cap-guild", "name": "奥术师公会郡都分部", "x": 33, "y": 20, "w": 10, "h": 10, "color": "rgba(184, 138, 46, 0.28)" },
-    { "id": "airship-port", "name": "乘风号飞舟港（北上皇都）", "x": 33, "y": 6, "w": 10, "h": 11, "color": "rgba(56, 126, 138, 0.26)" },
-    { "id": "south-boulevard", "name": "郡都凯旋大道", "x": 19, "y": 32, "w": 10, "h": 10, "color": "rgba(196, 188, 168, 0.24)" }
+    {
+      "id": "yuanqi-plaza",
+      "name": "元气塔 · 虚空光幕广场",
+      "x": 17,
+      "y": 17,
+      "w": 14,
+      "h": 13,
+      "color": "rgba(40, 118, 102, 0.30)"
+    },
+    {
+      "id": "houfu",
+      "name": "幕秦侯府（吕南天）",
+      "x": 17,
+      "y": 5,
+      "w": 14,
+      "h": 10,
+      "color": "rgba(196, 146, 48, 0.30)"
+    },
+    {
+      "id": "baichuan",
+      "name": "百川侯府（五大势力）",
+      "x": 6,
+      "y": 7,
+      "w": 9,
+      "h": 9,
+      "color": "rgba(168, 68, 56, 0.24)"
+    },
+    {
+      "id": "yunxing",
+      "name": "陨星苑（五大势力）",
+      "x": 6,
+      "y": 20,
+      "w": 9,
+      "h": 9,
+      "color": "rgba(88, 96, 148, 0.24)"
+    },
+    {
+      "id": "yunv",
+      "name": "玉女星苑（五大势力）",
+      "x": 6,
+      "y": 32,
+      "w": 9,
+      "h": 9,
+      "color": "rgba(182, 118, 134, 0.24)"
+    },
+    {
+      "id": "cap-guild",
+      "name": "奥术师公会郡都分部",
+      "x": 33,
+      "y": 20,
+      "w": 10,
+      "h": 10,
+      "color": "rgba(184, 138, 46, 0.28)"
+    },
+    {
+      "id": "airship-port",
+      "name": "乘风号飞舟港（北上皇都）",
+      "x": 33,
+      "y": 6,
+      "w": 10,
+      "h": 11,
+      "color": "rgba(56, 126, 138, 0.26)"
+    },
+    {
+      "id": "south-boulevard",
+      "name": "郡都凯旋大道",
+      "x": 19,
+      "y": 32,
+      "w": 10,
+      "h": 10,
+      "color": "rgba(196, 188, 168, 0.24)"
+    }
   ],
   "terrainRects": [
-    { "x": 0, "y": 0, "w": 48, "h": 48, "terrain": "grass", "elev": 0, "walkable": true },
-    { "x": 1, "y": 1, "w": 46, "h": 2, "terrain": "water", "elev": 0, "walkable": false },
-    { "x": 1, "y": 45, "w": 46, "h": 2, "terrain": "water", "elev": 0, "walkable": false },
-    { "x": 1, "y": 1, "w": 2, "h": 46, "terrain": "water", "elev": 0, "walkable": false },
-    { "x": 45, "y": 1, "w": 2, "h": 46, "terrain": "water", "elev": 0, "walkable": false },
-
-    { "x": 4, "y": 4, "w": 40, "h": 40, "terrain": "dirt", "elev": 0, "walkable": true },
-    { "x": 5, "y": 5, "w": 38, "h": 38, "terrain": "grass_city", "elev": 0, "walkable": true },
-
-    { "x": 22, "y": 44, "w": 4, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
-    { "x": 22, "y": 0, "w": 4, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
-    { "x": 0, "y": 22, "w": 5, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
-    { "x": 43, "y": 22, "w": 5, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
-
-    { "x": 4, "y": 22, "w": 40, "h": 4, "terrain": "road", "elev": 0, "walkable": true },
-    { "x": 22, "y": 4, "w": 4, "h": 40, "terrain": "road", "elev": 0, "walkable": true },
-    { "x": 6, "y": 16, "w": 37, "h": 2, "terrain": "road", "elev": 0, "walkable": true },
-    { "x": 6, "y": 30, "w": 37, "h": 2, "terrain": "road", "elev": 0, "walkable": true },
-    { "x": 15, "y": 6, "w": 2, "h": 36, "terrain": "road", "elev": 0, "walkable": true },
-    { "x": 31, "y": 6, "w": 2, "h": 36, "terrain": "road", "elev": 0, "walkable": true },
-
-    { "x": 17, "y": 18, "w": 14, "h": 12, "terrain": "marble", "elev": 1.0, "walkable": true },
-    { "x": 21, "y": 20, "w": 6, "h": 6, "terrain": "gold_stone", "elev": 1.5, "walkable": true },
-
-    { "x": 18, "y": 5, "w": 12, "h": 10, "terrain": "marble", "elev": 1.2, "walkable": true },
-    { "x": 6, "y": 7, "w": 9, "h": 8, "terrain": "courtyard_warm", "elev": 0.4, "walkable": true },
-    { "x": 6, "y": 20, "w": 9, "h": 8, "terrain": "courtyard_cool", "elev": 0.4, "walkable": true },
-    { "x": 6, "y": 32, "w": 9, "h": 8, "terrain": "courtyard", "elev": 0.4, "walkable": true },
-    { "x": 33, "y": 20, "w": 9, "h": 9, "terrain": "gold_stone", "elev": 0.6, "walkable": true },
-    { "x": 33, "y": 6, "w": 10, "h": 10, "terrain": "jade_stone", "elev": 0.9, "walkable": true },
-
-    { "x": 34, "y": 33, "w": 7, "h": 6, "terrain": "water", "elev": 0, "walkable": false },
-    { "x": 36, "y": 32, "w": 3, "h": 8, "terrain": "bridge", "elev": 0, "walkable": true }
+    {
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 48,
+      "terrain": "grass",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "w": 46,
+      "h": 2,
+      "terrain": "water",
+      "elev": 0,
+      "walkable": false
+    },
+    {
+      "x": 1,
+      "y": 45,
+      "w": 46,
+      "h": 2,
+      "terrain": "water",
+      "elev": 0,
+      "walkable": false
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "w": 2,
+      "h": 46,
+      "terrain": "water",
+      "elev": 0,
+      "walkable": false
+    },
+    {
+      "x": 45,
+      "y": 1,
+      "w": 2,
+      "h": 46,
+      "terrain": "water",
+      "elev": 0,
+      "walkable": false
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "w": 40,
+      "h": 40,
+      "terrain": "dirt",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "w": 38,
+      "h": 38,
+      "terrain": "grass_city",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 22,
+      "y": 44,
+      "w": 4,
+      "h": 4,
+      "terrain": "bridge",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 22,
+      "y": 0,
+      "w": 4,
+      "h": 4,
+      "terrain": "bridge",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 0,
+      "y": 22,
+      "w": 5,
+      "h": 4,
+      "terrain": "bridge",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 43,
+      "y": 22,
+      "w": 5,
+      "h": 4,
+      "terrain": "bridge",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 4,
+      "y": 22,
+      "w": 40,
+      "h": 4,
+      "terrain": "road",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 22,
+      "y": 4,
+      "w": 4,
+      "h": 40,
+      "terrain": "road",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 6,
+      "y": 16,
+      "w": 37,
+      "h": 2,
+      "terrain": "road",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 6,
+      "y": 30,
+      "w": 37,
+      "h": 2,
+      "terrain": "road",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 15,
+      "y": 6,
+      "w": 2,
+      "h": 36,
+      "terrain": "road",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 31,
+      "y": 6,
+      "w": 2,
+      "h": 36,
+      "terrain": "road",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 17,
+      "y": 18,
+      "w": 14,
+      "h": 12,
+      "terrain": "marble",
+      "elev": 1,
+      "walkable": true
+    },
+    {
+      "x": 21,
+      "y": 20,
+      "w": 6,
+      "h": 6,
+      "terrain": "gold_stone",
+      "elev": 1.5,
+      "walkable": true
+    },
+    {
+      "x": 18,
+      "y": 5,
+      "w": 12,
+      "h": 10,
+      "terrain": "marble",
+      "elev": 1.2,
+      "walkable": true
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "w": 9,
+      "h": 8,
+      "terrain": "courtyard_warm",
+      "elev": 0.4,
+      "walkable": true
+    },
+    {
+      "x": 6,
+      "y": 20,
+      "w": 9,
+      "h": 8,
+      "terrain": "courtyard_cool",
+      "elev": 0.4,
+      "walkable": true
+    },
+    {
+      "x": 6,
+      "y": 32,
+      "w": 9,
+      "h": 8,
+      "terrain": "courtyard",
+      "elev": 0.4,
+      "walkable": true
+    },
+    {
+      "x": 33,
+      "y": 20,
+      "w": 9,
+      "h": 9,
+      "terrain": "gold_stone",
+      "elev": 0.6,
+      "walkable": true
+    },
+    {
+      "x": 33,
+      "y": 6,
+      "w": 10,
+      "h": 10,
+      "terrain": "jade_stone",
+      "elev": 0.9,
+      "walkable": true
+    },
+    {
+      "x": 34,
+      "y": 33,
+      "w": 7,
+      "h": 6,
+      "terrain": "water",
+      "elev": 0,
+      "walkable": false
+    },
+    {
+      "x": 36,
+      "y": 32,
+      "w": 3,
+      "h": 8,
+      "terrain": "bridge",
+      "elev": 0,
+      "walkable": true
+    }
   ],
   "wallLoops": [
-    { "x1": 4, "y1": 4, "x2": 43, "y2": 43, "gaps": [[22, 43, 4, 1], [22, 4, 4, 1], [4, 22, 1, 4], [43, 22, 1, 4]], "style": "city_wall" }
+    {
+      "x1": 4,
+      "y1": 4,
+      "x2": 43,
+      "y2": 43,
+      "gaps": [
+        [
+          22,
+          43,
+          4,
+          1
+        ],
+        [
+          22,
+          4,
+          4,
+          1
+        ],
+        [
+          4,
+          22,
+          1,
+          4
+        ],
+        [
+          43,
+          22,
+          1,
+          4
+        ]
+      ],
+      "style": "city_wall"
+    }
   ],
   "courtyardWalls": [
-    { "x1": 18, "y1": 5, "x2": 29, "y2": 14, "gaps": [[22, 14, 4, 1]] },
-    { "x1": 6, "y1": 7, "x2": 14, "y2": 14, "gaps": [[10, 14, 2, 1], [14, 10, 1, 2]] },
-    { "x1": 6, "y1": 20, "x2": 14, "y2": 27, "gaps": [[14, 23, 1, 2]] },
-    { "x1": 6, "y1": 32, "x2": 14, "y2": 39, "gaps": [[14, 35, 1, 2]] }
+    {
+      "x1": 18,
+      "y1": 5,
+      "x2": 29,
+      "y2": 14,
+      "gaps": [
+        [
+          22,
+          14,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "x1": 6,
+      "y1": 7,
+      "x2": 14,
+      "y2": 14,
+      "gaps": [
+        [
+          10,
+          14,
+          2,
+          1
+        ],
+        [
+          14,
+          10,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "x1": 6,
+      "y1": 20,
+      "x2": 14,
+      "y2": 27,
+      "gaps": [
+        [
+          14,
+          23,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "x1": 6,
+      "y1": 32,
+      "x2": 14,
+      "y2": 39,
+      "gaps": [
+        [
+          14,
+          35,
+          1,
+          2
+        ]
+      ]
+    }
   ],
   "buildings": [
-    { "id": "mc_gate_s", "name": "郡都南门", "type": "gate", "x": 22, "y": 43, "w": 4, "h": 1, "walkable": true, "color": "#255a66" },
-    { "id": "mc_gate_n", "name": "郡都北门 · 往皇都", "type": "gate", "x": 22, "y": 4, "w": 4, "h": 1, "walkable": true, "color": "#b8872c" },
-    { "id": "mc_gate_w", "name": "西门 · 往断岩城", "type": "gate", "x": 4, "y": 22, "w": 1, "h": 4, "walkable": true, "color": "#8e5f36", "landmarkId": "lm_mc_to_dy" },
-    { "id": "mc_gate_e", "name": "东门", "type": "gate", "x": 43, "y": 22, "w": 1, "h": 4, "walkable": true, "color": "#2c6f63" },
-
-    { "id": "mc_tw_nw", "name": "西北角楼", "type": "watchtower", "x": 4, "y": 4, "w": 1, "h": 1 },
-    { "id": "mc_tw_ne", "name": "东北角楼", "type": "watchtower", "x": 43, "y": 4, "w": 1, "h": 1 },
-    { "id": "mc_tw_sw", "name": "西南角楼", "type": "watchtower", "x": 4, "y": 43, "w": 1, "h": 1 },
-    { "id": "mc_tw_se", "name": "东南角楼", "type": "watchtower", "x": 43, "y": 43, "w": 1, "h": 1 },
-
-    { "id": "yuanqi_tower_core", "name": "元气塔", "type": "yuanqi_tower", "x": 23, "y": 22, "w": 2, "h": 2, "levels": 5, "roof": "#236b61", "landmarkId": "lm_yuanqi_tower" },
-    { "id": "mc_c1", "name": "镇塔灵鼎", "type": "cauldron", "x": 18, "y": 19, "w": 1, "h": 1 },
-    { "id": "mc_c2", "name": "镇塔灵鼎", "type": "cauldron", "x": 29, "y": 19, "w": 1, "h": 1 },
-    { "id": "mc_c3", "name": "镇塔灵鼎", "type": "cauldron", "x": 18, "y": 28, "w": 1, "h": 1 },
-    { "id": "mc_c4", "name": "镇塔灵鼎", "type": "cauldron", "x": 29, "y": 28, "w": 1, "h": 1 },
-
-    { "id": "houfu_palace", "name": "幕秦侯府主殿", "type": "palace", "x": 22, "y": 7, "w": 4, "h": 2, "levels": 2, "roof": "#b8872c", "landmarkId": "lm_houfu" },
-    { "id": "houfu_l", "name": "郡主阁", "type": "pavilion", "x": 19, "y": 10, "w": 1, "h": 2, "roof": "#a85f48" },
-    { "id": "houfu_r", "name": "青皇榜碑堂", "type": "pavilion", "x": 28, "y": 10, "w": 1, "h": 2, "roof": "#28606d" },
-
-    { "id": "baichuan_hall", "name": "百川侯府", "type": "hall_cinnabar", "x": 9, "y": 9, "w": 3, "h": 2, "landmarkId": "lm_baichuan" },
-    { "id": "yunxing_hall", "name": "陨星苑主阁", "type": "hall_slate", "x": 9, "y": 22, "w": 3, "h": 2, "landmarkId": "lm_yunxing" },
-    { "id": "yunv_hall", "name": "玉女星苑", "type": "hall_jade", "x": 9, "y": 34, "w": 3, "h": 2, "roof": "#a6647a", "landmarkId": "lm_yunv" },
-
-    { "id": "cap_guild_hall", "name": "奥术师公会郡都分部", "type": "guild_hall", "x": 36, "y": 23, "w": 3, "h": 2, "levels": 2, "roof": "#b8872c", "landmarkId": "lm_cap_guild" },
-    { "id": "airship_dock_1", "name": "乘风号飞舟泊台", "type": "airship_dock", "x": 37, "y": 10, "w": 3, "h": 2, "walkable": true, "landmarkId": "lm_cap_port" },
-    { "id": "cap_portal_sand", "name": "飞升岛试炼碑", "type": "monolith", "x": 24, "y": 26, "w": 1, "h": 1, "landmarkId": "lm_mc_to_sand" }
+    {
+      "id": "mc_gate_s",
+      "name": "郡都南门",
+      "type": "gate",
+      "x": 22,
+      "y": 43,
+      "w": 4,
+      "h": 1,
+      "walkable": true,
+      "color": "#255a66"
+    },
+    {
+      "id": "mc_gate_n",
+      "name": "郡都北门 · 往皇都",
+      "type": "gate",
+      "x": 22,
+      "y": 4,
+      "w": 4,
+      "h": 1,
+      "walkable": true,
+      "color": "#b8872c"
+    },
+    {
+      "id": "mc_gate_w",
+      "name": "西门 · 往断岩城",
+      "type": "gate",
+      "x": 4,
+      "y": 22,
+      "w": 1,
+      "h": 4,
+      "walkable": true,
+      "color": "#8e5f36",
+      "landmarkId": "lm_mc_to_dy"
+    },
+    {
+      "id": "mc_gate_e",
+      "name": "东门",
+      "type": "gate",
+      "x": 43,
+      "y": 22,
+      "w": 1,
+      "h": 4,
+      "walkable": true,
+      "color": "#2c6f63"
+    },
+    {
+      "id": "mc_tw_nw",
+      "name": "西北角楼",
+      "type": "watchtower",
+      "x": 4,
+      "y": 4,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_tw_ne",
+      "name": "东北角楼",
+      "type": "watchtower",
+      "x": 43,
+      "y": 4,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_tw_sw",
+      "name": "西南角楼",
+      "type": "watchtower",
+      "x": 4,
+      "y": 43,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_tw_se",
+      "name": "东南角楼",
+      "type": "watchtower",
+      "x": 43,
+      "y": 43,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "yuanqi_tower_core",
+      "name": "元气塔",
+      "type": "yuanqi_tower",
+      "x": 23,
+      "y": 22,
+      "w": 2,
+      "h": 2,
+      "levels": 5,
+      "roof": "#236b61",
+      "landmarkId": "lm_yuanqi_tower"
+    },
+    {
+      "id": "mc_c1",
+      "name": "镇塔灵鼎",
+      "type": "cauldron",
+      "x": 18,
+      "y": 19,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_c2",
+      "name": "镇塔灵鼎",
+      "type": "cauldron",
+      "x": 29,
+      "y": 19,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_c3",
+      "name": "镇塔灵鼎",
+      "type": "cauldron",
+      "x": 18,
+      "y": 28,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_c4",
+      "name": "镇塔灵鼎",
+      "type": "cauldron",
+      "x": 29,
+      "y": 28,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "houfu_palace",
+      "name": "幕秦侯府主殿",
+      "type": "palace",
+      "x": 22,
+      "y": 7,
+      "w": 4,
+      "h": 2,
+      "levels": 2,
+      "roof": "#b8872c",
+      "landmarkId": "lm_houfu"
+    },
+    {
+      "id": "houfu_l",
+      "name": "郡主阁",
+      "type": "pavilion",
+      "x": 19,
+      "y": 10,
+      "w": 1,
+      "h": 2,
+      "roof": "#a85f48"
+    },
+    {
+      "id": "houfu_r",
+      "name": "青皇榜碑堂",
+      "type": "pavilion",
+      "x": 28,
+      "y": 10,
+      "w": 1,
+      "h": 2,
+      "roof": "#28606d"
+    },
+    {
+      "id": "baichuan_hall",
+      "name": "百川侯府",
+      "type": "hall_cinnabar",
+      "x": 9,
+      "y": 9,
+      "w": 3,
+      "h": 2,
+      "landmarkId": "lm_baichuan"
+    },
+    {
+      "id": "yunxing_hall",
+      "name": "陨星苑主阁",
+      "type": "hall_slate",
+      "x": 9,
+      "y": 22,
+      "w": 3,
+      "h": 2,
+      "landmarkId": "lm_yunxing"
+    },
+    {
+      "id": "yunv_hall",
+      "name": "玉女星苑",
+      "type": "hall_jade",
+      "x": 9,
+      "y": 34,
+      "w": 3,
+      "h": 2,
+      "roof": "#a6647a",
+      "landmarkId": "lm_yunv"
+    },
+    {
+      "id": "cap_guild_hall",
+      "name": "奥术师公会郡都分部",
+      "type": "guild_hall",
+      "x": 36,
+      "y": 23,
+      "w": 3,
+      "h": 2,
+      "levels": 2,
+      "roof": "#b8872c",
+      "landmarkId": "lm_cap_guild"
+    },
+    {
+      "id": "airship_dock_1",
+      "name": "乘风号飞舟泊台",
+      "type": "airship_dock",
+      "x": 37,
+      "y": 10,
+      "w": 3,
+      "h": 2,
+      "walkable": true,
+      "landmarkId": "lm_cap_port"
+    },
+    {
+      "id": "cap_portal_sand",
+      "name": "飞升岛试炼碑",
+      "type": "monolith",
+      "x": 24,
+      "y": 26,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_mc_to_sand"
+    }
   ],
   "trees": [
-    { "x": 19, "y": 34, "kind": "peach" }, { "x": 28, "y": 34, "kind": "peach" }, { "x": 19, "y": 39, "kind": "pine" },
-    { "x": 28, "y": 39, "kind": "pine" }, { "x": 35, "y": 32, "kind": "willow" }, { "x": 40, "y": 33, "kind": "willow" },
-    { "x": 34, "y": 39, "kind": "maple" }, { "x": 41, "y": 39, "kind": "peach" }, { "x": 13, "y": 6, "kind": "pine" },
-    { "x": 6, "y": 5, "kind": "maple" }, { "x": 41, "y": 6, "kind": "pine" }, { "x": 33, "y": 18, "kind": "peach" },
-    { "x": 2, "y": 20, "kind": "pine" }, { "x": 2, "y": 27, "kind": "maple" }
+    {
+      "x": 19,
+      "y": 34,
+      "kind": "peach"
+    },
+    {
+      "x": 28,
+      "y": 34,
+      "kind": "peach"
+    },
+    {
+      "x": 19,
+      "y": 39,
+      "kind": "pine"
+    },
+    {
+      "x": 28,
+      "y": 39,
+      "kind": "pine"
+    },
+    {
+      "x": 35,
+      "y": 32,
+      "kind": "willow"
+    },
+    {
+      "x": 40,
+      "y": 33,
+      "kind": "willow"
+    },
+    {
+      "x": 34,
+      "y": 39,
+      "kind": "maple"
+    },
+    {
+      "x": 41,
+      "y": 39,
+      "kind": "peach"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "kind": "pine"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "kind": "maple"
+    },
+    {
+      "x": 41,
+      "y": 6,
+      "kind": "pine"
+    },
+    {
+      "x": 33,
+      "y": 18,
+      "kind": "peach"
+    },
+    {
+      "x": 2,
+      "y": 20,
+      "kind": "pine"
+    },
+    {
+      "x": 2,
+      "y": 27,
+      "kind": "maple"
+    }
   ],
   "npcs": [
-    { "id": "mc_lnt", "name": "吕南天", "title": "幕秦侯", "x": 24, "y": 11, "color": "#b8872c", "landmarkId": "lm_houfu" },
-    { "id": "mc_lj", "name": "灵雎", "title": "九郡主", "x": 21, "y": 12, "color": "#b86b72", "landmarkId": "lm_houfu" },
-    { "id": "mc_lht", "name": "吕寒天", "title": "昔年第一天骄", "x": 27, "y": 27, "color": "#5d6864", "landmarkId": "lm_yuanqi_tower" },
-    { "id": "mc_xc", "name": "许畅", "title": "百川侯", "x": 11, "y": 12, "color": "#9b3e33", "landmarkId": "lm_baichuan" },
-    { "id": "mc_yx", "name": "陨星苑主", "title": "五大势力", "x": 11, "y": 25, "color": "#555a7c", "landmarkId": "lm_yunxing" },
-    { "id": "mc_ql", "name": "清莲", "title": "玉女星苑", "x": 11, "y": 37, "color": "#b0687e", "landmarkId": "lm_yunv" },
-    { "id": "mc_gl", "name": "公会分会长", "title": "奥术师公会", "x": 36, "y": 26, "color": "#a87a24", "landmarkId": "lm_cap_guild" }
+    {
+      "id": "mc_lnt",
+      "name": "吕南天",
+      "title": "幕秦侯",
+      "x": 24,
+      "y": 11,
+      "color": "#b8872c",
+      "landmarkId": "lm_houfu"
+    },
+    {
+      "id": "mc_lj",
+      "name": "灵雎",
+      "title": "九郡主",
+      "x": 21,
+      "y": 12,
+      "color": "#b86b72",
+      "landmarkId": "lm_houfu"
+    },
+    {
+      "id": "mc_lht",
+      "name": "吕寒天",
+      "title": "昔年第一天骄",
+      "x": 27,
+      "y": 27,
+      "color": "#5d6864",
+      "landmarkId": "lm_yuanqi_tower"
+    },
+    {
+      "id": "mc_xc",
+      "name": "许畅",
+      "title": "百川侯",
+      "x": 11,
+      "y": 12,
+      "color": "#9b3e33",
+      "landmarkId": "lm_baichuan"
+    },
+    {
+      "id": "mc_yx",
+      "name": "陨星苑主",
+      "title": "五大势力",
+      "x": 11,
+      "y": 25,
+      "color": "#555a7c",
+      "landmarkId": "lm_yunxing"
+    },
+    {
+      "id": "mc_ql",
+      "name": "清莲",
+      "title": "玉女星苑",
+      "x": 11,
+      "y": 37,
+      "color": "#b0687e",
+      "landmarkId": "lm_yunv"
+    },
+    {
+      "id": "mc_gl",
+      "name": "公会分会长",
+      "title": "奥术师公会",
+      "x": 36,
+      "y": 26,
+      "color": "#a87a24",
+      "landmarkId": "lm_cap_guild"
+    }
   ],
   "portals": [
     {
@@ -128,7 +815,10 @@
       "y": 26,
       "radius": 1.6,
       "targetScene": "sandrock-island",
-      "targetSpawn": { "x": 8, "y": 35 },
+      "targetSpawn": {
+        "x": 8,
+        "y": 35
+      },
       "color": "#c99636",
       "description": "步入元气塔第一层无尽海洋，随机降临飞升岛「砂岩岛」！"
     },
@@ -139,7 +829,10 @@
       "y": 24,
       "radius": 1.6,
       "targetScene": "duanyan-city",
-      "targetSpawn": { "x": 40, "y": 24 },
+      "targetSpawn": {
+        "x": 40,
+        "y": 24
+      },
       "color": "#8e5f36",
       "description": "沿西南大道折返超级城池断岩城。"
     },
@@ -161,7 +854,11 @@
       "category": "核心交互",
       "chapter": "第0350–0460章",
       "faction": "青玄皇朝九塔之一",
-      "npcs": ["吕南天", "吕寒天", "卓文"],
+      "npcs": [
+        "吕南天",
+        "吕寒天",
+        "卓文"
+      ],
       "x": 24,
       "y": 23,
       "action": "activate_yuanqi_tower",
@@ -174,7 +871,10 @@
       "category": "传送",
       "chapter": "第0357章",
       "faction": "第一层试炼",
-      "npcs": ["古心", "胡无影"],
+      "npcs": [
+        "古心",
+        "胡无影"
+      ],
       "x": 24,
       "y": 26,
       "action": "enter_sandrock",
@@ -187,7 +887,11 @@
       "category": "第一势力",
       "chapter": "第0120–0626章",
       "faction": "幕秦侯府",
-      "npcs": ["吕南天", "灵雎", "吕逸涛"],
+      "npcs": [
+        "吕南天",
+        "灵雎",
+        "吕逸涛"
+      ],
       "x": 24,
       "y": 10,
       "action": null,
@@ -199,7 +903,10 @@
       "category": "五大势力",
       "chapter": "第0420章+",
       "faction": "百川侯府",
-      "npcs": ["许畅", "许良"],
+      "npcs": [
+        "许畅",
+        "许良"
+      ],
       "x": 10,
       "y": 11,
       "action": null,
@@ -211,7 +918,10 @@
       "category": "五大势力",
       "chapter": "第0440章+",
       "faction": "陨星苑",
-      "npcs": ["陨星苑主", "落星"],
+      "npcs": [
+        "陨星苑主",
+        "落星"
+      ],
       "x": 10,
       "y": 24,
       "action": null,
@@ -223,7 +933,9 @@
       "category": "五大势力",
       "chapter": "第0430章+",
       "faction": "玉女星苑",
-      "npcs": ["清莲"],
+      "npcs": [
+        "清莲"
+      ],
       "x": 10,
       "y": 36,
       "action": null,
@@ -235,7 +947,9 @@
       "category": "超级组织",
       "chapter": "贯穿幕秦郡",
       "faction": "奥术师公会",
-      "npcs": ["公会分会长"],
+      "npcs": [
+        "公会分会长"
+      ],
       "x": 37,
       "y": 24,
       "action": null,
@@ -247,7 +961,9 @@
       "category": "宏观航线",
       "chapter": "第0627章+",
       "faction": "九郡大战航线",
-      "npcs": ["乘风号船队"],
+      "npcs": [
+        "乘风号船队"
+      ],
       "x": 38,
       "y": 11,
       "action": "open_qingshuan",
@@ -267,5 +983,57 @@
       "actionLabel": "返回断岩城（2.5D）",
       "desc": "沿大道折返幕秦郡超级城池断岩城。"
     }
+  ],
+  "parent_id": "muqin",
+  "canon": {
+    "level": "L3",
+    "world": "天铠大陆",
+    "region": "东土",
+    "empire": "青玄皇朝",
+    "county": "幕秦郡",
+    "initial_rank": "郡都首府",
+    "source_chapters": [
+      336,
+      355,
+      460,
+      626
+    ],
+    "coordinates": null,
+    "canon_verified": true,
+    "note": "青玄皇朝九座元气塔之一所在；含幕秦侯府、百川侯府、陨星苑、玉女星苑与奥术师公会分部。"
+  },
+  "game_design": {
+    "projection": "isometric_2_1",
+    "map_size": [
+      48,
+      48
+    ],
+    "tile_size": [
+      64,
+      32
+    ],
+    "chunk_size": 32,
+    "load_radius": 1,
+    "free_exploration": true,
+    "layout_note": "道路网格、城墙位置、建筑精确坐标与地图尺寸均为游戏关卡原创布局，不代表原著精确测绘。"
+  },
+  "resources": [
+    {
+      "id": "mc_res_inherit",
+      "name": "元气塔四层五座远古传承",
+      "type": "传承",
+      "origin": "canon",
+      "chapter": 544
+    },
+    {
+      "id": "mc_res_garden",
+      "name": "庄园药园灵药",
+      "type": "药材",
+      "origin": "canon",
+      "chapter": 537
+    }
+  ],
+  "quest_triggers": [
+    "q_009"
   ]
 }

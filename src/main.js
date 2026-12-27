@@ -4,11 +4,13 @@ import { MacroRenderer } from './engine/macroRenderer.js';
 import { compileSceneMap, loadJsonData } from './engine/mapLoader.js';
 import { openJsonDialog, openLandmarkDialog, setupDialogFallbacks } from './ui/dialogs.js';
 
-const LAYER_ORDER = ['universe', 'tiankai', 'qingshuan', 'muqin'];
+const LAYER_ORDER = ['universe', 'tiankai', 'qingshuan', 'muqin', 'tianyu', 'jiewai'];
+const SAVE_KEY = 'shenhun_zhizun_map_save_v1';
 
 const state = {
   mode: 'scene', // 'scene' | 'macro'
   macroData: null,
+  canonAtlas: null,
   macroLayerId: 'muqin',
   macroSelectedId: 'tengjia',
   macroHoverId: null,
@@ -33,6 +35,9 @@ const state = {
   royalPoolActive: false,
   islandCoreCaptured: false,
   yuanqiTowerActive: false,
+  kitchenVisited: false,
+  roofCultivated: false,
+  fps: 60,
   reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false,
   keys: new Set(),
 };
@@ -40,6 +45,8 @@ const state = {
 let isoRenderer;
 let macroRenderer;
 let toastTimer = null;
+let fpsAccum = 0;
+let fpsFrames = 0;
 
 function showToast(msg, duration = 3000) {
   const el = document.getElementById('toast');
@@ -55,6 +62,69 @@ function setFade(active) {
   if (el) el.classList.toggle('active', active);
 }
 
+function saveProgress() {
+  try {
+    const payload = {
+      sceneId: state.sceneId,
+      player: { x: Number(state.player.x.toFixed(2)), y: Number(state.player.y.toFixed(2)), facing: state.player.facing },
+      flags: {
+        steleAwakened: state.steleAwakened,
+        bloodLooted: state.bloodLooted,
+        tianshaActive: state.tianshaActive,
+        arcaneCeremonyActive: state.arcaneCeremonyActive,
+        spellTowerActive: state.spellTowerActive,
+        swampHerbLooted: state.swampHerbLooted,
+        royalPoolActive: state.royalPoolActive,
+        islandCoreCaptured: state.islandCoreCaptured,
+        yuanqiTowerActive: state.yuanqiTowerActive,
+        kitchenVisited: state.kitchenVisited,
+        roofCultivated: state.roofCultivated,
+      },
+      savedAt: new Date().toISOString(),
+    };
+    localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+    showToast(`已存档：${state.map?.name || state.sceneId} (${Math.round(state.player.x)}, ${Math.round(state.player.y)})`, 2200);
+  } catch {
+    showToast('当前环境不允许 localStorage 存档', 2400);
+  }
+}
+
+function loadProgress(silent = false) {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) {
+      if (!silent) showToast('暂无本地存档', 1800);
+      return false;
+    }
+    const saved = JSON.parse(raw);
+    if (!saved.sceneId || !state.scenes.has(saved.sceneId)) return false;
+    Object.assign(state, saved.flags || {});
+    enterScene(saved.sceneId, saved.player || null, silent);
+    if (!silent) showToast(`已读取存档：${state.scenes.get(saved.sceneId).name}`, 2400);
+    return true;
+  } catch {
+    if (!silent) showToast('存档读取失败', 2000);
+    return false;
+  }
+}
+
+function resetProgress() {
+  try { localStorage.removeItem(SAVE_KEY); } catch {}
+  state.steleAwakened = false;
+  state.bloodLooted = false;
+  state.tianshaActive = false;
+  state.arcaneCeremonyActive = false;
+  state.spellTowerActive = false;
+  state.swampHerbLooted = false;
+  state.royalPoolActive = false;
+  state.islandCoreCaptured = false;
+  state.yuanqiTowerActive = false;
+  state.kitchenVisited = false;
+  state.roofCultivated = false;
+  enterScene('tengjia-city', null, false);
+  showToast('已重置探索进度并回到卓家外院', 2400);
+}
+
 async function init() {
   setupDialogFallbacks();
 
@@ -63,7 +133,7 @@ async function init() {
   isoRenderer = new IsoRenderer(isoCanvas);
   macroRenderer = new MacroRenderer(macroCanvas);
 
-  const [macroRaw, tengjiaRaw, forestRaw, duanyanRaw, swampRaw, sandrockRaw, capitalRaw] = await Promise.all([
+  const [macroRaw, tengjiaRaw, forestRaw, duanyanRaw, swampRaw, sandrockRaw, capitalRaw, atlasRaw] = await Promise.all([
     loadJsonData('macro-world', './data/macro-world.json'),
     loadJsonData('tengjia-city', './data/tengjia-city.json'),
     loadJsonData('annihilation-forest', './data/annihilation-forest.json'),
@@ -71,9 +141,11 @@ async function init() {
     loadJsonData('blood-swamp', './data/blood-swamp.json'),
     loadJsonData('sandrock-island', './data/sandrock-island.json'),
     loadJsonData('muqin-capital', './data/muqin-capital.json'),
+    loadJsonData('canon-atlas', './data/canon/world-atlas.json'),
   ]);
 
   state.macroData = macroRaw;
+  state.canonAtlas = atlasRaw;
   state.scenes.set('tengjia-city', compileSceneMap(tengjiaRaw));
   state.scenes.set('annihilation-forest', compileSceneMap(forestRaw));
   state.scenes.set('duanyan-city', compileSceneMap(duanyanRaw));
@@ -82,12 +154,21 @@ async function init() {
   state.scenes.set('muqin-capital', compileSceneMap(capitalRaw));
 
   bindUI(isoCanvas, macroCanvas);
-  enterScene('tengjia-city', null, true);
+  if (!loadProgress(true)) {
+    enterScene('tengjia-city', null, true);
+  }
 
   let last = performance.now();
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    fpsAccum += dt;
+    fpsFrames += 1;
+    if (fpsAccum >= 0.5) {
+      state.fps = Math.round(fpsFrames / fpsAccum);
+      fpsAccum = 0;
+      fpsFrames = 0;
+    }
     const tSec = now / 1000;
 
     if (state.mode === 'scene') {
@@ -113,11 +194,17 @@ function bindUI(isoCanvas, macroCanvas) {
   document.getElementById('tab-sandrock').addEventListener('click', () => enterScene('sandrock-island'));
   document.getElementById('tab-capital').addEventListener('click', () => enterScene('muqin-capital'));
 
+  // 存档 / 读档 / 重置
+  document.getElementById('btn-save').addEventListener('click', saveProgress);
+  document.getElementById('btn-load-save').addEventListener('click', () => loadProgress(false));
+  document.getElementById('btn-reset-save').addEventListener('click', resetProgress);
+
   // 工具按钮
   document.getElementById('btn-debug').addEventListener('click', (e) => {
     state.showDebug = !state.showDebug;
     e.currentTarget.setAttribute('aria-pressed', String(state.showDebug));
-    showToast(state.showDebug ? '已开启：网格 / 碰撞掩码 / 分区叠加' : '已关闭调试叠加层', 1800);
+    document.getElementById('debug-panel').classList.toggle('hidden', !state.showDebug);
+    showToast(state.showDebug ? '已开启：调试面板 / Chunk 分块 / 碰撞掩码' : '已关闭调试面板', 1800);
   });
 
   document.getElementById('btn-directory').addEventListener('click', (e) => {
@@ -327,7 +414,7 @@ function handleSceneClick(canvas, clientX, clientY) {
   if (hitLm && (Math.hypot(state.player.x - hitLm.x, state.player.y - hitLm.y) <= 3.6 || !state.map.walkable[tile.y][tile.x])) {
     state.selectedLandmarkId = hitLm.id;
     syncDirectoryActive();
-    openLandmarkDialog(hitLm, handleLandmarkAction);
+    openLandmarkDialog(hitLm, handleLandmarkAction, state.map);
     return;
   }
 
@@ -392,6 +479,13 @@ function handleLandmarkAction(action) {
   } else if (action === 'open_qingshuan') {
     state.macroLayerId = 'qingshuan';
     switchMode('macro');
+  } else if (action === 'visit_kitchen') {
+    state.kitchenVisited = true;
+    showToast('探访卓家厨房（Ch.1）：春儿端来清粥热汤，自此铭记患难真情。', 3600);
+  } else if (action === 'cultivate_roof') {
+    state.roofCultivated = true;
+    state.steleAwakened = true;
+    showToast('夜登破屋屋顶（Ch.6）：不扰熟睡春儿，盘膝调息引动玉鼎铠魂突破！', 4000);
   }
 }
 
@@ -401,7 +495,7 @@ function triggerNearbyInteract() {
   if (lm) {
     state.selectedLandmarkId = lm.id;
     syncDirectoryActive();
-    openLandmarkDialog(lm, handleLandmarkAction);
+    openLandmarkDialog(lm, handleLandmarkAction, state.map);
   }
 }
 
@@ -477,6 +571,21 @@ function updateSimulation(dt) {
   const zoneName = zId ? map.zonesById.get(zId)?.name : map.name;
   document.getElementById('hud-zone').textContent = zoneName || map.name;
   document.getElementById('hud-coords').textContent = `${map.name} · (${gx}, ${gy}) · 高程 ${map.elevations[gy][gx].toFixed(1)}`;
+
+  if (state.showDebug) {
+    const cSize = map.game_design?.chunk_size || 32;
+    const cx = Math.floor(gx / cSize);
+    const cy = Math.floor(gy / cSize);
+    const totalCx = Math.ceil(map.width / cSize);
+    const totalCy = Math.ceil(map.height / cSize);
+    const mem = performance?.memory?.usedJSHeapSize
+      ? ` · ${Math.round(performance.memory.usedJSHeapSize / 1048576)}MB`
+      : '';
+    document.getElementById('dbg-id').textContent = `${map.id} · ${map.canon?.level || 'L3'}`;
+    document.getElementById('dbg-chunk').textContent = `(${cx}, ${cy}) · ${totalCx}×${totalCy}`;
+    document.getElementById('dbg-perf').textContent = `${state.fps} FPS${mem}`;
+    document.getElementById('dbg-chapters').textContent = `Ch.${(map.canon?.source_chapters || []).join(', ')}`;
+  }
 
   // 检测附近可交互地标
   let near = null;
@@ -621,6 +730,7 @@ function syncModeUI() {
   document.getElementById('minimap-card').classList.toggle('hidden', isMacro);
   document.getElementById('scene-controls').classList.toggle('hidden', isMacro);
   document.getElementById('btn-debug').classList.toggle('hidden', isMacro);
+  document.getElementById('debug-panel').classList.toggle('hidden', isMacro || !state.showDebug);
   if (isMacro) document.getElementById('interact-prompt').classList.add('hidden');
 
   document.getElementById('tab-macro').setAttribute('aria-pressed', String(isMacro));
@@ -693,7 +803,7 @@ function buildDirectoryList() {
         syncDirectoryPanel();
       }
     });
-    btn.addEventListener('dblclick', () => openLandmarkDialog(lm, handleLandmarkAction));
+    btn.addEventListener('dblclick', () => openLandmarkDialog(lm, handleLandmarkAction, state.map));
     li.append(btn);
     list.append(li);
   }

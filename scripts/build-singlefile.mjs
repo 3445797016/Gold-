@@ -29,6 +29,7 @@ const dataBundle = {
   'blood-swamp': JSON.parse(read('data/blood-swamp.json')),
   'sandrock-island': JSON.parse(read('data/sandrock-island.json')),
   'muqin-capital': JSON.parse(read('data/muqin-capital.json')),
+  'canon-atlas': JSON.parse(read('data/canon/world-atlas.json')),
 };
 
 const jsParts = [

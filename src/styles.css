@@ -343,6 +343,49 @@ canvas.map-canvas.pointer {
   color: #fffcf4;
 }
 
+.debug-panel {
+  padding: 9px 12px;
+  background: var(--paper-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.debug-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-muted);
+}
+
+.debug-row strong {
+  color: var(--ink-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+
+.debug-actions {
+  display: flex;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-ink);
+}
+
+.provenance-note {
+  margin: 0 0 10px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(40, 110, 96, 0.08);
+  border-left: 3px solid var(--jade);
+  font-size: 11.5px;
+  color: var(--jade-deep);
+}
+
 /* 右侧地标/节点目录栏 */
 .directory-panel {
   position: absolute;

@@ -30,7 +30,8 @@
       </nav>
 
       <div class="topbar-actions">
-        <button id="btn-debug" class="icon-btn" type="button" aria-pressed="false" title="切换网格与碰撞掩码 (G)">网格</button>
+        <button id="btn-debug" class="icon-btn" type="button" aria-pressed="false" title="切换调试面板、Chunk 与碰撞网格 (G)">调试</button>
+        <button id="btn-save" class="icon-btn" type="button" title="保存当前位置与剧情进度到本地">存档</button>
         <button id="btn-directory" class="icon-btn" type="button" aria-pressed="true" title="展开/收起地标列表">地标</button>
         <button id="btn-json" class="icon-btn" type="button" title="检视与下载当前地图 JSON">JSON</button>
         <button id="btn-help" class="icon-btn" type="button" title="操作说明与快捷键">说明</button>
@@ -40,7 +41,7 @@
     <main class="workspace" aria-label="交互地图舞台">
       <div class="stage">
         <canvas id="iso-canvas" class="map-canvas" aria-label="2.5D 等距斜视角可探索地图"></canvas>
-        <canvas id="macro-canvas" class="map-canvas hidden" aria-label="四层宏观世界舆图"></canvas>
+        <canvas id="macro-canvas" class="map-canvas hidden" aria-label="五级宏观世界舆图"></canvas>
 
         <!-- 左上角状态与宏观层级栏 -->
         <div class="float-top-left">
@@ -53,6 +54,17 @@
           </div>
 
           <nav id="layer-strip" class="layer-strip hidden" aria-label="宏观界域层级"></nav>
+
+          <section id="debug-panel" class="debug-panel hidden" aria-label="开发者调试面板">
+            <div class="debug-row"><span>地图 ID / 层级</span><strong id="dbg-id">tengjia-city · L3</strong></div>
+            <div class="debug-row"><span>当前 Chunk (32×32)</span><strong id="dbg-chunk">(0, 0) · 2×2</strong></div>
+            <div class="debug-row"><span>实时 FPS / 内存</span><strong id="dbg-perf">60 FPS</strong></div>
+            <div class="debug-row"><span>原著溯源章节</span><strong id="dbg-chapters">Ch.1, 2, 6, 103</strong></div>
+            <div class="debug-actions">
+              <button id="btn-load-save" class="icon-btn" type="button">读取存档</button>
+              <button id="btn-reset-save" class="icon-btn" type="button">重置进度</button>
+            </div>
+          </section>
         </div>
 
         <!-- 右侧地标/节点目录 -->

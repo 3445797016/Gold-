@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "id": "sandrock-island",
   "name": "砂岩岛（飞升岛）",
   "subtitle": "元气塔第一层 · 无尽海洋中的黄沙试炼岛",
@@ -12,80 +12,501 @@
     "skyTint": "#e8e3cf",
     "fogColor": "rgba(218, 198, 152, 0.20)",
     "particle": "sand",
-    "airship": { "enabled": false }
+    "airship": {
+      "enabled": false
+    }
   },
-  "spawn": { "x": 8, "y": 35, "facing": "ne" },
+  "spawn": {
+    "x": 8,
+    "y": 35,
+    "facing": "ne"
+  },
   "defaultTerrain": "sea",
   "zones": [
-    { "id": "tengjia-landing", "name": "藤甲城小队登陆滩", "x": 5, "y": 31, "w": 8, "h": 8, "color": "rgba(40, 110, 96, 0.26)" },
-    { "id": "desert-ring", "name": "黄沙漫漫荒漠带", "x": 5, "y": 5, "w": 34, "h": 34, "color": "rgba(214, 174, 96, 0.20)" },
-    { "id": "ambush-gate", "name": "圣城外截杀关隘", "x": 14, "y": 24, "w": 8, "h": 6, "color": "rgba(168, 68, 56, 0.28)" },
-    { "id": "sacred-city", "name": "砂岩圣城 · 中枢控制坛", "x": 16, "y": 15, "w": 12, "h": 11, "color": "rgba(218, 168, 62, 0.34)" },
-    { "id": "camp-jiulong", "name": "九龙城营地（高级城）", "x": 8, "y": 9, "w": 7, "h": 6, "color": "rgba(176, 128, 36, 0.26)" },
-    { "id": "camp-jiayu", "name": "嘉峪城营地（高级城）", "x": 29, "y": 9, "w": 7, "h": 6, "color": "rgba(148, 72, 52, 0.24)" },
-    { "id": "camp-leiyu", "name": "雷宇城营地（高级城）", "x": 8, "y": 20, "w": 6, "h": 6, "color": "rgba(92, 86, 148, 0.24)" },
-    { "id": "camp-qingjiao", "name": "青蛟城营地（高级城）", "x": 29, "y": 28, "w": 7, "h": 6, "color": "rgba(44, 118, 122, 0.26)" }
+    {
+      "id": "tengjia-landing",
+      "name": "藤甲城小队登陆滩",
+      "x": 5,
+      "y": 31,
+      "w": 8,
+      "h": 8,
+      "color": "rgba(40, 110, 96, 0.26)"
+    },
+    {
+      "id": "desert-ring",
+      "name": "黄沙漫漫荒漠带",
+      "x": 5,
+      "y": 5,
+      "w": 34,
+      "h": 34,
+      "color": "rgba(214, 174, 96, 0.20)"
+    },
+    {
+      "id": "ambush-gate",
+      "name": "圣城外截杀关隘",
+      "x": 14,
+      "y": 24,
+      "w": 8,
+      "h": 6,
+      "color": "rgba(168, 68, 56, 0.28)"
+    },
+    {
+      "id": "sacred-city",
+      "name": "砂岩圣城 · 中枢控制坛",
+      "x": 16,
+      "y": 15,
+      "w": 12,
+      "h": 11,
+      "color": "rgba(218, 168, 62, 0.34)"
+    },
+    {
+      "id": "camp-jiulong",
+      "name": "九龙城营地（高级城）",
+      "x": 8,
+      "y": 9,
+      "w": 7,
+      "h": 6,
+      "color": "rgba(176, 128, 36, 0.26)"
+    },
+    {
+      "id": "camp-jiayu",
+      "name": "嘉峪城营地（高级城）",
+      "x": 29,
+      "y": 9,
+      "w": 7,
+      "h": 6,
+      "color": "rgba(148, 72, 52, 0.24)"
+    },
+    {
+      "id": "camp-leiyu",
+      "name": "雷宇城营地（高级城）",
+      "x": 8,
+      "y": 20,
+      "w": 6,
+      "h": 6,
+      "color": "rgba(92, 86, 148, 0.24)"
+    },
+    {
+      "id": "camp-qingjiao",
+      "name": "青蛟城营地（高级城）",
+      "x": 29,
+      "y": 28,
+      "w": 7,
+      "h": 6,
+      "color": "rgba(44, 118, 122, 0.26)"
+    }
   ],
   "terrainRects": [
-    { "x": 0, "y": 0, "w": 44, "h": 44, "terrain": "sea", "elev": 0, "walkable": false },
-    { "x": 4, "y": 6, "w": 36, "h": 32, "terrain": "sand", "elev": 0.3, "walkable": true },
-    { "x": 6, "y": 4, "w": 32, "h": 36, "terrain": "sand", "elev": 0.3, "walkable": true },
-
-    { "x": 5, "y": 31, "w": 8, "h": 7, "terrain": "sand_stone", "elev": 0.35, "walkable": true },
-    { "x": 11, "y": 27, "w": 5, "h": 5, "terrain": "trail", "elev": 0.45, "walkable": true },
-    { "x": 14, "y": 24, "w": 6, "h": 4, "terrain": "crimson_rock", "elev": 0.65, "walkable": true },
-
-    { "x": 16, "y": 15, "w": 12, "h": 11, "terrain": "sand_stone", "elev": 0.95, "walkable": true },
-    { "x": 19, "y": 18, "w": 6, "h": 5, "terrain": "gold_stone", "elev": 1.35, "walkable": true },
-
-    { "x": 8, "y": 9, "w": 7, "h": 6, "terrain": "gold_stone", "elev": 0.55, "walkable": true },
-    { "x": 14, "y": 13, "w": 3, "h": 3, "terrain": "road", "elev": 0.75, "walkable": true },
-
-    { "x": 29, "y": 9, "w": 7, "h": 6, "terrain": "courtyard_warm", "elev": 0.55, "walkable": true },
-    { "x": 27, "y": 13, "w": 3, "h": 3, "terrain": "road", "elev": 0.75, "walkable": true },
-
-    { "x": 8, "y": 20, "w": 6, "h": 6, "terrain": "courtyard_cool", "elev": 0.5, "walkable": true },
-    { "x": 13, "y": 21, "w": 4, "h": 2, "terrain": "road", "elev": 0.7, "walkable": true },
-
-    { "x": 29, "y": 28, "w": 7, "h": 6, "terrain": "jade_stone", "elev": 0.5, "walkable": true },
-    { "x": 26, "y": 24, "w": 4, "h": 5, "terrain": "road", "elev": 0.75, "walkable": true }
+    {
+      "x": 0,
+      "y": 0,
+      "w": 44,
+      "h": 44,
+      "terrain": "sea",
+      "elev": 0,
+      "walkable": false
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "w": 36,
+      "h": 32,
+      "terrain": "sand",
+      "elev": 0.3,
+      "walkable": true
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "w": 32,
+      "h": 36,
+      "terrain": "sand",
+      "elev": 0.3,
+      "walkable": true
+    },
+    {
+      "x": 5,
+      "y": 31,
+      "w": 8,
+      "h": 7,
+      "terrain": "sand_stone",
+      "elev": 0.35,
+      "walkable": true
+    },
+    {
+      "x": 11,
+      "y": 27,
+      "w": 5,
+      "h": 5,
+      "terrain": "trail",
+      "elev": 0.45,
+      "walkable": true
+    },
+    {
+      "x": 14,
+      "y": 24,
+      "w": 6,
+      "h": 4,
+      "terrain": "crimson_rock",
+      "elev": 0.65,
+      "walkable": true
+    },
+    {
+      "x": 16,
+      "y": 15,
+      "w": 12,
+      "h": 11,
+      "terrain": "sand_stone",
+      "elev": 0.95,
+      "walkable": true
+    },
+    {
+      "x": 19,
+      "y": 18,
+      "w": 6,
+      "h": 5,
+      "terrain": "gold_stone",
+      "elev": 1.35,
+      "walkable": true
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "w": 7,
+      "h": 6,
+      "terrain": "gold_stone",
+      "elev": 0.55,
+      "walkable": true
+    },
+    {
+      "x": 14,
+      "y": 13,
+      "w": 3,
+      "h": 3,
+      "terrain": "road",
+      "elev": 0.75,
+      "walkable": true
+    },
+    {
+      "x": 29,
+      "y": 9,
+      "w": 7,
+      "h": 6,
+      "terrain": "courtyard_warm",
+      "elev": 0.55,
+      "walkable": true
+    },
+    {
+      "x": 27,
+      "y": 13,
+      "w": 3,
+      "h": 3,
+      "terrain": "road",
+      "elev": 0.75,
+      "walkable": true
+    },
+    {
+      "x": 8,
+      "y": 20,
+      "w": 6,
+      "h": 6,
+      "terrain": "courtyard_cool",
+      "elev": 0.5,
+      "walkable": true
+    },
+    {
+      "x": 13,
+      "y": 21,
+      "w": 4,
+      "h": 2,
+      "terrain": "road",
+      "elev": 0.7,
+      "walkable": true
+    },
+    {
+      "x": 29,
+      "y": 28,
+      "w": 7,
+      "h": 6,
+      "terrain": "jade_stone",
+      "elev": 0.5,
+      "walkable": true
+    },
+    {
+      "x": 26,
+      "y": 24,
+      "w": 4,
+      "h": 5,
+      "terrain": "road",
+      "elev": 0.75,
+      "walkable": true
+    }
   ],
   "wallLoops": [],
   "courtyardWalls": [
-    { "x1": 16, "y1": 15, "x2": 27, "y2": 25, "gaps": [[20, 25, 4, 1], [20, 15, 4, 1], [16, 19, 1, 3], [27, 19, 1, 3]] }
+    {
+      "x1": 16,
+      "y1": 15,
+      "x2": 27,
+      "y2": 25,
+      "gaps": [
+        [
+          20,
+          25,
+          4,
+          1
+        ],
+        [
+          20,
+          15,
+          4,
+          1
+        ],
+        [
+          16,
+          19,
+          1,
+          3
+        ],
+        [
+          27,
+          19,
+          1,
+          3
+        ]
+      ]
+    }
   ],
   "buildings": [
-    { "id": "sr_gate_s", "name": "圣城南门", "type": "gate", "x": 20, "y": 25, "w": 4, "h": 1, "walkable": true, "color": "#a87928" },
-    { "id": "sr_gate_n", "name": "圣城北门", "type": "gate", "x": 20, "y": 15, "w": 4, "h": 1, "walkable": true, "color": "#a87928" },
-
-    { "id": "sr_core", "name": "飞升岛圣城中枢", "type": "island_core", "x": 21, "y": 20, "w": 2, "h": 2, "walkable": true, "landmarkId": "lm_sr_core" },
-    { "id": "sr_pillar_1", "name": "砂岩图腾柱", "type": "ruin_pillar", "x": 18, "y": 17, "w": 1, "h": 1 },
-    { "id": "sr_pillar_2", "name": "砂岩图腾柱", "type": "ruin_pillar", "x": 25, "y": 17, "w": 1, "h": 1 },
-    { "id": "sr_pillar_3", "name": "砂岩图腾柱", "type": "ruin_pillar", "x": 18, "y": 23, "w": 1, "h": 1 },
-    { "id": "sr_pillar_4", "name": "砂岩图腾柱", "type": "ruin_pillar", "x": 25, "y": 23, "w": 1, "h": 1 },
-
-    { "id": "sr_rock_a", "name": "赤砂伏兵岩", "type": "blood_rock", "x": 15, "y": 27, "w": 1, "h": 1, "landmarkId": "lm_sr_ambush" },
-    { "id": "sr_rock_b", "name": "砂岩巨石", "type": "blood_rock", "x": 34, "y": 20, "w": 1, "h": 1 },
-
-    { "id": "sr_camp_jl", "name": "九龙城主营", "type": "pavilion", "x": 10, "y": 10, "w": 2, "h": 1, "roof": "#b8872c", "landmarkId": "lm_sr_jiulong" },
-    { "id": "sr_camp_jy", "name": "嘉峪城主营", "type": "pavilion", "x": 31, "y": 10, "w": 2, "h": 1, "roof": "#9e4838", "landmarkId": "lm_sr_jiayu" },
-    { "id": "sr_camp_ly", "name": "雷宇城主营", "type": "pavilion", "x": 9, "y": 21, "w": 2, "h": 1, "roof": "#585584", "landmarkId": "lm_sr_leiyu" },
-    { "id": "sr_camp_qj", "name": "青蛟城主营", "type": "pavilion", "x": 31, "y": 30, "w": 2, "h": 1, "roof": "#2c747a", "landmarkId": "lm_sr_qingjiao" },
-
-    { "id": "sr_fire_tj", "name": "藤甲队营火", "type": "campfire", "x": 9, "y": 34, "w": 1, "h": 1 },
-    { "id": "sr_beacon_back", "name": "郡都元气塔信标", "type": "beacon", "x": 6, "y": 36, "w": 1, "h": 1, "landmarkId": "lm_sr_to_cap" }
+    {
+      "id": "sr_gate_s",
+      "name": "圣城南门",
+      "type": "gate",
+      "x": 20,
+      "y": 25,
+      "w": 4,
+      "h": 1,
+      "walkable": true,
+      "color": "#a87928"
+    },
+    {
+      "id": "sr_gate_n",
+      "name": "圣城北门",
+      "type": "gate",
+      "x": 20,
+      "y": 15,
+      "w": 4,
+      "h": 1,
+      "walkable": true,
+      "color": "#a87928"
+    },
+    {
+      "id": "sr_core",
+      "name": "飞升岛圣城中枢",
+      "type": "island_core",
+      "x": 21,
+      "y": 20,
+      "w": 2,
+      "h": 2,
+      "walkable": true,
+      "landmarkId": "lm_sr_core"
+    },
+    {
+      "id": "sr_pillar_1",
+      "name": "砂岩图腾柱",
+      "type": "ruin_pillar",
+      "x": 18,
+      "y": 17,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "sr_pillar_2",
+      "name": "砂岩图腾柱",
+      "type": "ruin_pillar",
+      "x": 25,
+      "y": 17,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "sr_pillar_3",
+      "name": "砂岩图腾柱",
+      "type": "ruin_pillar",
+      "x": 18,
+      "y": 23,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "sr_pillar_4",
+      "name": "砂岩图腾柱",
+      "type": "ruin_pillar",
+      "x": 25,
+      "y": 23,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "sr_rock_a",
+      "name": "赤砂伏兵岩",
+      "type": "blood_rock",
+      "x": 15,
+      "y": 27,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_sr_ambush"
+    },
+    {
+      "id": "sr_rock_b",
+      "name": "砂岩巨石",
+      "type": "blood_rock",
+      "x": 34,
+      "y": 20,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "sr_camp_jl",
+      "name": "九龙城主营",
+      "type": "pavilion",
+      "x": 10,
+      "y": 10,
+      "w": 2,
+      "h": 1,
+      "roof": "#b8872c",
+      "landmarkId": "lm_sr_jiulong"
+    },
+    {
+      "id": "sr_camp_jy",
+      "name": "嘉峪城主营",
+      "type": "pavilion",
+      "x": 31,
+      "y": 10,
+      "w": 2,
+      "h": 1,
+      "roof": "#9e4838",
+      "landmarkId": "lm_sr_jiayu"
+    },
+    {
+      "id": "sr_camp_ly",
+      "name": "雷宇城主营",
+      "type": "pavilion",
+      "x": 9,
+      "y": 21,
+      "w": 2,
+      "h": 1,
+      "roof": "#585584",
+      "landmarkId": "lm_sr_leiyu"
+    },
+    {
+      "id": "sr_camp_qj",
+      "name": "青蛟城主营",
+      "type": "pavilion",
+      "x": 31,
+      "y": 30,
+      "w": 2,
+      "h": 1,
+      "roof": "#2c747a",
+      "landmarkId": "lm_sr_qingjiao"
+    },
+    {
+      "id": "sr_fire_tj",
+      "name": "藤甲队营火",
+      "type": "campfire",
+      "x": 9,
+      "y": 34,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "sr_beacon_back",
+      "name": "郡都元气塔信标",
+      "type": "beacon",
+      "x": 6,
+      "y": 36,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_sr_to_cap"
+    }
   ],
   "trees": [
-    { "x": 6, "y": 28, "kind": "pine" }, { "x": 36, "y": 15, "kind": "maple" },
-    { "x": 36, "y": 34, "kind": "pine" }, { "x": 18, "y": 8, "kind": "maple" }
+    {
+      "x": 6,
+      "y": 28,
+      "kind": "pine"
+    },
+    {
+      "x": 36,
+      "y": 15,
+      "kind": "maple"
+    },
+    {
+      "x": 36,
+      "y": 34,
+      "kind": "pine"
+    },
+    {
+      "x": 18,
+      "y": 8,
+      "kind": "maple"
+    }
   ],
   "npcs": [
-    { "id": "sr_gx", "name": "古心", "title": "藤甲城护卫", "x": 8, "y": 33, "color": "#3d4f58", "landmarkId": "lm_sr_landing" },
-    { "id": "sr_hwy", "name": "胡无影", "title": "藤甲城队员", "x": 10, "y": 35, "color": "#586862", "landmarkId": "lm_sr_landing" },
-    { "id": "sr_jl", "name": "九龙城主", "title": "四大高级城", "x": 11, "y": 12, "color": "#b8872c", "landmarkId": "lm_sr_jiulong" },
-    { "id": "sr_jy", "name": "嘉峪城主", "title": "四大高级城", "x": 32, "y": 12, "color": "#9e4838", "landmarkId": "lm_sr_jiayu" },
-    { "id": "sr_ly", "name": "雷宇城主", "title": "四大高级城", "x": 10, "y": 23, "color": "#585584", "landmarkId": "lm_sr_leiyu" },
-    { "id": "sr_qj", "name": "青蛟城主", "title": "四大高级城", "x": 32, "y": 32, "color": "#2c747a", "landmarkId": "lm_sr_qingjiao" }
+    {
+      "id": "sr_gx",
+      "name": "古心",
+      "title": "藤甲城护卫",
+      "x": 8,
+      "y": 33,
+      "color": "#3d4f58",
+      "landmarkId": "lm_sr_landing"
+    },
+    {
+      "id": "sr_hwy",
+      "name": "胡无影",
+      "title": "藤甲城队员",
+      "x": 10,
+      "y": 35,
+      "color": "#586862",
+      "landmarkId": "lm_sr_landing"
+    },
+    {
+      "id": "sr_jl",
+      "name": "九龙城主",
+      "title": "四大高级城",
+      "x": 11,
+      "y": 12,
+      "color": "#b8872c",
+      "landmarkId": "lm_sr_jiulong"
+    },
+    {
+      "id": "sr_jy",
+      "name": "嘉峪城主",
+      "title": "四大高级城",
+      "x": 32,
+      "y": 12,
+      "color": "#9e4838",
+      "landmarkId": "lm_sr_jiayu"
+    },
+    {
+      "id": "sr_ly",
+      "name": "雷宇城主",
+      "title": "四大高级城",
+      "x": 10,
+      "y": 23,
+      "color": "#585584",
+      "landmarkId": "lm_sr_leiyu"
+    },
+    {
+      "id": "sr_qj",
+      "name": "青蛟城主",
+      "title": "四大高级城",
+      "x": 32,
+      "y": 32,
+      "color": "#2c747a",
+      "landmarkId": "lm_sr_qingjiao"
+    }
   ],
   "portals": [
     {
@@ -95,7 +516,10 @@
       "y": 36,
       "radius": 1.6,
       "targetScene": "muqin-capital",
-      "targetSpawn": { "x": 24, "y": 27 },
+      "targetSpawn": {
+        "x": 24,
+        "y": 27
+      },
       "color": "#c99636",
       "description": "借助虚空光幕返归幕秦郡郡都元气塔广场。"
     }
@@ -107,7 +531,11 @@
       "category": "起点",
       "chapter": "第0357章",
       "faction": "藤甲城（唯一晋级低级城）",
-      "npcs": ["卓文", "古心", "胡无影"],
+      "npcs": [
+        "卓文",
+        "古心",
+        "胡无影"
+      ],
       "x": 8,
       "y": 35,
       "action": null,
@@ -119,7 +547,9 @@
       "category": "险地",
       "chapter": "第0365章",
       "faction": "高级城池把守",
-      "npcs": ["各大低中级城队伍"],
+      "npcs": [
+        "各大低中级城队伍"
+      ],
       "x": 16,
       "y": 26,
       "action": null,
@@ -131,7 +561,10 @@
       "category": "核心交互",
       "chapter": "第0357–0395章",
       "faction": "飞升岛中枢",
-      "npcs": ["卓文", "四大高级城"],
+      "npcs": [
+        "卓文",
+        "四大高级城"
+      ],
       "x": 22,
       "y": 21,
       "action": "capture_island_core",
@@ -144,7 +577,9 @@
       "category": "高级城池",
       "chapter": "第0357章",
       "faction": "九龙城",
-      "npcs": ["九龙城主"],
+      "npcs": [
+        "九龙城主"
+      ],
       "x": 11,
       "y": 12,
       "action": null,
@@ -156,7 +591,9 @@
       "category": "高级城池",
       "chapter": "第0357章",
       "faction": "嘉峪城",
-      "npcs": ["嘉峪城主"],
+      "npcs": [
+        "嘉峪城主"
+      ],
       "x": 32,
       "y": 12,
       "action": null,
@@ -168,7 +605,9 @@
       "category": "高级城池",
       "chapter": "第0357章",
       "faction": "雷宇城",
-      "npcs": ["雷宇城主"],
+      "npcs": [
+        "雷宇城主"
+      ],
       "x": 10,
       "y": 23,
       "action": null,
@@ -180,7 +619,9 @@
       "category": "高级城池",
       "chapter": "第0357章",
       "faction": "青蛟城",
-      "npcs": ["青蛟城主"],
+      "npcs": [
+        "青蛟城主"
+      ],
       "x": 32,
       "y": 32,
       "action": null,
@@ -199,5 +640,56 @@
       "actionLabel": "返回幕秦郡郡都（2.5D）",
       "desc": "传回幕秦郡郡都元气塔广场，查看百年一度的虚空光幕榜单。"
     }
+  ],
+  "parent_id": "muqin",
+  "canon": {
+    "level": "L4",
+    "world": "天铠大陆",
+    "region": "东土",
+    "empire": "青玄皇朝",
+    "county": "幕秦郡",
+    "initial_rank": "元气塔第一层飞升岛",
+    "source_chapters": [
+      356,
+      357,
+      372
+    ],
+    "coordinates": null,
+    "canon_verified": true,
+    "note": "无尽海洋千座飞升岛之一，单岛面积堪比三分之一幕秦郡；地下甬道产火红色淬炼晶玉（翠晶玉）。"
+  },
+  "game_design": {
+    "projection": "isometric_2_1",
+    "map_size": [
+      44,
+      44
+    ],
+    "tile_size": [
+      64,
+      32
+    ],
+    "chunk_size": 32,
+    "load_radius": 1,
+    "free_exploration": true,
+    "layout_note": "道路网格、城墙位置、建筑精确坐标与地图尺寸均为游戏关卡原创布局，不代表原著精确测绘。"
+  },
+  "resources": [
+    {
+      "id": "sr_res_crystal",
+      "name": "淬炼晶玉（翠晶玉）",
+      "type": "矿产",
+      "origin": "canon",
+      "chapter": 372
+    },
+    {
+      "id": "sr_res_core",
+      "name": "飞升岛中枢控制权",
+      "type": "晋级信物",
+      "origin": "canon",
+      "chapter": 357
+    }
+  ],
+  "quest_triggers": [
+    "q_008"
   ]
 }

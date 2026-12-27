@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "id": "annihilation-forest",
   "name": "湮灭森林 · 血煞岩 · 天煞冥眼",
   "subtitle": "距藤甲城一日行程 · 外围秘境至深处绝地",
@@ -12,81 +12,565 @@
     "skyTint": "#dce5dd",
     "fogColor": "rgba(72, 92, 82, 0.24)",
     "particle": "spore",
-    "airship": { "enabled": false }
+    "airship": {
+      "enabled": false
+    }
   },
-  "spawn": { "x": 6, "y": 31, "facing": "ne" },
+  "spawn": {
+    "x": 6,
+    "y": 31,
+    "facing": "ne"
+  },
   "defaultTerrain": "forest_floor",
   "zones": [
-    { "id": "suburb_entry", "name": "城郊百里荒地入口", "x": 2, "y": 29, "w": 8, "h": 7, "color": "rgba(138, 126, 94, 0.24)" },
-    { "id": "outer_woods", "name": "湮灭森林外围（一二级元兽）", "x": 5, "y": 15, "w": 15, "h": 15, "color": "rgba(56, 108, 72, 0.25)" },
-    { "id": "blood_rock", "name": "血煞岩小山谷", "x": 14, "y": 15, "w": 10, "h": 9, "color": "rgba(168, 62, 52, 0.30)" },
-    { "id": "inner_cliff", "name": "内围古藤峭壁", "x": 18, "y": 5, "w": 17, "h": 14, "color": "rgba(62, 74, 86, 0.26)" },
-    { "id": "tiansha_eye", "name": "天煞冥眼 · 远古洞府", "x": 24, "y": 4, "w": 11, "h": 10, "color": "rgba(104, 58, 118, 0.30)" }
+    {
+      "id": "suburb_entry",
+      "name": "城郊百里荒地入口",
+      "x": 2,
+      "y": 29,
+      "w": 8,
+      "h": 7,
+      "color": "rgba(138, 126, 94, 0.24)"
+    },
+    {
+      "id": "outer_woods",
+      "name": "湮灭森林外围（一二级元兽）",
+      "x": 5,
+      "y": 15,
+      "w": 15,
+      "h": 15,
+      "color": "rgba(56, 108, 72, 0.25)"
+    },
+    {
+      "id": "blood_rock",
+      "name": "血煞岩小山谷",
+      "x": 14,
+      "y": 15,
+      "w": 10,
+      "h": 9,
+      "color": "rgba(168, 62, 52, 0.30)"
+    },
+    {
+      "id": "inner_cliff",
+      "name": "内围古藤峭壁",
+      "x": 18,
+      "y": 5,
+      "w": 17,
+      "h": 14,
+      "color": "rgba(62, 74, 86, 0.26)"
+    },
+    {
+      "id": "tiansha_eye",
+      "name": "天煞冥眼 · 远古洞府",
+      "x": 24,
+      "y": 4,
+      "w": 11,
+      "h": 10,
+      "color": "rgba(104, 58, 118, 0.30)"
+    }
   ],
   "terrainRects": [
-    { "x": 0, "y": 0, "w": 38, "h": 38, "terrain": "forest_floor", "elev": 0, "walkable": true },
-    { "x": 0, "y": 0, "w": 38, "h": 2, "terrain": "cliff", "elev": 1.6, "walkable": false },
-    { "x": 0, "y": 0, "w": 2, "h": 38, "terrain": "cliff", "elev": 1.4, "walkable": false },
-    { "x": 36, "y": 0, "w": 2, "h": 38, "terrain": "cliff", "elev": 1.5, "walkable": false },
-    { "x": 0, "y": 36, "w": 38, "h": 2, "terrain": "cliff", "elev": 1.0, "walkable": false },
-
-    { "x": 2, "y": 29, "w": 8, "h": 7, "terrain": "dirt", "elev": 0, "walkable": true },
-
-    { "x": 8, "y": 27, "w": 3, "h": 4, "terrain": "trail", "elev": 0, "walkable": true },
-    { "x": 10, "y": 24, "w": 3, "h": 4, "terrain": "trail", "elev": 0, "walkable": true },
-    { "x": 12, "y": 21, "w": 3, "h": 4, "terrain": "trail", "elev": 0, "walkable": true },
-
-    { "x": 2, "y": 20, "w": 12, "h": 2, "terrain": "water", "elev": 0, "walkable": false },
-    { "x": 11, "y": 19, "w": 2, "h": 4, "terrain": "bridge", "elev": 0, "walkable": true },
-    { "x": 13, "y": 22, "w": 2, "h": 6, "terrain": "water", "elev": 0, "walkable": false },
-    { "x": 12, "y": 25, "w": 4, "h": 2, "terrain": "bridge", "elev": 0, "walkable": true },
-
-    { "x": 14, "y": 15, "w": 10, "h": 9, "terrain": "crimson_rock", "elev": 0.55, "walkable": true },
-    { "x": 16, "y": 17, "w": 6, "h": 5, "terrain": "dirt", "elev": 0.55, "walkable": true },
-
-    { "x": 22, "y": 14, "w": 3, "h": 3, "terrain": "trail", "elev": 0.9, "walkable": true },
-    { "x": 20, "y": 4, "w": 16, "h": 11, "terrain": "dark_stone", "elev": 1.25, "walkable": true },
-    { "x": 24, "y": 12, "w": 3, "h": 3, "terrain": "jade_stone", "elev": 1.25, "walkable": true },
-    { "x": 25, "y": 5, "w": 9, "h": 8, "terrain": "abyss_ring", "elev": 1.5, "walkable": true }
+    {
+      "x": 0,
+      "y": 0,
+      "w": 38,
+      "h": 38,
+      "terrain": "forest_floor",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "w": 38,
+      "h": 2,
+      "terrain": "cliff",
+      "elev": 1.6,
+      "walkable": false
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 38,
+      "terrain": "cliff",
+      "elev": 1.4,
+      "walkable": false
+    },
+    {
+      "x": 36,
+      "y": 0,
+      "w": 2,
+      "h": 38,
+      "terrain": "cliff",
+      "elev": 1.5,
+      "walkable": false
+    },
+    {
+      "x": 0,
+      "y": 36,
+      "w": 38,
+      "h": 2,
+      "terrain": "cliff",
+      "elev": 1,
+      "walkable": false
+    },
+    {
+      "x": 2,
+      "y": 29,
+      "w": 8,
+      "h": 7,
+      "terrain": "dirt",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 8,
+      "y": 27,
+      "w": 3,
+      "h": 4,
+      "terrain": "trail",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 10,
+      "y": 24,
+      "w": 3,
+      "h": 4,
+      "terrain": "trail",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 12,
+      "y": 21,
+      "w": 3,
+      "h": 4,
+      "terrain": "trail",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 2,
+      "y": 20,
+      "w": 12,
+      "h": 2,
+      "terrain": "water",
+      "elev": 0,
+      "walkable": false
+    },
+    {
+      "x": 11,
+      "y": 19,
+      "w": 2,
+      "h": 4,
+      "terrain": "bridge",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 13,
+      "y": 22,
+      "w": 2,
+      "h": 6,
+      "terrain": "water",
+      "elev": 0,
+      "walkable": false
+    },
+    {
+      "x": 12,
+      "y": 25,
+      "w": 4,
+      "h": 2,
+      "terrain": "bridge",
+      "elev": 0,
+      "walkable": true
+    },
+    {
+      "x": 14,
+      "y": 15,
+      "w": 10,
+      "h": 9,
+      "terrain": "crimson_rock",
+      "elev": 0.55,
+      "walkable": true
+    },
+    {
+      "x": 16,
+      "y": 17,
+      "w": 6,
+      "h": 5,
+      "terrain": "dirt",
+      "elev": 0.55,
+      "walkable": true
+    },
+    {
+      "x": 22,
+      "y": 14,
+      "w": 3,
+      "h": 3,
+      "terrain": "trail",
+      "elev": 0.9,
+      "walkable": true
+    },
+    {
+      "x": 20,
+      "y": 4,
+      "w": 16,
+      "h": 11,
+      "terrain": "dark_stone",
+      "elev": 1.25,
+      "walkable": true
+    },
+    {
+      "x": 24,
+      "y": 12,
+      "w": 3,
+      "h": 3,
+      "terrain": "jade_stone",
+      "elev": 1.25,
+      "walkable": true
+    },
+    {
+      "x": 25,
+      "y": 5,
+      "w": 9,
+      "h": 8,
+      "terrain": "abyss_ring",
+      "elev": 1.5,
+      "walkable": true
+    }
   ],
   "wallLoops": [],
   "courtyardWalls": [],
   "buildings": [
-    { "id": "road_marker_tj", "name": "藤甲城官道路碑", "type": "beacon", "x": 4, "y": 33, "w": 1, "h": 1, "landmarkId": "lm_back_city" },
-
-    { "id": "blood_rock_left", "name": "血煞巨岩（左）", "type": "blood_rock", "x": 14, "y": 20, "w": 1, "h": 1, "landmarkId": "lm_blood_rock" },
-    { "id": "blood_rock_right", "name": "血煞巨岩（右）", "type": "blood_rock", "x": 18, "y": 22, "w": 1, "h": 1, "landmarkId": "lm_blood_rock" },
-    { "id": "blood_rock_back", "name": "血煞岩壁", "type": "blood_rock", "x": 15, "y": 16, "w": 2, "h": 1 },
-    { "id": "camp_fire", "name": "佣兵营地篝火", "type": "campfire", "x": 19, "y": 19, "w": 1, "h": 1, "landmarkId": "lm_camp" },
-    { "id": "treasure_box", "name": "奇宝玉匣", "type": "chest", "x": 20, "y": 17, "w": 1, "h": 1, "landmarkId": "lm_blood_rock" },
-
-    { "id": "pillar_1", "name": "远古断柱", "type": "ruin_pillar", "x": 26, "y": 6, "w": 1, "h": 1 },
-    { "id": "pillar_2", "name": "远古断柱", "type": "ruin_pillar", "x": 32, "y": 6, "w": 1, "h": 1 },
-    { "id": "pillar_3", "name": "远古断柱", "type": "ruin_pillar", "x": 26, "y": 11, "w": 1, "h": 1 },
-    { "id": "pillar_4", "name": "远古断柱", "type": "ruin_pillar", "x": 32, "y": 11, "w": 1, "h": 1 },
-    { "id": "tiansha_vortex", "name": "天煞冥眼", "type": "vortex", "x": 29, "y": 9, "w": 2, "h": 2, "walkable": true, "landmarkId": "lm_tiansha" },
-
-    { "id": "beast_den", "name": "元兽啸石", "type": "ruin_pillar", "x": 8, "y": 16, "w": 1, "h": 1, "landmarkId": "lm_outer" },
-    { "id": "ancient_gate", "name": "远古洞府残门", "type": "monolith", "x": 29, "y": 5, "w": 1, "h": 1, "landmarkId": "lm_tiansha" }
+    {
+      "id": "road_marker_tj",
+      "name": "藤甲城官道路碑",
+      "type": "beacon",
+      "x": 4,
+      "y": 33,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_back_city"
+    },
+    {
+      "id": "blood_rock_left",
+      "name": "血煞巨岩（左）",
+      "type": "blood_rock",
+      "x": 14,
+      "y": 20,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_blood_rock"
+    },
+    {
+      "id": "blood_rock_right",
+      "name": "血煞巨岩（右）",
+      "type": "blood_rock",
+      "x": 18,
+      "y": 22,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_blood_rock"
+    },
+    {
+      "id": "blood_rock_back",
+      "name": "血煞岩壁",
+      "type": "blood_rock",
+      "x": 15,
+      "y": 16,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "camp_fire",
+      "name": "佣兵营地篝火",
+      "type": "campfire",
+      "x": 19,
+      "y": 19,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_camp"
+    },
+    {
+      "id": "treasure_box",
+      "name": "奇宝玉匣",
+      "type": "chest",
+      "x": 20,
+      "y": 17,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_blood_rock"
+    },
+    {
+      "id": "pillar_1",
+      "name": "远古断柱",
+      "type": "ruin_pillar",
+      "x": 26,
+      "y": 6,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "pillar_2",
+      "name": "远古断柱",
+      "type": "ruin_pillar",
+      "x": 32,
+      "y": 6,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "pillar_3",
+      "name": "远古断柱",
+      "type": "ruin_pillar",
+      "x": 26,
+      "y": 11,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "pillar_4",
+      "name": "远古断柱",
+      "type": "ruin_pillar",
+      "x": 32,
+      "y": 11,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "tiansha_vortex",
+      "name": "天煞冥眼",
+      "type": "vortex",
+      "x": 29,
+      "y": 9,
+      "w": 2,
+      "h": 2,
+      "walkable": true,
+      "landmarkId": "lm_tiansha"
+    },
+    {
+      "id": "beast_den",
+      "name": "元兽啸石",
+      "type": "ruin_pillar",
+      "x": 8,
+      "y": 16,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_outer"
+    },
+    {
+      "id": "ancient_gate",
+      "name": "远古洞府残门",
+      "type": "monolith",
+      "x": 29,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_tiansha"
+    }
   ],
   "trees": [
-    { "x": 4, "y": 26, "kind": "pine" }, { "x": 6, "y": 24, "kind": "dark_pine" }, { "x": 3, "y": 24, "kind": "pine" },
-    { "x": 5, "y": 18, "kind": "dark_pine" }, { "x": 7, "y": 14, "kind": "pine" }, { "x": 9, "y": 12, "kind": "dark_pine" },
-    { "x": 4, "y": 12, "kind": "dark_pine" }, { "x": 11, "y": 10, "kind": "dark_pine" }, { "x": 6, "y": 8, "kind": "pine" },
-    { "x": 14, "y": 9, "kind": "maple" }, { "x": 17, "y": 11, "kind": "dark_pine" }, { "x": 18, "y": 7, "kind": "dark_pine" },
-    { "x": 11, "y": 31, "kind": "pine" }, { "x": 14, "y": 32, "kind": "dark_pine" }, { "x": 18, "y": 31, "kind": "pine" },
-    { "x": 20, "y": 28, "kind": "maple" }, { "x": 23, "y": 30, "kind": "dark_pine" }, { "x": 26, "y": 26, "kind": "dark_pine" },
-    { "x": 28, "y": 22, "kind": "pine" }, { "x": 31, "y": 24, "kind": "dark_pine" }, { "x": 33, "y": 19, "kind": "dark_pine" },
-    { "x": 26, "y": 18, "kind": "maple" }, { "x": 29, "y": 17, "kind": "dark_pine" }, { "x": 33, "y": 28, "kind": "pine" },
-    { "x": 15, "y": 6, "kind": "pine" }, { "x": 12, "y": 5, "kind": "dark_pine" }, { "x": 7, "y": 4, "kind": "dark_pine" },
-    { "x": 4, "y": 6, "kind": "dark_pine" }, { "x": 22, "y": 23, "kind": "maple" }, { "x": 16, "y": 26, "kind": "pine" },
-    { "x": 24, "y": 34, "kind": "dark_pine" }, { "x": 30, "y": 33, "kind": "pine" }
+    {
+      "x": 4,
+      "y": 26,
+      "kind": "pine"
+    },
+    {
+      "x": 6,
+      "y": 24,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 3,
+      "y": 24,
+      "kind": "pine"
+    },
+    {
+      "x": 5,
+      "y": 18,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 7,
+      "y": 14,
+      "kind": "pine"
+    },
+    {
+      "x": 9,
+      "y": 12,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 4,
+      "y": 12,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 11,
+      "y": 10,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "kind": "pine"
+    },
+    {
+      "x": 14,
+      "y": 9,
+      "kind": "maple"
+    },
+    {
+      "x": 17,
+      "y": 11,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 18,
+      "y": 7,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 11,
+      "y": 31,
+      "kind": "pine"
+    },
+    {
+      "x": 14,
+      "y": 32,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 18,
+      "y": 31,
+      "kind": "pine"
+    },
+    {
+      "x": 20,
+      "y": 28,
+      "kind": "maple"
+    },
+    {
+      "x": 23,
+      "y": 30,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 26,
+      "y": 26,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 28,
+      "y": 22,
+      "kind": "pine"
+    },
+    {
+      "x": 31,
+      "y": 24,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 33,
+      "y": 19,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 26,
+      "y": 18,
+      "kind": "maple"
+    },
+    {
+      "x": 29,
+      "y": 17,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 33,
+      "y": 28,
+      "kind": "pine"
+    },
+    {
+      "x": 15,
+      "y": 6,
+      "kind": "pine"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 22,
+      "y": 23,
+      "kind": "maple"
+    },
+    {
+      "x": 16,
+      "y": 26,
+      "kind": "pine"
+    },
+    {
+      "x": 24,
+      "y": 34,
+      "kind": "dark_pine"
+    },
+    {
+      "x": 30,
+      "y": 33,
+      "kind": "pine"
+    }
   ],
   "npcs": [
-    { "id": "npc_ljw", "name": "柳继武", "title": "柳家探宝队", "x": 18, "y": 18, "color": "#64587e", "landmarkId": "lm_camp" },
-    { "id": "npc_merc", "name": "佣兵首领", "title": "佣兵联盟", "x": 20, "y": 20, "color": "#7b5336", "landmarkId": "lm_camp" },
-    { "id": "npc_wolf", "name": "一级元兽影", "title": "外围妖兽", "x": 9, "y": 18, "color": "#944038", "landmarkId": "lm_outer" },
-    { "id": "npc_ljt", "name": "柳继天", "title": "绝地宿敌", "x": 27, "y": 9, "color": "#583d6a", "landmarkId": "lm_tiansha" }
+    {
+      "id": "npc_ljw",
+      "name": "柳继武",
+      "title": "柳家探宝队",
+      "x": 18,
+      "y": 18,
+      "color": "#64587e",
+      "landmarkId": "lm_camp"
+    },
+    {
+      "id": "npc_merc",
+      "name": "佣兵首领",
+      "title": "佣兵联盟",
+      "x": 20,
+      "y": 20,
+      "color": "#7b5336",
+      "landmarkId": "lm_camp"
+    },
+    {
+      "id": "npc_wolf",
+      "name": "一级元兽影",
+      "title": "外围妖兽",
+      "x": 9,
+      "y": 18,
+      "color": "#944038",
+      "landmarkId": "lm_outer"
+    },
+    {
+      "id": "npc_ljt",
+      "name": "柳继天",
+      "title": "绝地宿敌",
+      "x": 27,
+      "y": 9,
+      "color": "#583d6a",
+      "landmarkId": "lm_tiansha"
+    }
   ],
   "portals": [
     {
@@ -96,7 +580,10 @@
       "y": 32,
       "radius": 1.6,
       "targetScene": "tengjia-city",
-      "targetSpawn": { "x": 6, "y": 22 },
+      "targetSpawn": {
+        "x": 6,
+        "y": 22
+      },
       "color": "#2f7a6d",
       "description": "沿百里荒郊官道折返藤甲城西门。"
     },
@@ -118,7 +605,9 @@
       "category": "传送",
       "chapter": "第0040章",
       "faction": "官道",
-      "npcs": ["佣兵行客"],
+      "npcs": [
+        "佣兵行客"
+      ],
       "x": 4,
       "y": 32,
       "action": "enter_city",
@@ -131,7 +620,9 @@
       "category": "险地",
       "chapter": "第0040–0065章",
       "faction": "无主妖林",
-      "npcs": ["一级/二级元兽"],
+      "npcs": [
+        "一级/二级元兽"
+      ],
       "x": 8,
       "y": 17,
       "action": null,
@@ -143,7 +634,10 @@
       "category": "核心交互",
       "chapter": "第0050–0075章",
       "faction": "柳家与佣兵联盟",
-      "npcs": ["柳继武", "佣兵联盟"],
+      "npcs": [
+        "柳继武",
+        "佣兵联盟"
+      ],
       "x": 18,
       "y": 20,
       "action": "loot_blood_rock",
@@ -156,7 +650,10 @@
       "category": "事件",
       "chapter": "第0055章",
       "faction": "柳家 · 佣兵联盟",
-      "npcs": ["柳继武", "佣兵首领"],
+      "npcs": [
+        "柳继武",
+        "佣兵首领"
+      ],
       "x": 19,
       "y": 19,
       "action": null,
@@ -168,12 +665,67 @@
       "category": "绝地秘境",
       "chapter": "第0140–0185章",
       "faction": "万年前远古遗迹",
-      "npcs": ["柳继天"],
+      "npcs": [
+        "柳继天"
+      ],
       "x": 29,
       "y": 9,
       "action": "activate_tiansha",
       "actionLabel": "探查天煞冥眼与远古洞府",
       "desc": "湮灭森林深处绝地，幽紫旋涡深处竟封存着万年前圣人乃至化神境强者留下的「远古洞府」，曾现世三件中级灵宝，惊动幕秦郡都！"
     }
+  ],
+  "parent_id": "muqin",
+  "canon": {
+    "level": "L3",
+    "world": "天铠大陆",
+    "region": "东土",
+    "empire": "青玄皇朝",
+    "county": "幕秦郡",
+    "initial_rank": "危险山林",
+    "source_chapters": [
+      40,
+      55,
+      140,
+      185
+    ],
+    "coordinates": null,
+    "canon_verified": true,
+    "note": "距藤甲城一日行程，外内围交界处血煞岩，深处绝地天煞冥眼藏远古洞府。"
+  },
+  "game_design": {
+    "projection": "isometric_2_1",
+    "map_size": [
+      38,
+      38
+    ],
+    "tile_size": [
+      64,
+      32
+    ],
+    "chunk_size": 32,
+    "load_radius": 1,
+    "free_exploration": true,
+    "layout_note": "道路网格、城墙位置、建筑精确坐标与地图尺寸均为游戏关卡原创布局，不代表原著精确测绘。"
+  },
+  "resources": [
+    {
+      "id": "af_res_blood",
+      "name": "血煞岩奇宝线索",
+      "type": "奇宝",
+      "origin": "canon",
+      "chapter": 55
+    },
+    {
+      "id": "af_res_ruin",
+      "name": "远古洞府中级灵宝",
+      "type": "灵宝",
+      "origin": "canon",
+      "chapter": 140
+    }
+  ],
+  "quest_triggers": [
+    "q_004",
+    "q_005"
   ]
 }
