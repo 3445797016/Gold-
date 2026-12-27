@@ -482,6 +482,9 @@ function handleLandmarkAction(action) {
   } else if (action === 'visit_kitchen') {
     state.kitchenVisited = true;
     showToast('探访卓家厨房（Ch.1）：春儿端来清粥热汤，自此铭记患难真情。', 3600);
+  } else if (action === 'soak_dragon_pool') {
+    state.royalPoolActive = true;
+    showToast('开启后山土地庙密道！化龙池真龙之血共鸣，龙家血脉觉醒！', 4000);
   } else if (action === 'cultivate_roof') {
     state.roofCultivated = true;
     state.steleAwakened = true;

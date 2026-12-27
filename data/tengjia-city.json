@@ -957,6 +957,91 @@
       "w": 1,
       "h": 1,
       "landmarkId": "lm_kitchen"
+    },
+    {
+      "id": "zhuo_siguo",
+      "name": "思过阁",
+      "type": "pavilion",
+      "x": 15,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "roof": "#586264",
+      "landmarkId": "lm_siguo"
+    },
+    {
+      "id": "zhuo_prison",
+      "name": "地下黑牢",
+      "type": "ruin_pillar",
+      "x": 6,
+      "y": 16,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_prison"
+    },
+    {
+      "id": "zhuo_wolong",
+      "name": "卧龙阁",
+      "type": "pavilion",
+      "x": 12,
+      "y": 8,
+      "w": 1,
+      "h": 1,
+      "roof": "#35665d"
+    },
+    {
+      "id": "zhuo_heilong",
+      "name": "黑龙阁",
+      "type": "pavilion",
+      "x": 8,
+      "y": 8,
+      "w": 1,
+      "h": 1,
+      "roof": "#363c46"
+    },
+    {
+      "id": "dragon_shrine",
+      "name": "后山土地庙",
+      "type": "pavilion_old",
+      "x": 14,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "landmarkId": "lm_hualong"
+    },
+    {
+      "id": "dragon_pool",
+      "name": "化龙池",
+      "type": "royal_pool",
+      "x": 16,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "walkable": true,
+      "landmarkId": "lm_hualong"
+    },
+    {
+      "id": "wanbao_tower",
+      "name": "万宝阁",
+      "type": "pagoda",
+      "x": 34,
+      "y": 18,
+      "w": 1,
+      "h": 1,
+      "levels": 3,
+      "roof": "#b8872c",
+      "landmarkId": "lm_wanbao"
+    },
+    {
+      "id": "chen_hall",
+      "name": "陈家别院",
+      "type": "hall_slate",
+      "x": 31,
+      "y": 36,
+      "w": 2,
+      "h": 2,
+      "roof": "#4f6270",
+      "landmarkId": "lm_chen"
     }
   ],
   "trees": [
@@ -1247,6 +1332,15 @@
       "y": 14,
       "color": "#c8868f",
       "landmarkId": "lm_zhuo_outer"
+    },
+    {
+      "id": "npc_rose",
+      "name": "黑玫瑰",
+      "title": "流炎佣兵团",
+      "x": 10,
+      "y": 22,
+      "color": "#9e3f4e",
+      "landmarkId": "lm_liuyan_merc"
     }
   ],
   "portals": [
@@ -1518,6 +1612,92 @@
       "action": "cultivate_roof",
       "actionLabel": "登屋顶盘膝打坐突破",
       "desc": "第 6 章中卓文返屋见春儿熟睡，不忍惊扰，便独自攀上破旧阁楼屋顶盘膝打坐平复心境并完成突破。"
+    },
+    {
+      "id": "lm_siguo",
+      "name": "思过阁",
+      "category": "建筑",
+      "chapter": "卓家篇",
+      "faction": "卓家",
+      "npcs": [
+        "二爷"
+      ],
+      "x": 14,
+      "y": 10,
+      "action": null,
+      "desc": "卓家罚弟子与族老面壁反思、闭关苦修之地（原文实测出现 2 次）。"
+    },
+    {
+      "id": "lm_prison",
+      "name": "地下黑牢",
+      "category": "建筑",
+      "chapter": "卓家篇",
+      "faction": "卓家",
+      "npcs": [
+        "刘大总管"
+      ],
+      "x": 7,
+      "y": 16,
+      "action": null,
+      "desc": "卓家关押触犯族规之人的阴森地牢（陈管事与琳儿曾被关押至此，原文实测出现 5 次）。"
+    },
+    {
+      "id": "lm_hualong",
+      "name": "后山土地庙 · 化龙池",
+      "category": "核心交互",
+      "chapter": "第0040章",
+      "faction": "龙家遗脉",
+      "npcs": [
+        "卓文",
+        "卓向鼎"
+      ],
+      "x": 16,
+      "y": 6,
+      "action": "soak_dragon_pool",
+      "actionLabel": "开启土地庙密道 · 化龙池淬血",
+      "desc": "位于卓家后山荒凉处的破败土地庙，塑像下暗藏密道与「化龙池」，蕴含一丝真龙之血，可发掘龙家血脉！"
+    },
+    {
+      "id": "lm_wanbao",
+      "name": "万宝阁",
+      "category": "商业",
+      "chapter": "Ch.25+",
+      "faction": "交易会所（仓木大师）",
+      "npcs": [
+        "仓木大师"
+      ],
+      "x": 33,
+      "y": 19,
+      "action": null,
+      "desc": "交易会所标志性建筑（原文实测出现 14 次），主人正是三品奥术师仓木大师，奇珍异宝远胜寻常坊市。"
+    },
+    {
+      "id": "lm_chen",
+      "name": "陈家府邸（初期三大家族）",
+      "category": "家族",
+      "chapter": "Ch.1–20+",
+      "faction": "陈家",
+      "npcs": [
+        "陈家代表"
+      ],
+      "x": 30,
+      "y": 37,
+      "action": null,
+      "desc": "原著前文明确记载「藤甲城三大家族除卓家外另两家为王家和陈家」（原文实测 111 次；后续章节另有柳家冲突线）。"
+    },
+    {
+      "id": "lm_liuyan_merc",
+      "name": "流炎佣兵团摊位",
+      "category": "商业",
+      "chapter": "前期坊市",
+      "faction": "流炎佣兵团",
+      "npcs": [
+        "黑玫瑰"
+      ],
+      "x": 10,
+      "y": 23,
+      "action": null,
+      "desc": "常年在卓家坊市摆摊售卖元核与猎兽货物的佣兵团（原文实测出现 59 次）。"
     }
   ],
   "parent_id": "muqin",
@@ -1532,7 +1712,8 @@
       1,
       2,
       6,
-      103
+      103,
+      40
     ],
     "coordinates": null,
     "canon_verified": true,
@@ -1574,6 +1755,13 @@
       "type": "修炼货币",
       "origin": "canon",
       "chapter": 25
+    },
+    {
+      "id": "tj_res_dragon",
+      "name": "化龙池真龙遗血",
+      "type": "血脉机缘",
+      "origin": "canon",
+      "chapter": 40
     }
   ],
   "quest_triggers": [
