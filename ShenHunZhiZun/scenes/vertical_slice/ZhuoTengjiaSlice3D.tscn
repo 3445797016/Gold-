@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world3d/vertical_slice_main.gd" id="1_entry"]
+[ext_resource type="Script" path="res://scripts/world3d/slice_3d_builder.gd" id="2_world"]
+[ext_resource type="Script" path="res://scripts/world3d/rpg_hud_3d.gd" id="3_hud"]
+
+[node name="ZhuoTengjiaSlice3D" type="Node3D"]
+script = ExtResource("1_entry")
+
+[node name="Slice3DBuilder" type="Node3D" parent="."]
+script = ExtResource("2_world")
+
+[node name="RpgHud3D" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")

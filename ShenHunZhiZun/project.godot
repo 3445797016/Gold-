@@ -1,14 +1,14 @@
 ; Engine configuration file.
-; ShenHunZhiZun (《神魂至尊》) 2.5D Isometric Open-World Map Engine — Godot 4.3
+; ShenHunZhiZun (《神魂至尊》) 2.5D Oriental Xianxia 3D RPG — Godot 4.3
 
 config_version=5
 
 [application]
 
 config/name="ShenHunZhiZun"
-config/description="Canon-faithful 2.5D isometric open-world RPG map system based on 八异《神魂至尊》."
-run/main_scene="res://scenes/world/Main.tscn"
-config/features=PackedStringArray("4.3", "Forward Plus")
+config/description="True 3D + 2.5D orthographic oriental xianxia RPG vertical slice based on 八异《神魂至尊》."
+run/main_scene="res://scenes/vertical_slice/ZhuoTengjiaSlice3D.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [autoload]
 
@@ -25,7 +25,13 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 
+[gui]
+
+theme/default_font_antialiasing=1
+
 [rendering]
 
-textures/canvas_textures/default_texture_filter=1
-environment/defaults/default_clear_color=Color(0.11, 0.1, 0.09, 1)
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(0.10, 0.11, 0.13, 1)
