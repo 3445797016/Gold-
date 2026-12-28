@@ -334,6 +334,53 @@ html, body {
 .w-node .w-name { font-size: 14px; font-weight: 600; color: #f6ead0; margin-bottom: 4px; }
 .w-node .w-note { font-size: 11px; line-height: 1.4; color: #b8b09e; }
 
+.quest-card-right {
+  width: 196px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: rgba(16, 17, 19, 0.78);
+  border: 1px solid rgba(196, 162, 98, 0.65);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.slot-sep {
+  width: 1px;
+  margin: 6px 2px;
+  background: rgba(212, 176, 106, 0.32);
+}
+.small-modal { width: min(500px, 90vw); }
+.modal-body-list {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.inv-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 176, 106, 0.24);
+  font-size: 13px;
+}
+.inv-item strong { color: #f6e7c2; }
+.inv-item span { color: #bfb6a2; font-size: 12px; }
+.quality-row { display: flex; gap: 6px; }
+.q-btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(212, 176, 106, 0.5);
+  background: #222428;
+  color: #e6dcc6;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
+.q-btn.active { background: #463a24; border-color: #f0cc7c; color: #fff6dc; }
+.legacy-link { color: #7ae5cb; text-decoration: underline; font-size: 12px; }
+
 /* [F12] Dev Panel */
 .dev-panel {
   position: fixed;
