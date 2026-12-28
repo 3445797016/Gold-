@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《神魂至尊》2.5D 东方玄幻开放世界 · 藤甲城 3D 垂直切片</title>
+  <title>《神魂至尊》V7.0 · 2.5D 东方玄幻开放世界 3D RPG</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316181c' stroke='%23d4b06a' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36' fill='%23f2d99c' font-family='serif'%3E%E9%AD%82%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="importmap">
@@ -22,15 +22,15 @@
   <div id="loading-veil">
     <div class="loading-box">
       <div class="loading-seal">魂</div>
-      <h1>神魂至尊 · 藤甲城 3D</h1>
-      <p id="loading-status">正在加载模块化古建与 PBR 材质 (0 / 27)...</p>
+      <h1>神魂至尊 · 卓家与藤甲城街区（V7.0）</h1>
+      <p id="loading-status">正在加载 3D 古建、骨骼角色与 PBR 地形 (0 / 30)...</p>
       <div class="loading-bar"><div id="loading-fill"></div></div>
     </div>
   </div>
 
   <!-- Immersive Oriental Xianxia RPG HUD -->
   <div id="hud">
-    <!-- Top-Left: Character Portrait, Realm, HP/Qi, Quest Tracker -->
+    <!-- Top-Left: Portrait, Name, Realm, HP & Qi -->
     <section class="char-card">
       <div class="portrait-ring">
         <img src="./assets/ui/portrait_zhuowen.png" alt="卓文" />
@@ -45,12 +45,7 @@
       </div>
     </section>
 
-    <aside class="quest-card">
-      <div class="quest-head">主线 · 残破的玉鼎</div>
-      <div class="quest-body" id="quest-desc">在破旧阁楼察看残破玉鼎，随后前往演武场触碰觉魂碑</div>
-    </aside>
-
-    <!-- Top-Right: Circular Minimap + Zone & Time Plaque -->
+    <!-- Top-Right: Minimap + Region/Time Plaque + Concise Quest Tracker -->
     <section class="minimap-wrap">
       <div class="minimap-ring">
         <canvas id="minimap" width="144" height="144"></canvas>
@@ -59,36 +54,115 @@
         <div id="zone-name">卓家外院</div>
         <button id="time-btn" type="button" title="按 N 切换昼/暮/夜">午时 · 晴岚 [N]</button>
       </div>
+      <aside class="quest-card-right">
+        <div class="quest-head">主线 · 残破的玉鼎</div>
+        <div class="quest-body" id="quest-desc">在破旧阁楼察看玉鼎，随后前往演武场触碰觉魂碑</div>
+      </aside>
     </section>
 
     <!-- Top-Center Toast / Dialogue Banner -->
     <div id="toast" class="hidden"></div>
 
-    <!-- Bottom-Center: Contextual Interaction Prompt + 6-Slot Hotbar -->
+    <!-- Bottom-Center: Contextual Interaction Prompt + Skill/Item Hotbar -->
     <div id="interact-prompt" class="hidden">[E] 交互</div>
-    <nav class="hotbar" aria-label="快捷栏">
+    <nav class="hotbar" aria-label="技能与快捷栏">
       <button class="slot" data-slot="1" type="button"><em>1</em><span>玉鼎</span></button>
       <button class="slot" data-slot="2" type="button"><em>2</em><span>拳诀</span></button>
       <button class="slot" data-slot="3" type="button"><em>3</em><span>身法</span></button>
+      <div class="slot-sep"></div>
       <button class="slot" data-slot="4" type="button"><em>4</em><span>回元丹</span></button>
       <button class="slot" data-slot="5" type="button"><em>5</em><span>灵草</span></button>
+      <div class="slot-sep"></div>
+      <button class="slot" data-slot="B" type="button"><em>B</em><span>背包</span></button>
+      <button class="slot" data-slot="C" type="button"><em>C</em><span>属性</span></button>
+      <button class="slot" data-slot="J" type="button"><em>J</em><span>任务</span></button>
       <button class="slot" data-slot="M" type="button"><em>M</em><span>舆图</span></button>
     </nav>
 
-    <div class="controls-hint">WASD / 点击地面移动 · Shift 疾行 · 滚轮缩放 · E 交互 · N 昼夜 · M 舆图 · F12 调试</div>
+    <div class="controls-hint">WASD/点击移动 · 滚轮缩放 · E 交互 · N 昼夜 · ESC 设置</div>
   </div>
 
-  <!-- [M] Macro World Map Overlay (Separated from 3D Exploration) -->
-  <div id="world-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="宏观舆图">
+  <!-- [M] Macro World Map Modal -->
+  <div id="modal-world" class="modal hidden" role="dialog" aria-modal="true" aria-label="宏观舆图">
     <div class="modal-card">
       <header class="modal-head">
         <div>
-          <h2>天铠大陆 · 宏观舆图与五级世界层级</h2>
-          <p>与 3D 探索场景共享世界 ID 与状态；未解锁区域禁止传送</p>
+          <h2>天铠大陆 · 宏观舆图（L0–L4 五级世界层级）</h2>
+          <p>与 3D 探索场景共享世界 ID 与状态；未解锁区域禁止任意传送</p>
         </div>
-        <button id="world-close" type="button" class="close-btn">关闭 [M]</button>
+        <button data-close="modal-world" type="button" class="close-btn">关闭 [M]</button>
       </header>
       <div id="world-tree" class="world-tree"></div>
+    </div>
+  </div>
+
+  <!-- [B] Inventory Modal -->
+  <div id="modal-bag" class="modal hidden" role="dialog" aria-modal="true" aria-label="储物袋">
+    <div class="modal-card small-modal">
+      <header class="modal-head">
+        <div><h2>储物行囊</h2><p>当前携带物品（原著开篇阶段）</p></div>
+        <button data-close="modal-bag" type="button" class="close-btn">关闭 [B]</button>
+      </header>
+      <div class="modal-body-list">
+        <div class="inv-item"><strong>残破玉鼎（关键器物 · Ch.1）</strong><span>随身异宝，尚未完全显威</span></div>
+        <div class="inv-item"><strong>下品回元丹 × 2</strong><span>恢复 30 点元力（游戏占位）</span></div>
+        <div class="inv-item"><strong>外院粗布衣</strong><span>卓家外院弟子常服</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [C] Character Sheet Modal -->
+  <div id="modal-char" class="modal hidden" role="dialog" aria-modal="true" aria-label="角色属性">
+    <div class="modal-card small-modal">
+      <header class="modal-head">
+        <div><h2>卓文 · 修炼境界与属性</h2><p>天铠大陆 · 东土 · 青玄皇朝 · 幕秦郡 · 藤甲城卓家</p></div>
+        <button data-close="modal-char" type="button" class="close-btn">关闭 [C]</button>
+      </header>
+      <div class="modal-body-list">
+        <div class="inv-item"><strong>当前境界</strong><span>凝血境 · 初期（下一阶：神勇境）</span></div>
+        <div class="inv-item"><strong>铠魂状态</strong><span>待觉醒（需前往演武场觉魂碑）</span></div>
+        <div class="inv-item"><strong>气血 / 元力</strong><span>100 / 100 · 68 / 100</span></div>
+        <div class="inv-item"><strong>身份归属</strong><span>卓家外院三少爷</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [J] Quest Log Modal -->
+  <div id="modal-quest" class="modal hidden" role="dialog" aria-modal="true" aria-label="任务日志">
+    <div class="modal-card small-modal">
+      <header class="modal-head">
+        <div><h2>主线与探索日志</h2><p>紧贴原著开篇第 1–6 章</p></div>
+        <button data-close="modal-quest" type="button" class="close-btn">关闭 [J]</button>
+      </header>
+      <div class="modal-body-list">
+        <div class="inv-item"><strong>[进行中] 残破的玉鼎（Ch.1）</strong><span>于破旧阁楼察看玉鼎，并与门外春儿对话</span></div>
+        <div class="inv-item"><strong>[进行中] 演武场觉魂碑（Ch.1）</strong><span>前往卓家演武场触碰觉魂碑检测铠魂</span></div>
+        <div class="inv-item"><strong>[待触发] 重返凝香阁（Ch.1）</strong><span>踏过莲池拱桥进入卓家内院凝香阁</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [ESC] Settings & Quality Modal -->
+  <div id="modal-settings" class="modal hidden" role="dialog" aria-modal="true" aria-label="系统设置">
+    <div class="modal-card small-modal">
+      <header class="modal-head">
+        <div><h2>系统设置与画质档位</h2><p>实时调整渲染像素比、阴影精度与雾效</p></div>
+        <button data-close="modal-settings" type="button" class="close-btn">关闭 [ESC]</button>
+      </header>
+      <div class="modal-body-list">
+        <div class="inv-item">
+          <strong>画面品质</strong>
+          <div class="quality-row">
+            <button data-quality="high" type="button" class="q-btn active">高画质</button>
+            <button data-quality="med" type="button" class="q-btn">中画质</button>
+            <button data-quality="low" type="button" class="q-btn">性能优先</button>
+          </div>
+        </div>
+        <div class="inv-item">
+          <strong>历史 2D 原型</strong>
+          <a href="./legacy-2d.html" class="legacy-link">打开旧版 2D 沙盘对照</a>
+        </div>
+      </div>
     </div>
   </div>
 

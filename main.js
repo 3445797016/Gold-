@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
+import * as SkeletonUtils from './utils/SkeletonUtils.js';
 
 const MODEL_NAMES = [
   'loft_shabby', 'house_common', 'hall_inner_blue', 'pavilion_ningxiang_jade',
@@ -7,7 +8,8 @@ const MODEL_NAMES = [
   'wall_city_segment', 'courtyard_wall', 'juexhun_stele', 'jade_cauldron',
   'bridge_stone_arch', 'sparring_stage', 'stall_market_red', 'stall_market_blue',
   'stall_market_ochre', 'lantern_stone', 'brazier_bronze', 'tree_pine',
-  'tree_peach', 'bamboo_grove', 'rock_taihu',
+  'tree_peach', 'bamboo_grove', 'shrub_bush', 'rock_taihu',
+  'prop_cart', 'prop_clutter',
   'char_zhuowen', 'char_chuner', 'char_elder', 'char_merchant',
 ];
 
@@ -25,35 +27,38 @@ const qiFillEl = document.getElementById('qi-fill');
 const qiTextEl = document.getElementById('qi-text');
 const minimapCanvas = document.getElementById('minimap');
 const minimapCtx = minimapCanvas.getContext('2d');
-const worldModal = document.getElementById('world-modal');
 const worldTreeEl = document.getElementById('world-tree');
 const devPanel = document.getElementById('dev-panel');
 const devStatsEl = document.getElementById('dev-stats');
 
 // ---------------------------------------------------------------------------
-// Renderer, Scene & True 2.5D Orthographic Camera (40° pitch, 45° yaw)
+// WebGL2 Renderer, Scene & True 2.5D Orthographic Camera (45° pitch, 45° yaw)
 // ---------------------------------------------------------------------------
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true,
+});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.86;
+renderer.toneMappingExposure = 0.88;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 viewport.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9fb0a8);
-scene.fog = new THREE.FogExp2(0x9fb0a8, 0.0042);
+scene.fog = new THREE.FogExp2(0x9fb0a8, 0.0040);
 
-let orthoHeight = 18.0; // Close exploration view — only nearby street & courtyard visible!
-const MIN_ORTHO = 10.5;
-const MAX_ORTHO = 29.0;
+let orthoHeight = 20.5; // Section 05: ~20-22m close exploration view, 12m..35m zoom
+const MIN_ORTHO = 12.0;
+const MAX_ORTHO = 35.0;
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.5, 240);
 const CAM_YAW = THREE.MathUtils.degToRad(45);
-const CAM_PITCH = THREE.MathUtils.degToRad(40);
-const CAM_DIST = 64;
+const CAM_PITCH = THREE.MathUtils.degToRad(42);
+const CAM_DIST = 66;
 const camOffset = new THREE.Vector3(
   Math.sin(CAM_YAW) * Math.cos(CAM_PITCH) * CAM_DIST,
   Math.sin(CAM_PITCH) * CAM_DIST,
@@ -71,12 +76,12 @@ function updateCameraProjection() {
 updateCameraProjection();
 
 // ---------------------------------------------------------------------------
-// Lighting (Day / Dusk / Moonlit Night)
+// Lighting System (Day / Dusk / Night)
 // ---------------------------------------------------------------------------
-const hemiLight = new THREE.HemisphereLight(0xbcd0df, 0x454f3c, 0.58);
+const hemiLight = new THREE.HemisphereLight(0xc2d4e2, 0x454f3c, 0.60);
 scene.add(hemiLight);
 
-const sunLight = new THREE.DirectionalLight(0xffe4bc, 1.55);
+const sunLight = new THREE.DirectionalLight(0xffe2ba, 1.50);
 sunLight.position.set(42, 62, 34);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(2048, 2048);
@@ -87,7 +92,8 @@ sunLight.shadow.camera.left = -sBound;
 sunLight.shadow.camera.right = sBound;
 sunLight.shadow.camera.top = sBound;
 sunLight.shadow.camera.bottom = -sBound;
-sunLight.shadow.bias = -0.0005;
+sunLight.shadow.bias = -0.0002;
+sunLight.shadow.normalBias = 0.08;
 scene.add(sunLight);
 
 const lanternLights = [];
@@ -99,7 +105,7 @@ function addLanternLight(pos, colorHex, intensity, distance) {
   return pl;
 }
 
-let timeMode = 0; // 0=Day, 1=Dusk, 2=Night
+let timeMode = 0;
 const TIME_LABELS = ['午时 · 晴岚 [N]', '酉时 · 暮霞 [N]', '子时 · 月照 [N]'];
 function setTimeOfDay(mode) {
   timeMode = ((mode % 3) + 3) % 3;
@@ -107,202 +113,262 @@ function setTimeOfDay(mode) {
   if (timeMode === 0) {
     scene.background.setHex(0x9fb0a8);
     scene.fog.color.setHex(0x9fb0a8);
-    scene.fog.density = 0.0040;
+    scene.fog.density = 0.0038;
     sunLight.color.setHex(0xffe2ba);
-    sunLight.intensity = 1.55;
+    sunLight.intensity = 1.50;
     sunLight.position.set(42, 62, 34);
-    hemiLight.color.setHex(0xbcd0df);
+    hemiLight.color.setHex(0xc2d4e2);
     hemiLight.groundColor.setHex(0x46513c);
-    hemiLight.intensity = 0.58;
-    renderer.toneMappingExposure = 0.86;
+    hemiLight.intensity = 0.60;
+    renderer.toneMappingExposure = 0.88;
     lanternLights.forEach((l) => { l.light.intensity = l.base * 0.65; });
   } else if (timeMode === 1) {
     scene.background.setHex(0x8a5e44);
     scene.fog.color.setHex(0x8a5e44);
-    scene.fog.density = 0.0058;
+    scene.fog.density = 0.0056;
     sunLight.color.setHex(0xff964a);
     sunLight.intensity = 1.35;
     sunLight.position.set(60, 26, 20);
     hemiLight.color.setHex(0xd48e66);
     hemiLight.groundColor.setHex(0x3a2b24);
-    hemiLight.intensity = 0.45;
-    renderer.toneMappingExposure = 0.88;
+    hemiLight.intensity = 0.46;
+    renderer.toneMappingExposure = 0.90;
     lanternLights.forEach((l) => { l.light.intensity = l.base * 1.65; });
   } else {
-    scene.background.setHex(0x0d1422);
-    scene.fog.color.setHex(0x0d1422);
-    scene.fog.density = 0.0076;
+    scene.background.setHex(0x0c1320);
+    scene.fog.color.setHex(0x0c1320);
+    scene.fog.density = 0.0074;
     sunLight.color.setHex(0x6488d8);
-    sunLight.intensity = 0.52;
+    sunLight.intensity = 0.50;
     sunLight.position.set(-34, 58, 38);
     hemiLight.color.setHex(0x2d4368);
     hemiLight.groundColor.setHex(0x11151d);
     hemiLight.intensity = 0.34;
-    renderer.toneMappingExposure = 0.96;
-    lanternLights.forEach((l) => { l.light.intensity = l.base * 2.9; });
+    renderer.toneMappingExposure = 0.98;
+    lanternLights.forEach((l) => { l.light.intensity = l.base * 3.0; });
   }
 }
 
 // ---------------------------------------------------------------------------
-// Texture & Material Helpers
+// Continuous 3D Sculpted Terrain Mesh + Seamless 4-Layer Splatmap PBR Shader
 // ---------------------------------------------------------------------------
 const texLoader = new THREE.TextureLoader();
-const groundMatCache = new Map();
-
-function loadTileTex(path, repeatX, repeatY, isColor = true) {
-  const tex = texLoader.load(path);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(repeatX, repeatY);
-  if (isColor) tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
-
-function getGroundMat(prefix, rx, ry, tintHex = 0xb8b2a6, roughness = 0.9) {
-  const key = `${prefix}_${rx}_${ry}_${tintHex}`;
-  if (groundMatCache.has(key)) return groundMatCache.get(key);
-  const mat = new THREE.MeshStandardMaterial({
-    map: loadTileTex(`./assets/textures/${prefix}_albedo.png`, rx, ry, true),
-    normalMap: loadTileTex(`./assets/textures/${prefix}_normal.png`, rx, ry, false),
-    roughnessMap: loadTileTex(`./assets/textures/${prefix}_rough.png`, rx, ry, false),
-    color: tintHex,
-    roughness,
-    metalness: 0.0,
-  });
-  groundMatCache.set(key, mat);
-  return mat;
-}
-
 const groundPickables = [];
-const colliders = []; // { x, z, hw, hd } or circle { x, z, r }
+const colliders = [];
 
-function addSlab(pos, size, mat, rotDeg = 0, pickable = true) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]), mat);
-  mesh.position.set(pos[0], pos[1], pos[2]);
-  mesh.rotation.y = THREE.MathUtils.degToRad(rotDeg);
+function loadRepeatTex(path, rx, ry, isColor = true) {
+  const t = texLoader.load(path);
+  t.wrapS = THREE.RepeatWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(rx, ry);
+  if (isColor) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+function getTerrainHeight(x, z) {
+  // Smooth terraced elevation + recessed lotus pond + outer valley hills
+  let h = 0.0;
+  // Gentle organic meadow undulation outside paved courtyards
+  const undul = (Math.sin(x * 0.09) * Math.cos(z * 0.08) + Math.sin((x + z) * 0.05)) * 0.12;
+  // Smooth step helper
+  const sstep = (e0, e1, v) => {
+    const t = THREE.MathUtils.clamp((v - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  // Inner Zhuo Courtyard raised terrace (wider ramp avoids shadow crease bands)
+  const innerMask = sstep(-34, -25, x) * (1 - sstep(4, 12, x)) * sstep(-46, -38, z) * (1 - sstep(-16, -9, z));
+  // Martial Arena slight terrace
+  const arenaMask = sstep(0, 8, x) * (1 - sstep(26, 34, x)) * sstep(-17, -10, z) * (1 - sstep(6, 13, z));
+  // Outer hills far away beyond playable quarter
+  const hillN = sstep(-38, -56, z) * 6.5;
+  const hillW = sstep(-36, -56, x) * 4.5;
+  const hillE = sstep(56, 76, x) * 4.2;
+  // Pond depression (-4, -18.5)
+  const pdx = (x + 4.0) / 8.2;
+  const pdz = (z + 18.5) / 5.4;
+  const pondDip = (1 - sstep(0.65, 1.05, Math.hypot(pdx, pdz))) * 0.72;
+
+  h = undul * (1 - Math.max(innerMask, arenaMask)) + innerMask * 0.36 + arenaMask * 0.24 + hillN + hillW + hillE - pondDip;
+  return h;
+}
+
+function buildContinuousTerrain() {
+  const width = 140;
+  const depth = 120;
+  const geo = new THREE.PlaneGeometry(width, depth, 112, 96);
+  geo.rotateX(-Math.PI / 2);
+  // Shift plane so X spans [-60..80], Z spans [-60..60] matching splatmap bounds
+  geo.translate(10, 0, 0);
+
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const vx = pos.getX(i);
+    const vz = pos.getZ(i);
+    pos.setY(i, getTerrainHeight(vx, vz));
+  }
+  geo.computeVertexNormals();
+
+  const splatTex = texLoader.load('./assets/textures/terrain_splatmap.png');
+  splatTex.wrapS = THREE.ClampToEdgeWrapping;
+  splatTex.wrapT = THREE.ClampToEdgeWrapping;
+
+  const grassTex = loadRepeatTex('./assets/textures/ground_grass_albedo.png', 1, 1, true);
+  const dirtTex = loadRepeatTex('./assets/textures/ground_dirt_albedo.png', 1, 1, true);
+  const flagTex = loadRepeatTex('./assets/textures/ground_flagstone_albedo.png', 1, 1, true);
+  const plazaTex = loadRepeatTex('./assets/textures/ground_plaza_carved_albedo.png', 1, 1, true);
+  const flagNrm = loadRepeatTex('./assets/textures/ground_flagstone_normal.png', 1, 1, false);
+
+  const terrainMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.90,
+    metalness: 0.0,
+    normalMap: flagNrm,
+    normalScale: new THREE.Vector2(0.55, 0.55),
+  });
+
+  terrainMat.onBeforeCompile = (shader) => {
+    shader.uniforms.uSplat = { value: splatTex };
+    shader.uniforms.uGrass = { value: grassTex };
+    shader.uniforms.uDirt = { value: dirtTex };
+    shader.uniforms.uFlag = { value: flagTex };
+    shader.uniforms.uPlaza = { value: plazaTex };
+
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>\nvarying vec2 vSplatUv;\nvarying vec3 vWPos;`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\nvSplatUv = uv;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`);
+
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `
+        #include <common>
+        uniform sampler2D uSplat;
+        uniform sampler2D uGrass;
+        uniform sampler2D uDirt;
+        uniform sampler2D uFlag;
+        uniform sampler2D uPlaza;
+        varying vec2 vSplatUv;
+        varying vec3 vWPos;
+      `)
+      .replace('#include <map_fragment>', `
+        vec3 sp = texture2D(uSplat, vSplatUv).rgb;
+        vec2 tileUv = vWPos.xz * 0.24;
+        vec3 cGrass = texture2D(uGrass, vWPos.xz * 0.16).rgb * vec3(0.84, 0.88, 0.78);
+        vec3 cDirt  = texture2D(uDirt,  vWPos.xz * 0.20).rgb * vec3(0.88, 0.82, 0.72);
+        vec3 cFlag  = texture2D(uFlag,  tileUv).rgb * vec3(0.92, 0.90, 0.84);
+        vec3 cPlaza = texture2D(uPlaza, vWPos.xz * 0.18).rgb * vec3(0.94, 0.90, 0.82);
+
+        // Organic micro-variation noise to break up repetition
+        float micro = 0.92 + 0.14 * sin(vWPos.x * 0.31) * cos(vWPos.z * 0.27);
+        vec3 col = mix(cGrass, cDirt, clamp(sp.r * 1.15, 0.0, 1.0));
+        col = mix(col, cPlaza, clamp(sp.b * 1.15, 0.0, 1.0));
+        col = mix(col, cFlag, clamp(sp.g * 1.20, 0.0, 1.0));
+        // Subtle hillside rocky tint on elevated outer slopes
+        float slopeTint = smoothstep(1.2, 4.5, vWPos.y);
+        col = mix(col, vec3(0.36, 0.37, 0.33), slopeTint * 0.65);
+        diffuseColor.rgb *= col * micro;
+      `);
+  };
+
+  const mesh = new THREE.Mesh(geo, terrainMat);
   mesh.receiveShadow = true;
   scene.add(mesh);
-  if (pickable) groundPickables.push(mesh);
-  return mesh;
-}
-
-function buildTerrainAndPaths() {
-  // Base valley meadow
-  addSlab([6, -0.5, 2], [175, 1.0, 145], getGroundMat('ground_grass', 24, 20, 0xb8beaa, 0.95), 0, true);
-
-  // Distant mountain horizon ridges
-  const rockMat = getGroundMat('wall_stone', 6, 4, 0x8e8a80, 0.94);
-  [
-    [[-64, 8, -48], [44, 18, 28], 18],
-    [[-24, 10, -68], [54, 22, 26], -8],
-    [[36, 9, -62], [50, 20, 28], 14],
-    [[78, 7, -18], [26, 15, 62], -12],
-  ].forEach(([p, s, r]) => addSlab(p, s, rockMat, r, false));
-
-  // Outer courtyard worn earth
-  addSlab([-12, 0.02, 16], [40, 0.08, 30], getGroundMat('ground_dirt', 5, 5, 0xc2b8a4, 0.96), -4, true);
-
-  // Curving flagstone avenues
-  const flagMat = getGroundMat('ground_flagstone', 3.5, 3.5, 0xc6c0b2, 0.86);
-  [
-    [[-26, 0.08, 17], [5.2, 0.08, 7.2], 18],
-    [[-20, 0.08, 13.5], [5.0, 0.08, 8.5], 42],
-    [[-12, 0.08, 10.0], [5.4, 0.08, 9.0], 68],
-    [[-3.5, 0.08, 8.0], [5.4, 0.08, 10.0], 82],
-    [[5.0, 0.08, 6.5], [5.8, 0.08, 10.5], 62],
-    [[2.5, 0.12, -3.5], [4.8, 0.14, 14.0], 8],
-    [[10.0, 0.08, 17.5], [5.6, 0.08, 16.0], -28],
-    [[22.0, 0.08, 25.0], [11.5, 0.08, 22.0], -58],
-    [[36.0, 0.08, 22.0], [11.5, 0.08, 24.0], -72],
-    [[50.0, 0.08, 19.0], [10.5, 0.08, 20.0], -80],
-  ].forEach(([p, s, r]) => addSlab(p, s, flagMat, r, true));
-
-  // Martial Arena carved plaza (演武场)
-  const plazaMat = getGroundMat('ground_plaza_carved', 5, 5, 0xcac2b2, 0.80);
-  addSlab([17, 0.14, -2], [28, 0.34, 24], plazaMat, -6, true);
-  addSlab([17, 0.34, -2], [20, 0.18, 16], getGroundMat('ground_plaza_carved', 4, 4, 0xd4ccb8, 0.76), -6, true);
-
-  // Zhuo Inner Courtyard raised garden terrace (内院)
-  addSlab([-12, 0.24, -28], [38, 0.56, 30], getGroundMat('ground_flagstone', 7, 6, 0xcac4b6, 0.82), 5, true);
-  addSlab([-22.5, 0.53, -34], [12, 0.08, 12], getGroundMat('ground_grass', 3, 3, 0xb8beaa, 0.94), 5, true);
+  groundPickables.push(mesh);
 }
 
 let waterUniforms = null;
 function buildWaterPond() {
-  addSlab([-4, 0.54, -18.5], [17.2, 0.16, 11.6], getGroundMat('wall_stone', 4, 1, 0xa8a294, 0.9), 8, false);
   waterUniforms = { uTime: { value: 0 } };
   const waterMat = new THREE.ShaderMaterial({
     uniforms: waterUniforms,
     transparent: true,
     vertexShader: `
       varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
+      void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
     `,
     fragmentShader: `
       uniform float uTime;
       varying vec2 vUv;
       void main() {
-        float r1 = sin(vUv.x * 28.0 + uTime * 1.4) * cos(vUv.y * 24.0 - uTime * 1.1);
-        float r2 = sin((vUv.x + vUv.y) * 38.0 - uTime * 1.8) * 0.5;
-        float ripple = (r1 + r2) * 0.5 + 0.5;
-        vec3 deep = vec3(0.05, 0.24, 0.32);
-        vec3 shallow = vec3(0.14, 0.52, 0.56);
-        vec3 col = mix(deep, shallow, ripple * 0.72 + 0.22);
-        col += vec3(0.12, 0.22, 0.22) * smoothstep(0.78, 0.98, ripple);
-        gl_FragColor = vec4(col, 0.93);
+        float dist = length((vUv - 0.5) * vec2(1.85, 1.9));
+        float edge = 1.0 - smoothstep(0.72, 0.96, dist);
+        if (edge < 0.02) discard;
+        float r1 = sin(vUv.x * 36.0 + vUv.y * 14.0 - uTime * 1.5);
+        float r2 = sin(vUv.x * 20.0 - vUv.y * 28.0 + uTime * 1.1) * 0.55;
+        float r3 = sin((vUv.x * 0.7 + vUv.y * 1.3) * 48.0 - uTime * 2.1) * 0.35;
+        float ripple = clamp((r1 + r2 + r3) * 0.28 + 0.5, 0.0, 1.0);
+        vec3 deep = vec3(0.05, 0.24, 0.33);
+        vec3 shallow = vec3(0.14, 0.48, 0.52);
+        vec3 col = mix(deep, shallow, ripple * 0.65 + 0.22 + (1.0 - edge) * 0.25);
+        float streak = smoothstep(0.72, 0.94, ripple) * smoothstep(0.35, 0.85, edge);
+        col += vec3(0.18, 0.28, 0.28) * streak * 0.65;
+        gl_FragColor = vec4(col, edge * 0.92);
       }
     `,
   });
-  const pond = new THREE.Mesh(new THREE.PlaneGeometry(15.6, 10.0), waterMat);
+  const pond = new THREE.Mesh(new THREE.PlaneGeometry(16.8, 11.2), waterMat);
   pond.rotation.x = -Math.PI / 2;
   pond.rotation.z = THREE.MathUtils.degToRad(-8);
-  pond.position.set(-4, 0.65, -18.5);
+  pond.position.set(-4.0, 0.30, -18.5);
   scene.add(pond);
 
-  // Floating emerald lily pads & pink lotus blossoms
-  const padGeo = new THREE.CylinderGeometry(0.58, 0.58, 0.04, 14);
+  const padGeo = new THREE.CylinderGeometry(0.56, 0.56, 0.04, 14);
   const padMat = new THREE.MeshStandardMaterial({ color: 0x265d2e, roughness: 0.72 });
   const lotusGeo = new THREE.SphereGeometry(0.22, 10, 8);
   const lotusMat = new THREE.MeshStandardMaterial({ color: 0xeb7896, roughness: 0.65 });
   [
-    [-8.2, -17.2, true], [-7.1, -19.6, true], [-0.2, -16.8, false],
-    [1.1, -19.5, true], [-6.4, -21.0, false], [-0.9, -20.8, false],
+    [-8.0, -17.2, true], [-6.9, -19.6, true], [-0.4, -16.8, false],
+    [0.9, -19.5, true], [-6.2, -20.8, false], [-0.9, -20.6, false],
   ].forEach(([lx, lz, hasFlower]) => {
     const pad = new THREE.Mesh(padGeo, padMat);
-    pad.position.set(lx, 0.67, lz);
+    pad.position.set(lx, 0.32, lz);
     scene.add(pad);
     if (hasFlower) {
       const fl = new THREE.Mesh(lotusGeo, lotusMat);
-      fl.position.set(lx, 0.78, lz);
+      fl.position.set(lx, 0.43, lz);
       scene.add(fl);
     }
   });
 }
 
+function isPavedOrWater(x, z) {
+  // Skip Martial Arena stone plaza
+  if (x > 2 && x < 33 && z > -16 && z < 12) return true;
+  // Skip Inner Courtyard stone & lotus pond
+  if (x > -28 && x < 10 && z > -42 && z < -10) return true;
+  // Skip Commercial Street & market strip
+  if (x > 10 && x < 54 && z > 12 && z < 38) return true;
+  // Skip Outer Courtyard dirt/flagstone paths
+  if (x > -28 && x < 14 && z > 6 && z < 28) return true;
+  // Skip connecting corridor from outer courtyard to inner archway
+  if (x > -5 && x < 8 && z > -14 && z < 16) return true;
+  return false;
+}
+
 function buildInstancedGrass() {
-  const count = 420;
-  const geo = new THREE.BoxGeometry(0.14, 0.42, 0.08);
+  const maxCount = 320;
+  const geo = new THREE.BoxGeometry(0.11, 0.36, 0.06);
   const mat = new THREE.MeshStandardMaterial({ color: 0x456b34, roughness: 0.92 });
-  const im = new THREE.InstancedMesh(geo, mat, count);
+  const im = new THREE.InstancedMesh(geo, mat, maxCount);
   const dummy = new THREE.Object3D();
   let seed = 2026;
   const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-  for (let i = 0; i < count; i++) {
-    dummy.position.set(-42 + rand() * 98, 0.16, -42 + rand() * 84);
+  let placed = 0;
+  for (let tries = 0; tries < 2400 && placed < maxCount; tries++) {
+    const gx = -44 + rand() * 102;
+    const gz = -44 + rand() * 88;
+    if (isPavedOrWater(gx, gz)) continue;
+    dummy.position.set(gx, getTerrainHeight(gx, gz) + 0.14, gz);
     dummy.rotation.y = rand() * Math.PI * 2;
-    dummy.scale.set(1, 0.65 + rand() * 0.7, 1);
+    dummy.rotation.z = (rand() - 0.5) * 0.25;
+    dummy.scale.set(1, 0.65 + rand() * 0.75, 1);
     dummy.updateMatrix();
-    im.setMatrixAt(i, dummy.matrix);
+    im.setMatrixAt(placed++, dummy.matrix);
   }
+  im.count = placed;
   im.instanceMatrix.needsUpdate = true;
   scene.add(im);
 }
 
-// Rising cyan spirit-qi motes & drifting peach petals
 const particles = [];
 function buildParticles() {
   const qiGeo = new THREE.SphereGeometry(0.08, 6, 6);
@@ -326,15 +392,15 @@ function buildParticles() {
 }
 
 // ---------------------------------------------------------------------------
-// GLB Model Loader & Scene Assembly
+// GLB Assets, Rigged AnimationMixers & World Assembly
 // ---------------------------------------------------------------------------
 const loader = new GLTFLoader();
-const modelTemplates = new Map();
+const modelGltfs = new Map();
 const fadeRoofs = [];
 const occluderBuildings = [];
 const proximityLabels = [];
 const interactSpots = [];
-const npcList = [];
+const mixers = [];
 
 function addProximityLabel(text, worldPos, radius = 11.5) {
   const el = document.createElement('div');
@@ -346,10 +412,12 @@ function addProximityLabel(text, worldPos, radius = 11.5) {
 }
 
 function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = false, isOccluder = false) {
-  const tmpl = modelTemplates.get(name);
-  if (!tmpl) return null;
-  const inst = tmpl.clone(true);
-  inst.position.set(pos[0], pos[1], pos[2]);
+  const gltf = modelGltfs.get(name);
+  if (!gltf) return null;
+  const isRigged = name.startsWith('char_');
+  const inst = isRigged ? SkeletonUtils.clone(gltf.scene) : gltf.scene.clone(true);
+  const groundY = pos[1] === null ? getTerrainHeight(pos[0], pos[2]) : pos[1];
+  inst.position.set(pos[0], groundY, pos[2]);
   inst.rotation.y = THREE.MathUtils.degToRad(yawDeg);
   inst.scale.setScalar(scale);
 
@@ -359,11 +427,18 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
     if (!obj.isMesh) return;
     obj.castShadow = true;
     obj.receiveShadow = true;
+    // Enable crisp alpha-cutout rendering for botanical foliage cards
+    if (obj.material && obj.material.alphaTest > 0) {
+      obj.material.side = THREE.DoubleSide;
+      obj.castShadow = true;
+    }
     if (fadeRoof && obj.name.includes('FadeRoof')) {
       obj.material = obj.material.clone();
       roofMats.push(obj.material);
     } else if (isOccluder && !/Stone|Plinth|Base/i.test(obj.name)) {
-      if (obj.material && !obj.material.emissiveIntensity) {
+      const em = obj.material && obj.material.emissive;
+      const isGlowing = em && (em.r + em.g + em.b) > 0.08;
+      if (obj.material && !isGlowing) {
         obj.material = obj.material.clone();
         occMats.push(obj.material);
       }
@@ -383,8 +458,8 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
 
 function populateWorld() {
   // === 1. 破旧阁楼（卓文出生点，屋顶平滑淡出） ===
-  spawnGLB('loft_shabby', [-26, 0.06, 22.5], 24, 1.05, 0, true, false);
-  spawnGLB('jade_cauldron', [-24.8, 1.12, 21.8], 15, 0.92, 0.7);
+  spawnGLB('loft_shabby', [-26, null, 22.5], 24, 1.05, 0, true, false);
+  spawnGLB('jade_cauldron', [-24.8, getTerrainHeight(-24.8, 21.8) + 1.04, 21.8], 15, 0.92, 0.7);
   addLanternLight(new THREE.Vector3(-24.8, 2.2, 22.0), 0x42f5d8, 2.2, 8.5);
   addLanternLight(new THREE.Vector3(-27.2, 3.0, 25.2), 0xff9e3d, 2.0, 10);
   addProximityLabel('破旧阁楼 · 卓文居所', [-26, 6.2, 22.5], 12.5);
@@ -395,27 +470,27 @@ function populateWorld() {
     onInteract: () => {
       qiFillEl.style.width = '88%';
       qiTextEl.textContent = '元力 88 / 100';
-      questDescEl.textContent = '玉鼎已感召，前往东北演武场触碰觉魂碑！';
+      questDescEl.textContent = '玉鼎已感召，前往演武场触碰觉魂碑！';
     },
   });
 
-  // === 2. 卓家外院（厨房、普通弟子居所、斑驳矮墙） ===
-  spawnGLB('house_common', [-13.5, 0.06, 24.0], -14, 1.05, 2.7, false, true);
+  // === 2. 卓家外院（厨房、普通弟子居所、斑驳矮墙、杂物堆） ===
+  spawnGLB('house_common', [-13.5, null, 24.0], -14, 1.05, 2.7, false, true);
   addLanternLight(new THREE.Vector3(-12.5, 2.8, 26.8), 0xffa442, 1.6, 9);
   addProximityLabel('卓家厨房', [-13.5, 5.6, 24.0], 10.5);
 
-  spawnGLB('house_common', [-18.5, 0.06, 6.5], 18, 1.0, 2.6, false, false);
-  spawnGLB('house_common', [-6.0, 0.06, 20.5], -108, 0.96, 2.5, false, true);
+  spawnGLB('house_common', [-18.5, null, 6.5], 18, 1.0, 2.6, false, false);
+  spawnGLB('house_common', [-6.0, null, 20.5], -108, 0.96, 2.5, false, true);
   addProximityLabel('外院弟子居所', [-18.5, 5.4, 6.5], 9.5);
 
   [
-    [[-33, 0, 16], 88], [[-32, 0, 26], 102],
-    [[-22, 0, 31], 16], [[-8, 0, 29], -12],
-    [[-28, 0, 0], 8], [[-14, 0, -3.5], -4], [[-6, 0, -7.0], -10],
+    [[-33, null, 16], 88], [[-32, null, 26], 102],
+    [[-22, null, 31], 16], [[-8, null, 29], -12],
+    [[-28, null, 0], 8], [[-14, null, -3.5], -4], [[-6, null, -7.0], -10],
   ].forEach(([p, r]) => spawnGLB('courtyard_wall', p, r, 1.05, 1.6));
 
   // === 3. 演武场与觉魂碑 ===
-  spawnGLB('juexhun_stele', [17.5, 0.42, -3.5], -6, 1.15, 2.6);
+  spawnGLB('juexhun_stele', [17.5, null, -3.5], -6, 1.15, 2.6);
   addLanternLight(new THREE.Vector3(17.5, 4.2, -1.8), 0x38f2d8, 4.2, 16);
   addProximityLabel('觉魂碑 · 觉魂仪式', [17.5, 8.2, -3.5], 13.5);
   interactSpots.push({
@@ -425,26 +500,26 @@ function populateWorld() {
     onInteract: () => {
       qiFillEl.style.width = '100%';
       qiTextEl.textContent = '元力 100 / 100';
-      questDescEl.textContent = '探索卓家内院凝香阁，或经卓家府门前往藤甲城商业街与万宝阁';
+      questDescEl.textContent = '探索卓家内院凝香阁，或经卓家府门前往商业街';
     },
   });
-  spawnGLB('sparring_stage', [25.0, 0.42, 3.8], -18, 0.88, 0);
+  spawnGLB('sparring_stage', [25.0, null, 3.8], -18, 0.88, 0);
   addProximityLabel('演武木台', [25.0, 5.0, 3.8], 10.5);
   [
-    [13.2, 0.42, 2.2], [21.5, 0.42, 0.8], [12.2, 0.42, -6.5], [22.5, 0.42, -7.8],
+    [13.2, null, 2.2], [21.5, null, 0.8], [12.2, null, -6.5], [22.5, null, -7.8],
   ].forEach((bp) => {
     spawnGLB('brazier_bronze', bp, 0, 1.05, 0.8);
-    addLanternLight(new THREE.Vector3(bp[0], bp[1] + 1.6, bp[2]), 0xff8e28, 2.6, 10);
+    addLanternLight(new THREE.Vector3(bp[0], 1.9, bp[2]), 0xff8e28, 2.6, 10);
   });
 
   // === 4. 卓家内院（垂花牌楼、莲池拱桥、凝香阁、潜龙阁） ===
-  spawnGLB('archway_clan', [1.5, 0.18, -10.5], 8, 1.12, 0);
+  spawnGLB('archway_clan', [1.5, null, -10.5], 8, 1.12, 0);
   addLanternLight(new THREE.Vector3(-0.6, 4.4, -9.2), 0xff5628, 2.4, 11);
   addLanternLight(new THREE.Vector3(3.6, 4.4, -9.2), 0xff5628, 2.4, 11);
   addProximityLabel('卓家内院牌楼', [1.5, 7.2, -10.5], 11.0);
-  spawnGLB('bridge_stone_arch', [-3.8, 0.60, -18.5], 88, 1.12, 0);
+  spawnGLB('bridge_stone_arch', [-3.8, 0.34, -18.5], 88, 1.12, 0);
 
-  spawnGLB('pavilion_ningxiang_jade', [-16.0, 0.52, -29.0], 12, 1.12, 4.2, false, true);
+  spawnGLB('pavilion_ningxiang_jade', [-16.0, null, -29.0], 12, 1.12, 4.2, false, true);
   addLanternLight(new THREE.Vector3(-12.0, 4.6, -24.5), 0xff6b2e, 3.0, 13);
   addProximityLabel('凝香阁（卓文原居所）', [-16.0, 11.2, -29.0], 14.0);
   interactSpots.push({
@@ -453,114 +528,149 @@ function populateWorld() {
     message: '内院元气比外院充沛数倍，此处曾是卓文原本的居所（原著第0001章）。',
   });
 
-  spawnGLB('hall_inner_blue', [-1.5, 0.52, -33.5], -4, 1.18, 4.8, false, true);
+  spawnGLB('hall_inner_blue', [-1.5, null, -33.5], -4, 1.18, 4.8, false, true);
   addLanternLight(new THREE.Vector3(-1.5, 4.8, -28.0), 0xff7533, 2.8, 13);
   addProximityLabel('潜龙阁 · 卓家内院', [-1.5, 11.6, -33.5], 13.5);
 
-  // === 5. 卓家府门与藤甲城商业街（含坊市之争擂台、三色摊位与万宝阁） ===
-  spawnGLB('gatehouse_city', [12.5, 0.06, 18.5], -32, 0.92, 0);
+  // === 5. 卓家府门与藤甲城商业街（木车、酒坛、三色摊位、坊市擂台、万宝阁） ===
+  spawnGLB('gatehouse_city', [12.5, null, 18.5], -32, 0.92, 0);
   addLanternLight(new THREE.Vector3(10.5, 4.8, 21.0), 0xff6a28, 2.6, 13);
   addProximityLabel('卓家府门', [12.5, 8.8, 18.5], 12.5);
 
-  spawnGLB('shop_twostory', [26.0, 0.06, 17.5], -18, 1.05, 3.4, false, true);
-  spawnGLB('shop_twostory', [36.0, 0.06, 14.5], -14, 1.08, 3.4, false, true);
-  spawnGLB('shop_twostory', [28.5, 0.06, 33.0], 160, 1.04, 3.4, false, true);
+  spawnGLB('shop_twostory', [26.0, null, 17.5], -18, 1.05, 3.4, false, true);
+  spawnGLB('shop_twostory', [36.0, null, 14.5], -14, 1.08, 3.4, false, true);
+  spawnGLB('shop_twostory', [28.5, null, 33.0], 160, 1.04, 3.4, false, true);
   addLanternLight(new THREE.Vector3(26.0, 3.6, 21.5), 0xff8e38, 2.5, 12);
   addLanternLight(new THREE.Vector3(36.0, 3.6, 18.5), 0xff8e38, 2.5, 12);
   addLanternLight(new THREE.Vector3(28.5, 3.6, 29.0), 0xff8632, 2.3, 12);
 
-  // Wanbao Pavilion (万宝阁) + 坊市之争擂台
-  spawnGLB('pagoda_wanbao', [47.5, 0.06, 25.5], -24, 1.08, 3.6, false, true);
+  spawnGLB('pagoda_wanbao', [47.5, null, 25.5], -24, 1.08, 3.6, false, true);
   addLanternLight(new THREE.Vector3(44.5, 4.4, 27.5), 0xffa638, 3.4, 15);
   addProximityLabel('万宝阁 · 仓木大师', [47.5, 11.5, 25.5], 15.5);
 
-  spawnGLB('sparring_stage', [37.5, 0.06, 35.5], -12, 0.85, 0);
+  spawnGLB('sparring_stage', [37.5, null, 35.5], -12, 0.85, 0);
   addProximityLabel('坊市之争擂台', [37.5, 4.8, 35.5], 11.5);
 
-  spawnGLB('wall_city_segment', [44.0, 0, 6.5], -8, 1.05, 2.0);
-  spawnGLB('wall_city_segment', [52.0, 0, 5.5], -8, 1.05, 2.0);
+  spawnGLB('wall_city_segment', [44.0, null, 6.5], -8, 1.05, 2.0);
+  spawnGLB('wall_city_segment', [52.0, null, 5.5], -8, 1.05, 2.0);
 
+  // Street market stalls + wooden carts + crates/wine jars
   [
-    ['stall_market_red', [22.0, 0.08, 22.8], -16],
-    ['stall_market_blue', [31.2, 0.08, 20.6], -12],
-    ['stall_market_ochre', [39.0, 0.08, 19.6], -15],
-    ['stall_market_red', [34.5, 0.08, 29.2], 165],
-    ['stall_market_blue', [24.0, 0.08, 30.8], 162],
+    ['stall_market_red', [22.0, null, 22.8], -16],
+    ['stall_market_blue', [31.2, null, 20.6], -12],
+    ['stall_market_ochre', [39.0, null, 19.6], -15],
+    ['stall_market_red', [34.5, null, 29.2], 165],
+    ['stall_market_blue', [24.0, null, 30.8], 162],
   ].forEach(([m, p, r]) => {
     spawnGLB(m, p, r, 1.0, 1.4);
-    addLanternLight(new THREE.Vector3(p[0], p[1] + 1.8, p[2]), 0x52e0f5, 0.9, 5.5);
+    addLanternLight(new THREE.Vector3(p[0], 1.85, p[2]), 0x52e0f5, 0.9, 5.5);
   });
 
-  // === 6. 石灯笼、桃花树、苍松、竹林、太湖石 ===
+  spawnGLB('prop_cart', [19.0, null, 28.5], 22, 1.0, 1.4);
+  spawnGLB('prop_cart', [41.5, null, 22.8], -68, 0.95, 1.4);
   [
-    [-21, 0.08, 16.2], [-11, 0.08, 12.8], [0.5, 0.08, 10.6], [0.2, 0.12, -2.5],
-    [-9.5, 0.56, -22.5], [-20, 0.56, -22], [19.5, 0.08, 25], [36, 0.08, 24.5],
+    [-10.5, null, 25.5, 15], [-21.5, null, 23.0, -30],
+    [26.5, null, 21.8, 12], [36.8, null, 27.5, 45], [43.2, null, 29.8, -18],
+  ].forEach(([x, y, z, r]) => spawnGLB('prop_clutter', [x, y, z], r, 1.0, 0.8));
+
+  // === 6. 石灯笼、Botanical Alpha 叶卡桃花/苍松/竹林/灌木、太湖石 ===
+  [
+    [-21, null, 16.2], [-11, null, 12.8], [0.5, null, 10.6], [0.2, null, -2.5],
+    [-9.5, null, -22.5], [-20, null, -22], [19.5, null, 25], [36, null, 24.5],
   ].forEach((lp) => {
     spawnGLB('lantern_stone', lp, 0, 1.02, 0.5);
-    addLanternLight(new THREE.Vector3(lp[0], lp[1] + 1.5, lp[2]), 0xffad46, 1.7, 8.5);
+    addLanternLight(new THREE.Vector3(lp[0], 1.7, lp[2]), 0xffad46, 1.7, 8.5);
   });
 
   [
-    [[-31.5, 0.08, 29], 1.15, 22], [[-4, 0.08, 14], 1.05, -18],
-    [[-11.5, 0.56, -15.5], 1.25, 40], [[-22.5, 0.56, -24], 1.15, -35],
-    [[6.5, 0.56, -22], 1.2, 12], [[41.5, 0.08, 30], 1.05, 80],
-  ].forEach(([p, s, r]) => spawnGLB('tree_peach', p, r, s, 0.8));
+    [[-31.5, null, 29], 1.15, 22], [[-4, null, 14], 1.05, -18],
+    [[-11.5, null, -15.5], 1.25, 40], [[-22.5, null, -24], 1.15, -35],
+    [[6.5, null, -22], 1.2, 12], [[41.5, null, 30], 1.05, 80],
+  ].forEach(([p, s, r]) => spawnGLB('tree_peach', p, r, s, 0.7));
 
   [
-    [[-32, 0.08, 18], 1.25, 10], [[-25.5, 0.08, 6], 1.35, 55],
-    [[9, 0.16, -12], 1.4, -20], [[28, 0.16, -9], 1.35, 32],
-    [[-26, 0.56, -38], 1.5, 70], [[11, 0.56, -36], 1.45, -12],
-    [[54, 0.08, 18], 1.3, 45], [[18, 0.08, 36], 1.28, -48],
-  ].forEach(([p, s, r]) => spawnGLB('tree_pine', p, r, s, 0.9));
+    [[-32, null, 18], 1.25, 10], [[-25.5, null, 6], 1.35, 55],
+    [[9, null, -12], 1.4, -20], [[28, null, -9], 1.35, 32],
+    [[-26, null, -38], 1.5, 70], [[11, null, -36], 1.45, -12],
+    [[54, null, 18], 1.3, 45], [[18, null, 36], 1.28, -48],
+  ].forEach(([p, s, r]) => spawnGLB('tree_pine', p, r, s, 0.8));
 
   [
-    [[-30, 0.08, 25], 1.05, 0], [[-19, 0.08, 19.5], 0.9, 45],
-    [[-23, 0.56, -33.5], 1.2, 18], [[7, 0.56, -28], 1.15, -24], [[1, 0.08, 26], 1.0, 82],
-  ].forEach(([p, s, r]) => spawnGLB('bamboo_grove', p, r, s, 0.9));
+    [[-30, null, 25], 1.05, 0], [[-19, null, 19.5], 0.9, 45],
+    [[-23, null, -33.5], 1.2, 18], [[7, null, -28], 1.15, -24], [[1, null, 26], 1.0, 82],
+  ].forEach(([p, s, r]) => spawnGLB('bamboo_grove', p, r, s, 0.8));
 
   [
-    [[-10, 0.52, -18.5], 1.15, 22], [[2.8, 0.52, -17.5], 1.05, -40],
-    [[10, 0.16, -6.5], 0.95, 15], [[-29, 0.08, 14], 1.1, 60],
+    [-28, null, 19], [-20, null, 14.5], [-10, null, 21], [-3, null, 12],
+    [-12, null, -18], [4, null, -17], [12, null, -8], [24, null, -9],
+    [21, null, 18], [42, null, 28], [49, null, 19],
+  ].forEach((sp, i) => spawnGLB('shrub_bush', sp, i * 47, 0.9 + (i % 3) * 0.18, 0));
+
+  [
+    [[-10, null, -18.5], 1.15, 22], [[2.8, null, -17.5], 1.05, -40],
+    [[10, null, -6.5], 0.95, 15], [[-29, null, 14], 1.1, 60],
   ].forEach(([p, s, r]) => spawnGLB('rock_taihu', p, r, s, 1.1));
 
-  // === 7. NPCs ===
+  // === 7. Rigged & Animated NPCs ===
   [
-    ['char_chuner', [-22.8, 0.08, 26.8], 145, '春儿', '「三少爷，粥还热着，您刚醒快趁热喝些。」'],
-    ['char_elder', [14.5, 0.45, -0.6], 40, '演武执事', '「觉魂仪式将启，依次上前触碰觉魂碑！」'],
-    ['char_elder', [-11.0, 0.10, 14.0], -25, '卓家管事', '「内院重地，非核心弟子不可擅闯。」'],
-    ['char_merchant', [23.2, 0.10, 24.2], 18, '摊主', '「上好元晶碎石与伤药，刚从城郊带回！」'],
-    ['char_merchant', [32.0, 0.10, 22.0], -22, '商贩', '「万宝阁今日收灵草，价格公道。」'],
-    ['char_merchant', [43.5, 0.10, 28.0], -55, '仓木大师', '「年轻人，眼光不错，可要看看老夫在万宝阁的藏品？」'],
+    ['char_chuner', [-22.8, null, 26.8], 145, '春儿', '「三少爷，粥还热着，您刚醒快趁热喝些。」'],
+    ['char_elder', [14.5, null, -0.6], 40, '演武执事', '「觉魂仪式将启，依次上前触碰觉魂碑！」'],
+    ['char_elder', [-11.0, null, 14.0], -25, '卓家管事', '「内院重地，非核心弟子不可擅闯。」'],
+    ['char_merchant', [23.2, null, 24.2], 18, '摊主', '「上好元晶碎石与伤药，刚从城郊带回！」'],
+    ['char_merchant', [32.0, null, 22.0], -22, '商贩', '「万宝阁今日收灵草，价格公道。」'],
+    ['char_merchant', [43.5, null, 28.0], -55, '仓木大师', '「年轻人，眼光不错，可要看看老夫在万宝阁的藏品？」'],
   ].forEach(([model, pos, yaw, name, line]) => {
-    const n = spawnGLB(model, pos, yaw, 1.0, 0.6);
-    if (n) npcList.push({ node: n, baseY: pos[1], phase: Math.random() * 6 });
-    addProximityLabel(name, [pos[0], pos[1] + 2.35, pos[2]], 8.5);
+    const n = spawnGLB(model, pos, yaw, 1.0, 0.55);
+    const gltf = modelGltfs.get(model);
+    if (n && gltf && gltf.animations && gltf.animations.length > 0) {
+      const mx = new THREE.AnimationMixer(n);
+      const idleClip = gltf.animations.find((c) => c.name === 'Idle') || gltf.animations[0];
+      const act = mx.clipAction(idleClip);
+      act.time = Math.random() * 1.5;
+      act.play();
+      mixers.push(mx);
+    }
+    const gy = getTerrainHeight(pos[0], pos[2]);
+    addProximityLabel(name, [pos[0], gy + 2.35, pos[2]], 8.5);
     interactSpots.push({
-      id: name, pos: new THREE.Vector3(...pos), radius: 3.1,
+      id: name, pos: new THREE.Vector3(pos[0], gy, pos[2]), radius: 3.1,
       label: `[E] 对话：${name}`, message: `${name}：${line}`,
     });
   });
 }
 
 // ---------------------------------------------------------------------------
-// Player Controller (WASD + Shift Sprint + Click-to-Move + Smooth Follow)
+// Player Controller with THREE.AnimationMixer (Idle / Walk / Run / Interact)
 // ---------------------------------------------------------------------------
 const playerRoot = new THREE.Group();
 let playerModel = null;
-playerRoot.position.set(-16.0, 0.12, 13.5);
+let playerMixer = null;
+const playerActions = {};
+let activeAnimName = '';
+let interactAnimTimer = 0;
+
+playerRoot.position.set(-16.0, getTerrainHeight(-16.0, 13.5), 13.5);
 scene.add(playerRoot);
+
+function playPlayerAnim(name) {
+  if (activeAnimName === name || !playerActions[name]) return;
+  const next = playerActions[name];
+  if (activeAnimName && playerActions[activeAnimName]) {
+    playerActions[activeAnimName].fadeOut(0.18);
+  }
+  next.reset().fadeIn(0.18).play();
+  activeAnimName = name;
+}
 
 const clickRing = new THREE.Mesh(
   new THREE.RingGeometry(0.28, 0.46, 20),
   new THREE.MeshBasicMaterial({ color: 0xf4d684, side: THREE.DoubleSide, transparent: true, opacity: 0.0 }),
 );
 clickRing.rotation.x = -Math.PI / 2;
-clickRing.position.y = 0.18;
 scene.add(clickRing);
 
 let moveTarget = null;
 const keys = new Set();
-let animPhase = 0;
 let toastTimer = 0;
 let activeInteract = null;
 const camLookTarget = playerRoot.position.clone();
@@ -579,12 +689,6 @@ function getZoneName(p) {
   return '卓家外院';
 }
 
-function getGroundY(x, z) {
-  if (z < -12.5 && x < 8) return 0.56;
-  if (x > 5 && x < 31 && z > -14 && z < 10) return 0.44;
-  return 0.12;
-}
-
 function isBlocked(x, z) {
   if (x < -40 || x > 58 || z < -42 || z > 42) return true;
   for (const c of colliders) {
@@ -594,6 +698,31 @@ function isBlocked(x, z) {
   }
   return false;
 }
+
+// Modal toggles (M / B / C / J / ESC)
+const MODAL_IDS = ['modal-world', 'modal-bag', 'modal-char', 'modal-quest', 'modal-settings'];
+function toggleModal(id) {
+  const el = document.getElementById(id);
+  const wasHidden = el.classList.contains('hidden');
+  MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden'));
+  if (wasHidden) el.classList.remove('hidden');
+}
+
+document.querySelectorAll('[data-close]').forEach((btn) => {
+  btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.add('hidden'));
+});
+
+document.querySelectorAll('.q-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.q-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const q = btn.dataset.quality;
+    if (q === 'high') { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); sunLight.castShadow = true; }
+    else if (q === 'med') { renderer.setPixelRatio(1); sunLight.castShadow = true; }
+    else { renderer.setPixelRatio(0.8); sunLight.castShadow = false; }
+    showToast(`画质档位已切换：${btn.textContent}`);
+  });
+});
 
 const raycaster = new THREE.Raycaster();
 const pointerNDC = new THREE.Vector2();
@@ -605,7 +734,7 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
   const hits = raycaster.intersectObjects(groundPickables, false);
   if (hits.length > 0) {
     moveTarget = hits[0].point.clone();
-    clickRing.position.set(moveTarget.x, getGroundY(moveTarget.x, moveTarget.z) + 0.08, moveTarget.z);
+    clickRing.position.set(moveTarget.x, getTerrainHeight(moveTarget.x, moveTarget.z) + 0.06, moveTarget.z);
     clickRing.material.opacity = 0.85;
   }
 });
@@ -620,9 +749,15 @@ window.addEventListener('keydown', (e) => {
   keys.add(k);
   if (k === 'w' || k === 'a' || k === 's' || k === 'd' || k.startsWith('arrow')) moveTarget = null;
   if (k === 'n') setTimeOfDay(timeMode + 1);
-  if (k === 'm') worldModal.classList.toggle('hidden');
+  if (k === 'm') toggleModal('modal-world');
+  if (k === 'b') toggleModal('modal-bag');
+  if (k === 'c') toggleModal('modal-char');
+  if (k === 'j') toggleModal('modal-quest');
+  if (e.key === 'Escape') toggleModal('modal-settings');
   if (e.key === 'F12') { e.preventDefault(); devPanel.classList.toggle('hidden'); }
   if (k === 'e' && activeInteract) {
+    interactAnimTimer = 0.75;
+    playPlayerAnim('Interact');
     showToast(activeInteract.message);
     if (activeInteract.onInteract) activeInteract.onInteract();
   }
@@ -634,33 +769,41 @@ window.addEventListener('resize', () => {
 });
 
 timeBtnEl.addEventListener('click', () => setTimeOfDay(timeMode + 1));
-document.getElementById('world-close').addEventListener('click', () => worldModal.classList.add('hidden'));
 document.querySelectorAll('.slot').forEach((btn) => {
   btn.addEventListener('click', () => {
     const slot = btn.dataset.slot;
-    if (slot === 'M') worldModal.classList.toggle('hidden');
-    else showToast(`已准备 [${btn.querySelector('span').textContent}] — 战斗与功法系统将在 V6.6 接入`);
+    if (slot === 'M') toggleModal('modal-world');
+    else if (slot === 'B') toggleModal('modal-bag');
+    else if (slot === 'C') toggleModal('modal-char');
+    else if (slot === 'J') toggleModal('modal-quest');
+    else showToast(`已准备 [${btn.querySelector('span').textContent}] — 战斗与功法系统将在后续版本接入`);
   });
 });
 
 const JUMPS = {
-  loft: [-25.8, 0.14, 22.8],
-  outer: [-16.0, 0.12, 13.5],
-  arena: [17.5, 0.44, 1.0],
-  inner: [-7.0, 0.56, -21.0],
-  market: [33.5, 0.12, 23.5],
+  loft: [-25.8, 22.8],
+  outer: [-16.0, 13.5],
+  arena: [17.5, 1.0],
+  inner: [-7.0, -21.0],
+  market: [33.5, 23.5],
 };
+function teleportPlayer(x, z, zoom = null) {
+  playerRoot.position.set(x, getTerrainHeight(x, z), z);
+  camLookTarget.copy(playerRoot.position);
+  moveTarget = null;
+  if (zoom !== null) {
+    orthoHeight = THREE.MathUtils.clamp(zoom, MIN_ORTHO, MAX_ORTHO);
+    updateCameraProjection();
+  }
+}
 document.querySelectorAll('.dev-jumps button').forEach((btn) => {
   btn.addEventListener('click', () => {
     const p = JUMPS[btn.dataset.jump];
-    if (p) {
-      playerRoot.position.set(p[0], p[1], p[2]);
-      moveTarget = null;
-    }
+    if (p) teleportPlayer(p[0], p[1]);
   });
 });
 
-// Load Macro World Hierarchy JSON into [M] modal
+// Load Macro World Hierarchy JSON
 fetch('./assets/world_hierarchy.json')
   .then((r) => r.json())
   .then((data) => {
@@ -675,18 +818,12 @@ fetch('./assets/world_hierarchy.json')
   })
   .catch(() => {});
 
-// ---------------------------------------------------------------------------
-// Minimap Drawing
-// ---------------------------------------------------------------------------
+// Minimap
 const MINIMAP_MARKS = [
-  [-26, 22.5, '#d4af6a', 4.5],   // 破旧阁楼
-  [17.5, -3.5, '#3ef2dc', 5.0],  // 觉魂碑
-  [-16, -29, '#52c4a0', 5.5],    // 凝香阁
-  [-4, -18.5, '#38a6c4', 7.0],   // 莲池
-  [47.5, 25.5, '#ebb23e', 5.5],  // 万宝阁
-  [12.5, 18.5, '#d16247', 4.0],  // 卓家府门
+  [-26, 22.5, '#d4af6a', 4.5], [17.5, -3.5, '#3ef2dc', 5.0],
+  [-16, -29, '#52c4a0', 5.5], [-4, -18.5, '#38a6c4', 7.0],
+  [47.5, 25.5, '#ebb23e', 5.5], [12.5, 18.5, '#d16247', 4.0],
 ];
-
 function drawMinimap() {
   const w = minimapCanvas.width;
   const h = minimapCanvas.height;
@@ -698,13 +835,11 @@ function drawMinimap() {
   minimapCtx.beginPath();
   minimapCtx.arc(cx, cy, rad, 0, Math.PI * 2);
   minimapCtx.fill();
-
   const px = playerRoot.position.x;
   const pz = playerRoot.position.z;
-  const scale = 1.65;
   for (const [mx, mz, col, r] of MINIMAP_MARKS) {
-    const dx = (mx - px) * scale;
-    const dz = (mz - pz) * scale;
+    const dx = (mx - px) * 1.65;
+    const dz = (mz - pz) * 1.65;
     if (Math.hypot(dx, dz) < rad - 7) {
       minimapCtx.fillStyle = col;
       minimapCtx.beginPath();
@@ -712,12 +847,10 @@ function drawMinimap() {
       minimapCtx.fill();
     }
   }
-  // North indicator
   minimapCtx.fillStyle = '#f26a52';
   minimapCtx.beginPath();
   minimapCtx.arc(cx, cy - rad + 5, 3, 0, Math.PI * 2);
   minimapCtx.fill();
-  // Player center
   minimapCtx.fillStyle = '#fff5d6';
   minimapCtx.beginPath();
   minimapCtx.arc(cx, cy, 4.5, 0, Math.PI * 2);
@@ -729,22 +862,21 @@ function drawMinimap() {
 }
 
 // ---------------------------------------------------------------------------
-// Main Loop
+// Main Loop & Automated QA API
 // ---------------------------------------------------------------------------
 const clock = new THREE.Clock();
 const projVec = new THREE.Vector3();
 let fpsAcc = 0;
 let fpsFrames = 0;
 let fpsVal = 60;
+let booted = false;
 
-function animate() {
-  requestAnimationFrame(animate);
-  const dt = Math.min(clock.getDelta(), 0.05);
+function stepFrame(dt) {
   const elapsed = clock.elapsedTime;
-
   if (waterUniforms) waterUniforms.uTime.value = elapsed;
+  for (const mx of mixers) mx.update(dt);
+  if (playerMixer) playerMixer.update(dt);
 
-  // Player movement aligned to 45° isometric camera basis
   let ix = 0;
   let iz = 0;
   if (keys.has('a') || keys.has('arrowleft')) ix -= 1;
@@ -775,6 +907,14 @@ function animate() {
     }
   }
 
+  if (interactAnimTimer > 0) {
+    interactAnimTimer -= dt;
+  } else if (vx !== 0 || vz !== 0) {
+    playPlayerAnim(sprinting ? 'Run' : 'Walk');
+  } else {
+    playPlayerAnim('Idle');
+  }
+
   if (vx !== 0 || vz !== 0) {
     const nx = playerRoot.position.x + vx * dt;
     const nz = playerRoot.position.z + vz * dt;
@@ -788,37 +928,23 @@ function animate() {
     } else {
       moveTarget = null;
     }
-    const targetY = getGroundY(playerRoot.position.x, playerRoot.position.z);
-    playerRoot.position.y = THREE.MathUtils.lerp(playerRoot.position.y, targetY, 0.25);
+    const targetY = getTerrainHeight(playerRoot.position.x, playerRoot.position.z);
+    playerRoot.position.y = THREE.MathUtils.lerp(playerRoot.position.y, targetY, 0.3);
     if (playerModel) {
       const targetRot = Math.atan2(vx, vz);
       let diff = targetRot - playerModel.rotation.y;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
       playerModel.rotation.y += diff * Math.min(1, dt * 12);
-      animPhase += dt * (sprinting ? 12.5 : 8.8);
-      playerModel.position.y = Math.abs(Math.sin(animPhase)) * (sprinting ? 0.11 : 0.065);
-      playerModel.rotation.z = Math.sin(animPhase) * 0.045;
     }
-  } else if (playerModel) {
-    animPhase += dt * 2.4;
-    playerModel.position.y = Math.sin(animPhase) * 0.018;
-    playerModel.rotation.z *= 0.85;
   }
 
   if (clickRing.material.opacity > 0.01) clickRing.material.opacity *= 0.94;
 
-  // Smooth camera follow
-  camLookTarget.lerp(playerRoot.position, Math.min(1, dt * 7.5));
+  camLookTarget.lerp(playerRoot.position, Math.min(1, dt * 8.0));
   camera.position.copy(camLookTarget).add(camOffset);
   camera.lookAt(camLookTarget.x, camLookTarget.y + 1.1, camLookTarget.z);
 
-  // NPC idle breathing
-  for (const n of npcList) {
-    n.node.position.y = n.baseY + Math.sin(elapsed * 2.2 + n.phase) * 0.025;
-  }
-
-  // Particles
   for (const pt of particles) {
     if (pt.type === 'qi') {
       pt.mesh.position.y += pt.speed * dt;
@@ -835,29 +961,31 @@ function animate() {
     }
   }
 
-  // Roof fade & building occlusion fade
   const px = playerRoot.position.x;
   const pz = playerRoot.position.z;
   for (const fr of fadeRoofs) {
     const inside = Math.abs(px - fr.cx) < fr.hx && Math.abs(pz - fr.cz) < fr.hz;
-    const target = inside ? 0.12 : 1.0;
-    fr.alpha = THREE.MathUtils.lerp(fr.alpha, target, Math.min(1, dt * 7));
+    const target = inside ? 0.10 : 1.0;
+    fr.alpha = THREE.MathUtils.lerp(fr.alpha, target, Math.min(1, dt * 9));
+    const trans = fr.alpha < 0.98;
     for (const m of fr.mats) {
-      m.transparent = fr.alpha < 0.98;
+      m.transparent = trans;
+      m.depthWrite = !trans;
       m.opacity = fr.alpha;
     }
   }
   for (const ob of occluderBuildings) {
     const behind = px < ob.cx + 2.4 && pz < ob.cz + 2.4 && Math.hypot(px - ob.cx, pz - ob.cz) < ob.r + 3.8;
-    const target = behind ? 0.34 : 1.0;
-    ob.alpha = THREE.MathUtils.lerp(ob.alpha, target, Math.min(1, dt * 7));
+    const target = behind ? 0.28 : 1.0;
+    ob.alpha = THREE.MathUtils.lerp(ob.alpha, target, Math.min(1, dt * 9));
+    const trans = ob.alpha < 0.98;
     for (const m of ob.mats) {
-      m.transparent = ob.alpha < 0.98;
+      m.transparent = trans;
+      m.depthWrite = !trans;
       m.opacity = ob.alpha;
     }
   }
 
-  // Proximity-only labels projected to screen space
   const hw = window.innerWidth * 0.5;
   const hh = window.innerHeight * 0.5;
   for (const pl of proximityLabels) {
@@ -871,7 +999,6 @@ function animate() {
     }
   }
 
-  // Contextual [E] interact prompt
   let best = null;
   let bestD = 999;
   for (const sp of interactSpots) {
@@ -894,7 +1021,6 @@ function animate() {
   zoneNameEl.textContent = getZoneName(playerRoot.position);
   drawMinimap();
 
-  // FPS & Dev telemetry
   fpsAcc += dt;
   fpsFrames += 1;
   if (fpsAcc >= 0.5) {
@@ -905,6 +1031,7 @@ function animate() {
       devStatsEl.textContent =
         `FPS: ${fpsVal} | Calls: ${renderer.info.render.calls}\n` +
         `Tris: ${renderer.info.render.triangles}\n` +
+        `Anim: ${activeAnimName || 'Idle'}\n` +
         `Pos: (${px.toFixed(1)}, ${playerRoot.position.y.toFixed(1)}, ${pz.toFixed(1)})\n` +
         `OrthoSize: ${orthoHeight.toFixed(1)}m | Zone: ${getZoneName(playerRoot.position)}`;
     }
@@ -913,11 +1040,47 @@ function animate() {
   renderer.render(scene, camera);
 }
 
-// ---------------------------------------------------------------------------
-// Boot: Load all 27 GLBs then reveal the world
-// ---------------------------------------------------------------------------
+let paused = false;
+function animate() {
+  if (!paused) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    stepFrame(dt);
+  }
+}
+
+// Expose deterministic QA hook for Playwright visual loop
+window.__V7_API__ = {
+  isReady: () => booted,
+  setPaused: (v) => {
+    paused = !!v;
+    if (!paused) { clock.getDelta(); animate(); }
+  },
+  step: (dt = 0.05, n = 1) => {
+    for (let i = 0; i < n; i++) stepFrame(dt);
+  },
+  teleport: (x, z, zoom) => {
+    teleportPlayer(x, z, zoom);
+    for (let i = 0; i < 14; i++) stepFrame(0.05);
+  },
+  setTime: (m) => { setTimeOfDay(m); stepFrame(0.016); },
+  toggleModal: (id) => toggleModal(id),
+  closeModals: () => MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden')),
+  getStats: () => ({
+    fps: fpsVal,
+    calls: renderer.info.render.calls,
+    triangles: renderer.info.render.triangles,
+    geometries: renderer.info.memory.geometries,
+    textures: renderer.info.memory.textures,
+    animClips: Object.keys(playerActions),
+    activeAnim: activeAnimName,
+    pos: [Number(playerRoot.position.x.toFixed(2)), Number(playerRoot.position.y.toFixed(2)), Number(playerRoot.position.z.toFixed(2))],
+    zone: getZoneName(playerRoot.position),
+  }),
+};
+
 async function boot() {
-  buildTerrainAndPaths();
+  buildContinuousTerrain();
   buildWaterPond();
   buildInstancedGrass();
   buildParticles();
@@ -927,9 +1090,9 @@ async function boot() {
     loader.load(
       `./assets/models/${name}.glb`,
       (gltf) => {
-        modelTemplates.set(name, gltf.scene);
+        modelGltfs.set(name, gltf);
         loaded += 1;
-        loadingStatus.textContent = `正在加载模块化古建与 PBR 材质 (${loaded} / ${MODEL_NAMES.length})...`;
+        loadingStatus.textContent = `正在加载 3D 古建、骨骼角色与 PBR 地形 (${loaded} / ${MODEL_NAMES.length})...`;
         loadingFill.style.width = `${Math.round((loaded / MODEL_NAMES.length) * 100)}%`;
         resolve();
       },
@@ -943,17 +1106,25 @@ async function boot() {
   })));
 
   populateWorld();
-  const pTmpl = modelTemplates.get('char_zhuowen');
-  if (pTmpl) {
-    playerModel = pTmpl.clone(true);
-    playerModel.scale.setScalar(1.02);
+  const pGltf = modelGltfs.get('char_zhuowen');
+  if (pGltf) {
+    playerModel = SkeletonUtils.clone(pGltf.scene);
+    playerModel.scale.setScalar(1.04);
     playerModel.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     playerRoot.add(playerModel);
+    if (pGltf.animations && pGltf.animations.length > 0) {
+      playerMixer = new THREE.AnimationMixer(playerModel);
+      for (const clip of pGltf.animations) {
+        playerActions[clip.name] = playerMixer.clipAction(clip);
+      }
+      playPlayerAnim('Idle');
+    }
   }
 
   setTimeOfDay(0);
+  booted = true;
   loadingVeil.classList.add('fade-out');
-  setTimeout(() => loadingVeil.remove(), 500);
+  setTimeout(() => loadingVeil.remove(), 450);
   animate();
 }
 
