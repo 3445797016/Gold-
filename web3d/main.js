@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import * as SkeletonUtils from './utils/SkeletonUtils.js';
+import {
+  applyPolishedBuildingMaterials,
+  dressBuilding,
+  dressLoftInterior,
+  dressSlice,
+  buildDenseGrass,
+} from './scene_polish.js';
 
 const MODEL_NAMES = [
   'loft_shabby', 'house_common', 'hall_inner_blue', 'pavilion_ningxiang_jade',
@@ -42,9 +49,9 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.88;
+renderer.toneMappingExposure = 1.0;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 viewport.appendChild(renderer.domElement);
 
@@ -78,10 +85,10 @@ updateCameraProjection();
 // ---------------------------------------------------------------------------
 // Lighting System (Day / Dusk / Night)
 // ---------------------------------------------------------------------------
-const hemiLight = new THREE.HemisphereLight(0xc2d4e2, 0x454f3c, 0.60);
+const hemiLight = new THREE.HemisphereLight(0xc2d4e2, 0x454f3c, 0.76);
 scene.add(hemiLight);
 
-const sunLight = new THREE.DirectionalLight(0xffe2ba, 1.50);
+const sunLight = new THREE.DirectionalLight(0xffe2ba, 1.62);
 sunLight.position.set(42, 62, 34);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(2048, 2048);
@@ -97,6 +104,7 @@ sunLight.shadow.normalBias = 0.08;
 scene.add(sunLight);
 
 const lanternLights = [];
+let loftFillLight = null;
 function addLanternLight(pos, colorHex, intensity, distance) {
   const pl = new THREE.PointLight(colorHex, intensity, distance, 1.7);
   pl.position.copy(pos);
@@ -115,12 +123,12 @@ function setTimeOfDay(mode) {
     scene.fog.color.setHex(0x9fb0a8);
     scene.fog.density = 0.0038;
     sunLight.color.setHex(0xffe2ba);
-    sunLight.intensity = 1.50;
+    sunLight.intensity = 1.62;
     sunLight.position.set(42, 62, 34);
     hemiLight.color.setHex(0xc2d4e2);
     hemiLight.groundColor.setHex(0x46513c);
-    hemiLight.intensity = 0.60;
-    renderer.toneMappingExposure = 0.88;
+    hemiLight.intensity = 0.76;
+    renderer.toneMappingExposure = 1.0;
     lanternLights.forEach((l) => { l.light.intensity = l.base * 0.65; });
   } else if (timeMode === 1) {
     scene.background.setHex(0x8a5e44);
@@ -139,13 +147,13 @@ function setTimeOfDay(mode) {
     scene.fog.color.setHex(0x0c1320);
     scene.fog.density = 0.0074;
     sunLight.color.setHex(0x6488d8);
-    sunLight.intensity = 0.50;
+    sunLight.intensity = 0.62;
     sunLight.position.set(-34, 58, 38);
-    hemiLight.color.setHex(0x2d4368);
-    hemiLight.groundColor.setHex(0x11151d);
-    hemiLight.intensity = 0.34;
-    renderer.toneMappingExposure = 0.98;
-    lanternLights.forEach((l) => { l.light.intensity = l.base * 3.0; });
+    hemiLight.color.setHex(0x3a5278);
+    hemiLight.groundColor.setHex(0x1a2230);
+    hemiLight.intensity = 0.46;
+    renderer.toneMappingExposure = 1.08;
+    lanternLights.forEach((l) => { l.light.intensity = l.base * 3.2; });
   }
 }
 
@@ -193,6 +201,23 @@ function getTerrainHeight(x, z) {
   return h;
 }
 
+const LOFT_POSE = { x: -26, z: 22.5, yaw: THREE.MathUtils.degToRad(24), scale: 1.05 };
+function loftLocalXZ(x, z) {
+  const dx = (x - LOFT_POSE.x) / LOFT_POSE.scale;
+  const dz = (z - LOFT_POSE.z) / LOFT_POSE.scale;
+  const c = Math.cos(LOFT_POSE.yaw);
+  const s = Math.sin(LOFT_POSE.yaw);
+  return { x: dx * c - dz * s, z: dx * s + dz * c };
+}
+function playerStandHeight(x, z) {
+  const ground = getTerrainHeight(x, z);
+  const local = loftLocalXZ(x, z);
+  if (Math.abs(local.x) < 3.45 && Math.abs(local.z) < 2.82) {
+    return ground + 0.63;
+  }
+  return ground;
+}
+
 function buildContinuousTerrain() {
   const width = 140;
   const depth = 120;
@@ -217,6 +242,10 @@ function buildContinuousTerrain() {
   const dirtTex = loadRepeatTex('./assets/textures/ground_dirt_albedo.png', 1, 1, true);
   const flagTex = loadRepeatTex('./assets/textures/ground_flagstone_albedo.png', 1, 1, true);
   const plazaTex = loadRepeatTex('./assets/textures/ground_plaza_carved_albedo.png', 1, 1, true);
+  grassTex.wrapS = THREE.RepeatWrapping;
+  dirtTex.wrapS = THREE.RepeatWrapping;
+  flagTex.wrapS = THREE.RepeatWrapping;
+  plazaTex.wrapS = THREE.RepeatWrapping;
   const flagNrm = loadRepeatTex('./assets/textures/ground_flagstone_normal.png', 1, 1, false);
 
   const terrainMat = new THREE.MeshStandardMaterial({
@@ -227,6 +256,7 @@ function buildContinuousTerrain() {
     normalScale: new THREE.Vector2(0.55, 0.55),
   });
 
+  terrainMat.customProgramCacheKey = () => 'v7-polish-splat-v2';
   terrainMat.onBeforeCompile = (shader) => {
     shader.uniforms.uSplat = { value: splatTex };
     shader.uniforms.uGrass = { value: grassTex };
@@ -251,21 +281,43 @@ function buildContinuousTerrain() {
       `)
       .replace('#include <map_fragment>', `
         vec3 sp = texture2D(uSplat, vSplatUv).rgb;
-        vec2 tileUv = vWPos.xz * 0.24;
-        vec3 cGrass = texture2D(uGrass, vWPos.xz * 0.16).rgb * vec3(0.84, 0.88, 0.78);
-        vec3 cDirt  = texture2D(uDirt,  vWPos.xz * 0.20).rgb * vec3(0.88, 0.82, 0.72);
-        vec3 cFlag  = texture2D(uFlag,  tileUv).rgb * vec3(0.92, 0.90, 0.84);
-        vec3 cPlaza = texture2D(uPlaza, vWPos.xz * 0.18).rgb * vec3(0.94, 0.90, 0.82);
+        vec2 warp = vec2(
+          sin(vWPos.x * 0.073 + vWPos.z * 0.051) * 0.42 + sin(vWPos.z * 0.19) * 0.18,
+          cos(vWPos.z * 0.067 - vWPos.x * 0.044) * 0.38 + cos(vWPos.x * 0.17) * 0.16
+        );
+        vec2 xz = vWPos.xz + warp;
+        vec3 cGrass = texture2D(uGrass, xz * 0.078).rgb * vec3(0.86, 0.92, 0.74);
+        vec3 cDirt  = texture2D(uDirt,  xz * 0.084).rgb * vec3(0.96, 0.88, 0.74);
+        vec3 cFlag  = texture2D(uFlag,  xz * 0.096).rgb * vec3(0.98, 0.95, 0.88);
+        vec3 cPlaza = texture2D(uPlaza, xz * 0.092).rgb * vec3(1.00, 0.96, 0.86);
 
-        // Organic micro-variation noise to break up repetition
-        float micro = 0.92 + 0.14 * sin(vWPos.x * 0.31) * cos(vWPos.z * 0.27);
-        vec3 col = mix(cGrass, cDirt, clamp(sp.r * 1.15, 0.0, 1.0));
-        col = mix(col, cPlaza, clamp(sp.b * 1.15, 0.0, 1.0));
-        col = mix(col, cFlag, clamp(sp.g * 1.20, 0.0, 1.0));
-        // Subtle hillside rocky tint on elevated outer slopes
+        vec2 rotUv = mat2(0.80, -0.60, 0.60, 0.80) * xz;
+        vec3 cGrass2 = texture2D(uGrass, rotUv * 0.051 + vec2(0.37, 0.19)).rgb * vec3(0.86, 0.92, 0.74);
+        vec3 cDirt2  = texture2D(uDirt,  rotUv * 0.057 + vec2(0.21, 0.44)).rgb * vec3(0.96, 0.88, 0.74);
+        vec3 cFlag2  = texture2D(uFlag,  rotUv * 0.063 + vec2(0.13, 0.28)).rgb * vec3(0.98, 0.95, 0.88);
+        vec3 cPlaza2 = texture2D(uPlaza, rotUv * 0.059 + vec2(0.41, 0.08)).rgb * vec3(1.00, 0.96, 0.86);
+        float blend = 0.5 + 0.5 * sin(vWPos.x * 0.041 + vWPos.z * 0.033);
+        cGrass = mix(cGrass, cGrass2, 0.38 + blend * 0.16);
+        cDirt  = mix(cDirt,  cDirt2,  0.34 + blend * 0.14);
+        cFlag  = mix(cFlag,  cFlag2,  0.28 + blend * 0.10);
+        cPlaza = mix(cPlaza, cPlaza2, 0.26 + blend * 0.10);
+        float stoneWear = 0.5 + 0.5 * sin(vWPos.x * 0.19 + 1.3) * cos(vWPos.z * 0.16);
+        cFlag = mix(cFlag, cDirt, 0.08 + stoneWear * 0.10);
+        cPlaza = mix(cPlaza, cDirt, 0.10 + stoneWear * 0.10);
+
+        float edgeN = 0.5 + 0.5 * sin(vWPos.x * 0.27 + vWPos.z * 0.19);
+        sp.r = clamp(sp.r + (edgeN - 0.5) * 0.10, 0.0, 1.0);
+        sp.g = clamp(sp.g + (edgeN - 0.5) * 0.08, 0.0, 1.0);
+        sp.b = clamp(sp.b + (0.5 - edgeN) * 0.07, 0.0, 1.0);
+
+        float macro = 0.86 + 0.18 * sin(vWPos.x * 0.037 + 0.6) * cos(vWPos.z * 0.031);
+        float wear = 0.90 + 0.12 * sin(vWPos.x * 0.07 + 1.7) * cos(vWPos.z * 0.055);
+        vec3 col = mix(cGrass, cDirt, clamp(sp.r * 1.12, 0.0, 1.0));
+        col = mix(col, cPlaza, clamp(sp.b * 1.12, 0.0, 1.0));
+        col = mix(col, cFlag, clamp(sp.g * 1.16, 0.0, 1.0));
         float slopeTint = smoothstep(1.2, 4.5, vWPos.y);
         col = mix(col, vec3(0.36, 0.37, 0.33), slopeTint * 0.65);
-        diffuseColor.rgb *= col * micro;
+        diffuseColor.rgb *= col * macro * wear;
       `);
   };
 
@@ -331,42 +383,14 @@ function buildWaterPond() {
 }
 
 function isPavedOrWater(x, z) {
-  // Skip Martial Arena stone plaza
-  if (x > 2 && x < 33 && z > -16 && z < 12) return true;
-  // Skip Inner Courtyard stone & lotus pond
-  if (x > -28 && x < 10 && z > -42 && z < -10) return true;
-  // Skip Commercial Street & market strip
-  if (x > 10 && x < 54 && z > 12 && z < 38) return true;
-  // Skip Outer Courtyard dirt/flagstone paths
-  if (x > -28 && x < 14 && z > 6 && z < 28) return true;
-  // Skip connecting corridor from outer courtyard to inner archway
-  if (x > -5 && x < 8 && z > -14 && z < 16) return true;
+  // Keep grass out of the lotus pond and the densest building footprints.
+  if (x > -12 && x < 4 && z > -24 && z < -13) return true;
+  if (x > -29 && x < -22 && z > 18 && z < 27) return true;
   return false;
 }
 
 function buildInstancedGrass() {
-  const maxCount = 320;
-  const geo = new THREE.BoxGeometry(0.11, 0.36, 0.06);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x456b34, roughness: 0.92 });
-  const im = new THREE.InstancedMesh(geo, mat, maxCount);
-  const dummy = new THREE.Object3D();
-  let seed = 2026;
-  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-  let placed = 0;
-  for (let tries = 0; tries < 2400 && placed < maxCount; tries++) {
-    const gx = -44 + rand() * 102;
-    const gz = -44 + rand() * 88;
-    if (isPavedOrWater(gx, gz)) continue;
-    dummy.position.set(gx, getTerrainHeight(gx, gz) + 0.14, gz);
-    dummy.rotation.y = rand() * Math.PI * 2;
-    dummy.rotation.z = (rand() - 0.5) * 0.25;
-    dummy.scale.set(1, 0.65 + rand() * 0.75, 1);
-    dummy.updateMatrix();
-    im.setMatrixAt(placed++, dummy.matrix);
-  }
-  im.count = placed;
-  im.instanceMatrix.needsUpdate = true;
-  scene.add(im);
+  buildDenseGrass(scene, getTerrainHeight, isPavedOrWater);
 }
 
 const particles = [];
@@ -401,6 +425,11 @@ const occluderBuildings = [];
 const proximityLabels = [];
 const interactSpots = [];
 const mixers = [];
+const BUILDING_KINDS = new Set([
+  'loft_shabby', 'house_common', 'hall_inner_blue', 'pavilion_ningxiang_jade',
+  'pagoda_wanbao', 'shop_twostory', 'gatehouse_city', 'courtyard_wall',
+]);
+let loftInstance = null;
 
 function addProximityLabel(text, worldPos, radius = 11.5) {
   const el = document.createElement('div');
@@ -420,8 +449,16 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
   inst.position.set(pos[0], groundY, pos[2]);
   inst.rotation.y = THREE.MathUtils.degToRad(yawDeg);
   inst.scale.setScalar(scale);
+  if (BUILDING_KINDS.has(name)) {
+    applyPolishedBuildingMaterials(inst);
+    dressBuilding(inst, name);
+  }
+  if (name === 'loft_shabby') loftInstance = inst;
 
   const roofMats = [];
+  const roofMeshes = [];
+  const wallFadeMats = [];
+  const wallFadeMeshes = [];
   const occMats = [];
   inst.traverse((obj) => {
     if (!obj.isMesh) return;
@@ -435,6 +472,11 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
     if (fadeRoof && obj.name.includes('FadeRoof')) {
       obj.material = obj.material.clone();
       roofMats.push(obj.material);
+      roofMeshes.push(obj);
+    } else if (fadeRoof && /Walls|Windows|Timber|GoldTrim|Lanterns|PolishDressing/i.test(obj.name)) {
+      obj.material = obj.material.clone();
+      wallFadeMats.push(obj.material);
+      wallFadeMeshes.push(obj);
     } else if (isOccluder && !/Stone|Plinth|Base/i.test(obj.name)) {
       const em = obj.material && obj.material.emissive;
       const isGlowing = em && (em.r + em.g + em.b) > 0.08;
@@ -448,7 +490,13 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
   scene.add(inst);
   if (colRadius > 0) colliders.push({ x: pos[0], z: pos[2], r: colRadius });
   if (fadeRoof && roofMats.length) {
-    fadeRoofs.push({ cx: pos[0], cz: pos[2], hx: 3.7 * scale, hz: 3.0 * scale, mats: roofMats, alpha: 1 });
+    const shadowMeshes = [];
+    inst.traverse((obj) => { if (obj.isMesh) shadowMeshes.push(obj); });
+    fadeRoofs.push({
+      cx: pos[0], cz: pos[2], hx: 3.7 * scale, hz: 3.0 * scale,
+      mats: roofMats, meshes: roofMeshes, shadowMeshes, alpha: 1,
+      wallFadeMats, wallFadeMeshes, wallAlpha: 1,
+    });
   }
   if (isOccluder && occMats.length) {
     occluderBuildings.push({ cx: pos[0], cz: pos[2], r: 6.2 * scale, mats: occMats, alpha: 1 });
@@ -620,7 +668,7 @@ function populateWorld() {
     ['char_merchant', [32.0, null, 22.0], -22, '商贩', '「万宝阁今日收灵草，价格公道。」'],
     ['char_merchant', [43.5, null, 28.0], -55, '仓木大师', '「年轻人，眼光不错，可要看看老夫在万宝阁的藏品？」'],
   ].forEach(([model, pos, yaw, name, line]) => {
-    const n = spawnGLB(model, pos, yaw, 1.0, 0.55);
+    const n = spawnGLB(model, pos, yaw, 1.34, 0.55);
     const gltf = modelGltfs.get(model);
     if (n && gltf && gltf.animations && gltf.animations.length > 0) {
       const mx = new THREE.AnimationMixer(n);
@@ -781,14 +829,14 @@ document.querySelectorAll('.slot').forEach((btn) => {
 });
 
 const JUMPS = {
-  loft: [-25.8, 22.8],
+  loft: [-26.15, 22.35],
   outer: [-16.0, 13.5],
   arena: [17.5, 1.0],
   inner: [-7.0, -21.0],
   market: [33.5, 23.5],
 };
 function teleportPlayer(x, z, zoom = null) {
-  playerRoot.position.set(x, getTerrainHeight(x, z), z);
+  playerRoot.position.set(x, playerStandHeight(x, z), z);
   camLookTarget.copy(playerRoot.position);
   moveTarget = null;
   if (zoom !== null) {
@@ -928,7 +976,7 @@ function stepFrame(dt) {
     } else {
       moveTarget = null;
     }
-    const targetY = getTerrainHeight(playerRoot.position.x, playerRoot.position.z);
+    const targetY = playerStandHeight(playerRoot.position.x, playerRoot.position.z);
     playerRoot.position.y = THREE.MathUtils.lerp(playerRoot.position.y, targetY, 0.3);
     if (playerModel) {
       const targetRot = Math.atan2(vx, vz);
@@ -965,14 +1013,51 @@ function stepFrame(dt) {
   const pz = playerRoot.position.z;
   for (const fr of fadeRoofs) {
     const inside = Math.abs(px - fr.cx) < fr.hx && Math.abs(pz - fr.cz) < fr.hz;
-    const target = inside ? 0.10 : 1.0;
+    const target = inside ? 0.0 : 1.0;
     fr.alpha = THREE.MathUtils.lerp(fr.alpha, target, Math.min(1, dt * 9));
     const trans = fr.alpha < 0.98;
+    const hideShadow = fr.alpha < 0.72;
+    const hideRoof = fr.alpha < 0.28;
     for (const m of fr.mats) {
+      if (m.transparent !== trans) m.needsUpdate = true;
       m.transparent = trans;
       m.depthWrite = !trans;
       m.opacity = fr.alpha;
     }
+    if (fr.meshes) {
+      for (const mesh of fr.meshes) {
+        mesh.castShadow = !hideShadow;
+        mesh.visible = !hideRoof;
+      }
+    }
+    if (fr.shadowMeshes) {
+      for (const mesh of fr.shadowMeshes) {
+        if (mesh.name && mesh.name.includes('FadeRoof')) continue;
+        mesh.castShadow = !hideShadow;
+      }
+    }
+    if (fr.wallFadeMeshes) {
+      const camDirX = Math.sin(CAM_YAW);
+      const camDirZ = Math.cos(CAM_YAW);
+      fr.wallAlpha = THREE.MathUtils.lerp(fr.wallAlpha ?? 1, inside ? 0.10 : 1.0, Math.min(1, dt * 9));
+      for (const mesh of fr.wallFadeMeshes) {
+        mesh.getWorldPosition(projVec);
+        const side = (projVec.x - fr.cx) * camDirX + (projVec.z - fr.cz) * camDirZ;
+        const nearCam = side > -0.35;
+        const target = inside && nearCam ? fr.wallAlpha : 1.0;
+        const mat = mesh.material;
+        if (mat) {
+          const trans = target < 0.98;
+          if (mat.transparent !== trans) mat.needsUpdate = true;
+          mat.transparent = trans;
+          mat.depthWrite = !trans;
+          mat.opacity = target;
+        }
+        mesh.castShadow = target > 0.72;
+        mesh.visible = target > 0.14;
+      }
+    }
+    if (loftFillLight) loftFillLight.intensity = hideShadow ? 7.4 : 1.6;
   }
   for (const ob of occluderBuildings) {
     const behind = px < ob.cx + 2.4 && pz < ob.cz + 2.4 && Math.hypot(px - ob.cx, pz - ob.cz) < ob.r + 3.8;
@@ -980,6 +1065,7 @@ function stepFrame(dt) {
     ob.alpha = THREE.MathUtils.lerp(ob.alpha, target, Math.min(1, dt * 9));
     const trans = ob.alpha < 0.98;
     for (const m of ob.mats) {
+      if (m.transparent !== trans) m.needsUpdate = true;
       m.transparent = trans;
       m.depthWrite = !trans;
       m.opacity = ob.alpha;
@@ -1037,7 +1123,11 @@ function stepFrame(dt) {
     }
   }
 
-  renderer.render(scene, camera);
+  try {
+    renderer.render(scene, camera);
+  } catch (err) {
+    console.error('render failed', err);
+  }
 }
 
 let paused = false;
@@ -1066,6 +1156,20 @@ window.__V7_API__ = {
   setTime: (m) => { setTimeOfDay(m); stepFrame(0.016); },
   toggleModal: (id) => toggleModal(id),
   closeModals: () => MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden')),
+  debugCam: () => {
+    const gl = renderer.getContext();
+    const clear = renderer.getClearColor(new THREE.Color());
+    return {
+      cam: [camera.position.x, camera.position.y, camera.position.z],
+      look: [camLookTarget.x, camLookTarget.y, camLookTarget.z],
+      player: [playerRoot.position.x, playerRoot.position.y, playerRoot.position.z],
+      ortho: orthoHeight,
+      lost: gl.isContextLost(),
+      bg: scene.background ? scene.background.getHex() : null,
+      clear: clear.getHex(),
+      calls: renderer.info.render.calls,
+    };
+  },
   getStats: () => ({
     fps: fpsVal,
     calls: renderer.info.render.calls,
@@ -1106,10 +1210,33 @@ async function boot() {
   })));
 
   populateWorld();
+  dressLoftInterior(loftInstance);
+  if (loftInstance && fadeRoofs[0]) {
+    fadeRoofs[0].shadowMeshes = [];
+    fadeRoofs[0].wallFadeMats = fadeRoofs[0].wallFadeMats || [];
+    fadeRoofs[0].wallFadeMeshes = fadeRoofs[0].wallFadeMeshes || [];
+    loftInstance.traverse((obj) => {
+      if (!obj.isMesh) return;
+      fadeRoofs[0].shadowMeshes.push(obj);
+      if (/PolishDressing|Walls|Windows|Timber|GoldTrim|Lanterns/i.test(obj.name) || (obj.parent && obj.parent.name === 'PolishDressing')) {
+        if (!fadeRoofs[0].wallFadeMeshes.includes(obj)) {
+          obj.material = obj.material.clone();
+          fadeRoofs[0].wallFadeMats.push(obj.material);
+          fadeRoofs[0].wallFadeMeshes.push(obj);
+        }
+      }
+    });
+  }
+  loftFillLight = addLanternLight(new THREE.Vector3(-26.0, 3.05, 22.5), 0xffe8c8, 1.6, 14);
+  addLanternLight(new THREE.Vector3(-25.6, 2.8, 23.2), 0xffe2b8, 5.4, 12);
+  addLanternLight(new THREE.Vector3(-24.2, 2.4, 21.4), 0xffd0a0, 4.2, 10);
+  addLanternLight(new THREE.Vector3(-27.4, 2.5, 24.0), 0xffc890, 4.0, 10);
+  addLanternLight(new THREE.Vector3(-25.2, 1.8, 21.6), 0xfff0d0, 3.6, 9);
+  dressSlice({ scene, getTerrainHeight, colliders, addLanternLight, spawnGLB });
   const pGltf = modelGltfs.get('char_zhuowen');
   if (pGltf) {
     playerModel = SkeletonUtils.clone(pGltf.scene);
-    playerModel.scale.setScalar(1.04);
+    playerModel.scale.setScalar(1.36);
     playerModel.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     playerRoot.add(playerModel);
     if (pGltf.animations && pGltf.animations.length > 0) {
