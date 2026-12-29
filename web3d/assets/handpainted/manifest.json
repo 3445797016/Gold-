@@ -1,0 +1,739 @@
+{
+  "name": "神魂至尊 — 藤甲城卓家外院 hand-painted 2.5D sprite pack",
+  "version": 1,
+  "style_reference": "raw/concept_style_v2.jpg",
+  "layer": "game_design",
+  "description": "Decorative game-design assets; not assertions about novel canon.",
+  "conventions": {
+    "paths": "Relative to the directory containing manifest.json.",
+    "anchor": "Normalized [x,y] from top-left of the image. Sprites: ground foot point representing the center of the ground footprint. Ground: bottom-center; use suggested ground tiling instead.",
+    "footprint": "Suggested ground coverage in tiles: w along +x (down-right on screen), h along +y (down-left on screen).",
+    "isometric_tile": {
+      "width": 128,
+      "height": 64
+    },
+    "depth_sorting": "Ascending screen y of the anchored foot point."
+  },
+  "assets": [
+    {
+      "id": "building_dilapidated_loft",
+      "file": "buildings/building_dilapidated_loft.webp",
+      "category": "buildings",
+      "pixel_size": {
+        "width": 536,
+        "height": 640
+      },
+      "anchor": [
+        0.52,
+        0.85
+      ],
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "layer": "game_design",
+      "source": "raw/building_dilapidated_loft.jpg",
+      "source_crop_bbox": [
+        202,
+        96,
+        854,
+        875
+      ]
+    },
+    {
+      "id": "building_gate_wall",
+      "file": "buildings/building_gate_wall.webp",
+      "category": "buildings",
+      "pixel_size": {
+        "width": 640,
+        "height": 537
+      },
+      "anchor": [
+        0.51,
+        0.8
+      ],
+      "footprint": {
+        "w": 4,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/building_gate_wall.jpg",
+      "source_crop_bbox": [
+        194,
+        182,
+        858,
+        739
+      ]
+    },
+    {
+      "id": "building_main_hall_double_eave",
+      "file": "buildings/building_main_hall_double_eave.webp",
+      "category": "buildings",
+      "pixel_size": {
+        "width": 640,
+        "height": 561
+      },
+      "anchor": [
+        0.53,
+        0.78
+      ],
+      "footprint": {
+        "w": 5,
+        "h": 4
+      },
+      "layer": "game_design",
+      "source": "raw/building_main_hall_double_eave.jpg",
+      "source_crop_bbox": [
+        111,
+        108,
+        947,
+        841
+      ]
+    },
+    {
+      "id": "building_medium_porch",
+      "file": "buildings/building_medium_porch.webp",
+      "category": "buildings",
+      "pixel_size": {
+        "width": 640,
+        "height": 569
+      },
+      "anchor": [
+        0.53,
+        0.78
+      ],
+      "footprint": {
+        "w": 4,
+        "h": 3
+      },
+      "layer": "game_design",
+      "source": "raw/building_medium_porch.jpg",
+      "source_crop_bbox": [
+        130,
+        103,
+        928,
+        812
+      ]
+    },
+    {
+      "id": "building_moon_gate",
+      "file": "buildings/building_moon_gate.webp",
+      "category": "buildings",
+      "pixel_size": {
+        "width": 566,
+        "height": 640
+      },
+      "anchor": [
+        0.51,
+        0.79
+      ],
+      "footprint": {
+        "w": 3,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/building_moon_gate.jpg",
+      "source_crop_bbox": [
+        253,
+        146,
+        834,
+        803
+      ],
+      "notes": "Opening is transparent. Front runs along the +x axis, from upper left to lower right."
+    },
+    {
+      "id": "building_small_house",
+      "file": "buildings/building_small_house.webp",
+      "category": "buildings",
+      "pixel_size": {
+        "width": 640,
+        "height": 618
+      },
+      "anchor": [
+        0.52,
+        0.79
+      ],
+      "footprint": {
+        "w": 3,
+        "h": 3
+      },
+      "layer": "game_design",
+      "source": "raw/building_small_house.jpg",
+      "source_crop_bbox": [
+        198,
+        153,
+        857,
+        789
+      ]
+    },
+    {
+      "id": "building_wall_corner",
+      "file": "buildings/building_wall_corner.webp",
+      "category": "buildings",
+      "pixel_size": {
+        "width": 546,
+        "height": 474
+      },
+      "anchor": [
+        0.5,
+        0.8
+      ],
+      "footprint": {
+        "w": 2,
+        "h": 2
+      },
+      "layer": "game_design",
+      "source": "raw/building_wall_corner.jpg",
+      "source_crop_bbox": [
+        261,
+        279,
+        807,
+        753
+      ],
+      "notes": "Corner projects toward the viewer; useful as a foreground corner."
+    },
+    {
+      "id": "building_wall_straight",
+      "file": "buildings/building_wall_straight.webp",
+      "category": "buildings",
+      "pixel_size": {
+        "width": 640,
+        "height": 521
+      },
+      "anchor": [
+        0.5,
+        0.774
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 4
+      },
+      "layer": "game_design",
+      "source": "raw/building_wall_straight.jpg",
+      "source_crop_bbox": [
+        132,
+        147,
+        926,
+        793
+      ],
+      "notes": "Runs along the +y axis, from upper right to lower left."
+    },
+    {
+      "id": "prop_firewood_stack",
+      "file": "props/prop_firewood_stack.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 512,
+        "height": 484
+      },
+      "anchor": [
+        0.51,
+        0.87
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/prop_firewood_stack.jpg",
+      "source_crop_bbox": [
+        249,
+        219,
+        817,
+        756
+      ]
+    },
+    {
+      "id": "prop_incense_cauldron",
+      "file": "props/prop_incense_cauldron.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 320,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.91
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/prop_incense_cauldron.jpg",
+      "source_crop_bbox": [
+        319,
+        163,
+        722,
+        807
+      ],
+      "notes": "Viewed slightly more from the front than the buildings; usable. Retains faint incense smoke."
+    },
+    {
+      "id": "prop_lantern_post_pair",
+      "file": "props/prop_lantern_post_pair.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 268,
+        "height": 512
+      },
+      "anchor": [
+        0.525,
+        0.95
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/prop_lantern_post_pair.jpg",
+      "source_crop_bbox": [
+        320,
+        118,
+        705,
+        853
+      ]
+    },
+    {
+      "id": "prop_laundry_rack",
+      "file": "props/prop_laundry_rack.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 338,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.887
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 2
+      },
+      "layer": "game_design",
+      "source": "raw/prop_laundry_rack.jpg",
+      "source_crop_bbox": [
+        358,
+        212,
+        722,
+        764
+      ]
+    },
+    {
+      "id": "prop_lotus_pond",
+      "file": "props/prop_lotus_pond.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 512,
+        "height": 361
+      },
+      "anchor": [
+        0.5,
+        0.65
+      ],
+      "footprint": {
+        "w": 3,
+        "h": 2
+      },
+      "layer": "game_design",
+      "source": "raw/prop_lotus_pond.jpg",
+      "source_crop_bbox": [
+        247,
+        286,
+        837,
+        702
+      ]
+    },
+    {
+      "id": "prop_stone_lantern",
+      "file": "props/prop_stone_lantern.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 261,
+        "height": 512
+      },
+      "anchor": [
+        0.506,
+        0.95
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/prop_stone_lantern.jpg",
+      "source_crop_bbox": [
+        342,
+        133,
+        694,
+        823
+      ]
+    },
+    {
+      "id": "prop_stone_steps",
+      "file": "props/prop_stone_steps.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 501,
+        "height": 512
+      },
+      "anchor": [
+        0.51,
+        0.68
+      ],
+      "footprint": {
+        "w": 2,
+        "h": 2
+      },
+      "layer": "game_design",
+      "source": "raw/prop_stone_steps.jpg",
+      "source_crop_bbox": [
+        232,
+        175,
+        802,
+        758
+      ]
+    },
+    {
+      "id": "prop_vegetable_bed",
+      "file": "props/prop_vegetable_bed.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 512,
+        "height": 363
+      },
+      "anchor": [
+        0.5,
+        0.64
+      ],
+      "footprint": {
+        "w": 2,
+        "h": 2
+      },
+      "layer": "game_design",
+      "source": "raw/prop_vegetable_bed.jpg",
+      "source_crop_bbox": [
+        179,
+        237,
+        866,
+        724
+      ]
+    },
+    {
+      "id": "prop_weapon_rack",
+      "file": "props/prop_weapon_rack.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 280,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.91
+      ],
+      "footprint": {
+        "w": 2,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/prop_weapon_rack.jpg",
+      "source_crop_bbox": [
+        333,
+        116,
+        718,
+        821
+      ]
+    },
+    {
+      "id": "prop_well",
+      "file": "props/prop_well.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 298,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/prop_well.jpg",
+      "source_crop_bbox": [
+        363,
+        189,
+        683,
+        739
+      ]
+    },
+    {
+      "id": "prop_wine_jars",
+      "file": "props/prop_wine_jars.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 471,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.87
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/prop_wine_jars.jpg",
+      "source_crop_bbox": [
+        277,
+        221,
+        762,
+        748
+      ]
+    },
+    {
+      "id": "prop_wooden_bench",
+      "file": "props/prop_wooden_bench.webp",
+      "category": "props",
+      "pixel_size": {
+        "width": 512,
+        "height": 377
+      },
+      "anchor": [
+        0.5,
+        0.79
+      ],
+      "footprint": {
+        "w": 2,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/prop_wooden_bench.jpg",
+      "source_crop_bbox": [
+        235,
+        297,
+        827,
+        733
+      ]
+    },
+    {
+      "id": "veg_bamboo_cluster",
+      "file": "vegetation/veg_bamboo_cluster.webp",
+      "category": "vegetation",
+      "pixel_size": {
+        "width": 272,
+        "height": 512
+      },
+      "anchor": [
+        0.537,
+        0.97
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/veg_bamboo_cluster.jpg",
+      "source_crop_bbox": [
+        302,
+        87,
+        706,
+        847
+      ],
+      "notes": "Anchor is at the base of the stalks."
+    },
+    {
+      "id": "veg_grass_tuft",
+      "file": "vegetation/veg_grass_tuft.webp",
+      "category": "vegetation",
+      "pixel_size": {
+        "width": 425,
+        "height": 347
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": {
+        "w": 0.5,
+        "h": 0.5
+      },
+      "layer": "game_design",
+      "source": "raw/veg_grass_tuft.jpg",
+      "source_crop_bbox": [
+        308,
+        311,
+        733,
+        658
+      ]
+    },
+    {
+      "id": "veg_moss_rock",
+      "file": "vegetation/veg_moss_rock.webp",
+      "category": "vegetation",
+      "pixel_size": {
+        "width": 412,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/veg_moss_rock.jpg",
+      "source_crop_bbox": [
+        323,
+        223,
+        752,
+        756
+      ]
+    },
+    {
+      "id": "veg_peach_tree",
+      "file": "vegetation/veg_peach_tree.webp",
+      "category": "vegetation",
+      "pixel_size": {
+        "width": 512,
+        "height": 455
+      },
+      "anchor": [
+        0.502,
+        0.97
+      ],
+      "footprint": {
+        "w": 2,
+        "h": 2
+      },
+      "layer": "game_design",
+      "source": "raw/veg_peach_tree.jpg",
+      "source_crop_bbox": [
+        182,
+        155,
+        870,
+        766
+      ],
+      "notes": "Anchor is at the trunk base."
+    },
+    {
+      "id": "veg_pine_tree",
+      "file": "vegetation/veg_pine_tree.webp",
+      "category": "vegetation",
+      "pixel_size": {
+        "width": 512,
+        "height": 421
+      },
+      "anchor": [
+        0.512,
+        0.97
+      ],
+      "footprint": {
+        "w": 2,
+        "h": 2
+      },
+      "layer": "game_design",
+      "source": "raw/veg_pine_tree.jpg",
+      "source_crop_bbox": [
+        127,
+        156,
+        909,
+        799
+      ],
+      "notes": "Anchor is at the trunk base."
+    },
+    {
+      "id": "veg_shrub",
+      "file": "vegetation/veg_shrub.webp",
+      "category": "vegetation",
+      "pixel_size": {
+        "width": 512,
+        "height": 433
+      },
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "source": "raw/veg_shrub.jpg",
+      "source_crop_bbox": [
+        152,
+        177,
+        891,
+        802
+      ]
+    },
+    {
+      "id": "ground_flagstone",
+      "file": "ground/ground_flagstone.webp",
+      "category": "ground",
+      "pixel_size": {
+        "width": 512,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "footprint": {
+        "w": 4,
+        "h": 4
+      },
+      "layer": "game_design",
+      "source": "raw/ground_flagstone.jpg",
+      "tileable": true,
+      "projection": "top-down; project onto 2:1 isometric diamond grid"
+    },
+    {
+      "id": "ground_packed_dirt",
+      "file": "ground/ground_packed_dirt.webp",
+      "category": "ground",
+      "pixel_size": {
+        "width": 512,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "footprint": {
+        "w": 4,
+        "h": 4
+      },
+      "layer": "game_design",
+      "source": "raw/ground_packed_dirt.jpg",
+      "tileable": true,
+      "projection": "top-down; project onto 2:1 isometric diamond grid"
+    },
+    {
+      "id": "ground_grass",
+      "file": "ground/ground_grass.webp",
+      "category": "ground",
+      "pixel_size": {
+        "width": 512,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "footprint": {
+        "w": 4,
+        "h": 4
+      },
+      "layer": "game_design",
+      "source": "raw/ground_grass.jpg",
+      "tileable": true,
+      "projection": "top-down; project onto 2:1 isometric diamond grid"
+    }
+  ]
+}

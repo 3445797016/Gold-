@@ -668,7 +668,7 @@ function instanceMoss(scene, getTerrainHeight) {
 }
 
 export function dressSlice(ctx) {
-  const { scene, getTerrainHeight, colliders, addLanternLight, spawnGLB } = ctx;
+  const { scene, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode = 'classic', spawnSprite } = ctx;
   mats();
   const gy = (x, z) => getTerrainHeight(x, z);
 
@@ -711,6 +711,56 @@ export function dressSlice(ctx) {
     spawnGLB(name, pos, yaw, 0.98, name.includes('tree') || name.includes('bamboo') ? 0.7 : 0);
   });
 
+  if (artMode === 'handpainted' && spawnSprite) {
+    // Hand-painted 2.5D courtyard & town props (layer: game_design)
+    const sp = (id, x, z, worldWidth, flipX = false, depthBias = 0, shadowScale = 0.65) =>
+      spawnSprite({ id, x, y: gy(x, z), z, worldWidth, flipX, depthBias, shadowScale });
+
+    // Outer courtyard (卓家外院)
+    sp('prop_well', -9.6, 15.4, 2.8, false, 0, 0.68);
+    colliders.push({ x: -9.6, z: 15.4, r: 1.15 });
+    sp('prop_incense_cauldron', -14.2, 17.6, 2.1, false, 0, 0.62);
+    sp('prop_lotus_pond', -15.8, 12.6, 5.2, false, -0.7, 0.72);
+    sp('prop_vegetable_bed', -21.2, 10.6, 4.0, false, -0.5, 0.68);
+    sp('prop_vegetable_bed', -3.6, 23.2, 3.8, true, -0.5, 0.68);
+    sp('prop_laundry_rack', -20.6, 15.4, 2.6, false, 0, 0.58);
+    sp('prop_laundry_rack', -5.4, 26.8, 2.5, true, 0, 0.58);
+    sp('prop_firewood_stack', -16.8, 26.2, 2.2, false, 0, 0.66);
+    sp('prop_firewood_stack', -24.8, 16.8, 2.1, true, 0, 0.66);
+    sp('prop_wine_jars', -12.2, 26.4, 1.9, false, 0, 0.64);
+    sp('prop_wine_jars', -22.2, 20.6, 1.85, true, 0, 0.64);
+    sp('prop_wooden_bench', -12.2, 14.2, 2.5, false, 0, 0.62);
+    sp('prop_wooden_bench', -6.8, 12.6, 2.5, true, 0, 0.62);
+    sp('prop_lantern_post_pair', -18.2, 16.8, 1.95, false, 0, 0.50);
+    sp('prop_lantern_post_pair', -8.2, 12.2, 1.95, false, 0, 0.50);
+    sp('prop_lantern_post_pair', 8.8, 19.6, 2.05, false, 0, 0.50);
+    sp('prop_stone_steps', -9.8, 2.2, 3.0, false, -0.5, 0.65);
+
+    // Inner courtyard (卓家内院)
+    sp('prop_well', -26.8, -15.2, 2.8, false, 0, 0.68);
+    colliders.push({ x: -26.8, z: -15.2, r: 1.15 });
+    sp('prop_wooden_bench', -8.8, -16.4, 2.6, false, 0, 0.62);
+    sp('prop_wooden_bench', 1.6, -16.8, 2.6, true, 0, 0.62);
+    sp('prop_incense_cauldron', -1.5, -26.8, 2.5, false, 0, 0.64);
+    sp('prop_lantern_post_pair', -12.8, -24.2, 2.05, false, 0, 0.50);
+    sp('prop_lantern_post_pair', 2.2, -25.4, 2.05, false, 0, 0.50);
+    // main hall sprite already includes front stone steps
+    sp('prop_vegetable_bed', 6.2, -26.8, 3.8, false, -0.5, 0.68);
+    sp('prop_wine_jars', -18.6, -27.2, 1.9, false, 0, 0.64);
+
+    // Training ground (演武场)
+    sp('prop_weapon_rack', 11.4, -1.2, 2.4, false, 0, 0.58);
+    sp('prop_weapon_rack', 24.6, -5.4, 2.4, true, 0, 0.58);
+    sp('prop_weapon_rack', 14.8, 8.2, 2.4, false, 0, 0.58);
+    sp('prop_weapon_rack', 21.2, -9.2, 2.3, true, 0, 0.58);
+    sp('prop_wooden_bench', 10.6, 7.4, 2.6, false, 0, 0.62);
+    sp('prop_wooden_bench', 26.8, 1.2, 2.6, true, 0, 0.62);
+    sp('prop_lantern_post_pair', 14.0, 4.6, 2.0, false, 0, 0.50);
+    sp('prop_lantern_post_pair', 22.8, 4.0, 2.0, false, 0, 0.50);
+    place(scene, makeSandRing(), 14.2, gy(14.2, 1.4), 1.4, 0);
+    place(scene, makeSandRing(), 21.6, gy(21.6, -2.8), -2.8, 20);
+    place(scene, makeSandRing(), 16.4, gy(16.4, -6.2), -6.2, -12);
+  } else {
   place(scene, makeWell(), -9.6, gy(-9.6, 15.4), 15.4, 12);
   colliders.push({ x: -9.6, z: 15.4, r: 1.15 });
   place(scene, makeBench(), -14.8, gy(-14.8, 16.2), 16.2, 70);
@@ -864,6 +914,8 @@ export function dressSlice(ctx) {
   place(scene, makeLaundry(), 36.8, gy(36.8, 31.6), 31.6, 160);
   place(scene, makeCrateStack(), 22.8, gy(22.8, 20.6), 20.6, 10);
   place(scene, makeCrateStack(), 43.6, gy(43.6, 27.8), 27.8, -24);
+  }
+
   place(scene, makeBannerPole(), 25.2, gy(25.2, 24.2), 24.2, -16);
   place(scene, makeBannerPole(), 39.8, gy(39.8, 24.8), 24.8, 12);
   place(scene, makeShopGoods(), 31.6, gy(31.6, 18.4), 18.4, -14);
