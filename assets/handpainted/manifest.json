@@ -1082,6 +1082,206 @@
       "layer": "game_design",
       "note": "落英桃花与石缝贴花",
       "bytes": 82476
+    },
+    {
+      "id": "char_zhuowen_se",
+      "category": "characters",
+      "file": "characters/char_zhuowen_se.webp",
+      "pixel_size": {
+        "width": 157,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "卓文（原著第1章姓名/外院弟子身份已核实，服饰造型为 game_design）· 前侧 3/4 (SE/SW)",
+      "bytes": 21558
+    },
+    {
+      "id": "char_zhuowen_ne",
+      "category": "characters",
+      "file": "characters/char_zhuowen_ne.webp",
+      "pixel_size": {
+        "width": 162,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "卓文 · 背侧 3/4 (NE/NW)",
+      "bytes": 20364
+    },
+    {
+      "id": "char_chuner_se",
+      "category": "characters",
+      "file": "characters/char_chuner_se.webp",
+      "pixel_size": {
+        "width": 151,
+        "height": 511
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "春儿（原著第1章姓名/丫鬟身份已核实，服饰造型为 game_design）· 前侧 3/4 (SE/SW)",
+      "bytes": 23968
+    },
+    {
+      "id": "char_chuner_ne",
+      "category": "characters",
+      "file": "characters/char_chuner_ne.webp",
+      "pixel_size": {
+        "width": 145,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "春儿 · 背侧 3/4 (NE/NW)",
+      "bytes": 23062
+    },
+    {
+      "id": "char_heiyuwei_se",
+      "category": "characters",
+      "file": "characters/char_heiyuwei_se.webp",
+      "pixel_size": {
+        "width": 196,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "黑雨卫亲卫（原著卓鼎天亲卫设定已核实，铠甲造型与站位为 game_design）· 前侧 3/4 (SE/SW)",
+      "bytes": 27018
+    },
+    {
+      "id": "char_heiyuwei_ne",
+      "category": "characters",
+      "file": "characters/char_heiyuwei_ne.webp",
+      "pixel_size": {
+        "width": 217,
+        "height": 511
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "黑雨卫亲卫 · 背侧 3/4 (NE/NW)",
+      "bytes": 27202
+    },
+    {
+      "id": "char_elder_se",
+      "category": "characters",
+      "file": "characters/char_elder_se.webp",
+      "pixel_size": {
+        "width": 169,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "卓家执事/管事（通用宗族执事造型）· 前侧 3/4 (SE/SW)",
+      "bytes": 25946
+    },
+    {
+      "id": "char_elder_ne",
+      "category": "characters",
+      "file": "characters/char_elder_ne.webp",
+      "pixel_size": {
+        "width": 171,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "卓家执事/管事 · 背侧 3/4 (NE/NW)",
+      "bytes": 22426
+    },
+    {
+      "id": "char_merchant_se",
+      "category": "characters",
+      "file": "characters/char_merchant_se.webp",
+      "pixel_size": {
+        "width": 169,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "藤甲城商贩/摊主（通用坊市平民造型）· 前侧 3/4 (SE/SW)",
+      "bytes": 28614
+    },
+    {
+      "id": "char_merchant_ne",
+      "category": "characters",
+      "file": "characters/char_merchant_ne.webp",
+      "pixel_size": {
+        "width": 178,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "藤甲城商贩/摊主 · 背侧 3/4 (NE/NW)",
+      "bytes": 28788
     }
   ]
 }

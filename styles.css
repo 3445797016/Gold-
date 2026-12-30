@@ -410,3 +410,286 @@ html, body {
 }
 
 .hidden { display: none !important; }
+
+/* === V8.2 Illustrated Town Overview & Ink-Wash Macro Map === */
+.map-modal-card {
+  width: min(1040px, 95vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 14px;
+  background: linear-gradient(160deg, rgba(24, 21, 16, 0.97), rgba(16, 18, 16, 0.97));
+  border: 1px solid rgba(218, 184, 118, 0.58);
+}
+.map-modal-head {
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.map-head-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.map-tabs {
+  display: flex;
+  gap: 8px;
+}
+.map-tab-btn {
+  background: rgba(255, 240, 200, 0.06);
+  color: #cfc4ac;
+  border: 1px solid rgba(212, 176, 106, 0.35);
+  border-radius: 6px;
+  padding: 6px 13px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.map-tab-btn:hover { background: rgba(218, 184, 118, 0.16); color: #fff2cc; }
+.map-tab-btn.active {
+  background: linear-gradient(135deg, rgba(212, 170, 90, 0.32), rgba(74, 168, 148, 0.24));
+  color: #fff5d6;
+  border-color: #e6c173;
+  box-shadow: 0 0 12px rgba(230, 193, 115, 0.2);
+}
+.map-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  min-height: 0;
+  flex: 1;
+}
+.map-pane.hidden { display: none; }
+.map-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #dfd3b8;
+}
+.map-filter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.map-filter-wrap select {
+  background: #1d1a14;
+  color: #f4e4bd;
+  border: 1px solid rgba(212, 176, 106, 0.48);
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.map-zoom-controls {
+  display: flex;
+  gap: 6px;
+}
+.map-zoom-controls button {
+  background: #231f18;
+  color: #f0dfb6;
+  border: 1px solid rgba(212, 176, 106, 0.45);
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.map-zoom-controls button:hover { background: rgba(218, 184, 118, 0.2); }
+.town-map-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 280px;
+  max-height: 62vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #171410;
+  border: 1px solid rgba(218, 184, 118, 0.45);
+  border-radius: 8px;
+  overflow: hidden;
+}
+#town-map-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  touch-action: none;
+}
+.town-map-tooltip {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  max-width: 310px;
+  background: rgba(18, 16, 12, 0.92);
+  border: 1px solid rgba(230, 193, 115, 0.65);
+  border-radius: 7px;
+  padding: 8px 11px;
+  color: #f4e6c4;
+  font-size: 12px;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+.town-map-tooltip.hidden { display: none; }
+.tt-desc { color: #cfc3a6; margin-top: 4px; line-height: 1.45; }
+.tt-hint { color: #7cead2; margin-top: 4px; font-size: 11px; }
+.tt-badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.tt-badge.canon { background: rgba(74, 196, 166, 0.2); color: #8af2d8; border: 1px solid rgba(102, 224, 192, 0.55); }
+.tt-badge.design { background: rgba(212, 166, 98, 0.16); color: #e2c48c; border: 1px dashed rgba(212, 176, 106, 0.55); }
+.tt-badge.unver { background: rgba(155, 148, 138, 0.18); color: #c4bcb0; border: 1px dashed rgba(176, 168, 154, 0.55); }
+.tt-badge.npc { background: rgba(102, 212, 232, 0.2); color: #9de8f5; border: 1px solid rgba(102, 212, 232, 0.45); }
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  font-size: 11px;
+  color: #cbbda0;
+  align-items: center;
+}
+.map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.lg-dot.canon { background: #1e1a12; border: 2px solid #e8c474; }
+.lg-dot.design { background: #1e1e1c; border: 1.5px dashed #cbb282; }
+.lg-dot.player { background: #fff5cc; border: 1.5px solid #6b3e12; }
+.lg-dot.npc { background: #7ae8c8; }
+.lg-tip { margin-left: auto; color: #9fb0a4; }
+
+/* Macro Ink-Wash Scroll Map */
+.macro-scroll-wrap {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(218, 184, 118, 0.5);
+  background:
+    linear-gradient(180deg, rgba(22, 19, 14, 0.72), rgba(18, 17, 14, 0.84)),
+    url('./assets/handpainted/ui/ui_macro_scroll_bg.webp') center/cover no-repeat;
+}
+.macro-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.macro-crumb {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: rgba(24, 21, 16, 0.86);
+  color: #e4d6b8;
+  border: 1.5px solid rgba(218, 184, 118, 0.48);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.macro-crumb.unver {
+  border-style: dashed;
+  border-color: rgba(168, 160, 146, 0.55);
+  color: #bfb8aa;
+}
+.macro-crumb.active {
+  background: linear-gradient(140deg, rgba(216, 176, 98, 0.34), rgba(54, 142, 128, 0.28));
+  border-color: #f3d082;
+  color: #fff5d6;
+}
+.crumb-step { font-size: 10px; color: #c8b282; }
+.crumb-title { font-size: 12.5px; font-weight: 700; }
+.crumb-tag { font-size: 10px; opacity: 0.82; }
+.crumb-arrow { color: rgba(224, 192, 126, 0.65); font-size: 15px; flex: 0 0 auto; }
+.macro-stage-canvas {
+  background: rgba(18, 16, 12, 0.56);
+  border: 1px solid rgba(218, 184, 118, 0.32);
+  border-radius: 8px;
+  padding: 14px;
+}
+.macro-stage-head h3 { margin: 0 0 4px; font-size: 15px; color: #f6e2b3; }
+.macro-stage-head p { margin: 0 0 12px; font-size: 12px; color: #c8bda4; }
+.ink-node-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ink-node {
+  min-width: 150px;
+  flex: 1 1 165px;
+  max-width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(26, 22, 16, 0.86);
+  color: #f0e2be;
+  border: 1.5px solid rgba(218, 184, 118, 0.58);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.ink-node:hover { transform: translateY(-2px); border-color: #f5d68a; }
+.ink-node.selected { box-shadow: 0 0 0 2px rgba(245, 214, 138, 0.55); }
+.ink-node.playable {
+  background: linear-gradient(145deg, rgba(46, 126, 108, 0.42), rgba(28, 24, 16, 0.92));
+  border-color: #6cead0;
+}
+.ink-node.unverified {
+  background: rgba(26, 25, 24, 0.72);
+  border: 1.5px dashed rgba(164, 158, 148, 0.58);
+  color: #bfb8ab;
+}
+.ink-node-head { display: flex; justify-content: space-between; align-items: center; font-size: 10px; }
+.ink-node-head em { font-style: normal; color: #d8be84; font-weight: 700; }
+.ink-tag { opacity: 0.85; }
+.ink-node-name { font-size: 14px; font-weight: 700; }
+.macro-node-detail {
+  background: rgba(20, 18, 14, 0.92);
+  border: 1px solid rgba(218, 184, 118, 0.42);
+  border-radius: 7px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #dfd3b8;
+}
+.md-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; color: #f6e4ba; }
+.md-ref { font-size: 11px; color: #9fc4b6; margin-left: auto; }
+.md-body { color: #c9bea6; line-height: 1.5; }
+.md-jump-btn {
+  margin-top: 8px;
+  background: rgba(74, 186, 158, 0.25);
+  color: #aaf5e2;
+  border: 1px solid #66dec2;
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Mobile / 390px narrow viewport responsiveness */
+@media (max-width: 520px) {
+  .char-card { padding: 6px 8px; max-width: 210px; }
+  .portrait-ring { width: 40px; height: 40px; }
+  .minimap-wrap { transform: scale(0.84); transform-origin: top right; }
+  .quest-card-right { display: none; }
+  .hotbar { gap: 3px; padding: 5px 6px; max-width: 96vw; overflow-x: auto; }
+  .slot { min-width: 34px; padding: 4px 5px; font-size: 10px; }
+  .controls-hint { display: none; }
+  .map-modal-card { width: 97vw; padding: 10px 10px 10px; }
+  .map-head-left { gap: 8px; }
+  .map-tab-btn { padding: 5px 9px; font-size: 11.5px; }
+  .lg-tip { display: none; }
+}

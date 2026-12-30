@@ -1,4 +1,11 @@
 import * as THREE from 'three';
+import {
+  spawnHandpaintedCharacter,
+  updateHandpaintedCharacters,
+  setHandpaintedCharTimeOfDay,
+  getHandpaintedCharStats,
+} from './handpainted_characters.js';
+import { initMapOverview } from './map_overview.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import * as SkeletonUtils from './utils/SkeletonUtils.js';
 import {
@@ -867,27 +874,40 @@ function populateWorld() {
     [[10, null, -6.5], 0.95, 15], [[-29, null, 14], 1.1, 60],
   ].forEach(([p, s, r]) => spawnGLB('rock_taihu', p, r, s, 1.1));
 
-  // === 7. Rigged & Animated NPCs ===
-  [
+  // === 7. NPCs (Hand-painted 2.5D sprites in default mode; GLB in ?art=classic) ===
+  const npcList = [
     ['char_chuner', [-22.8, null, 26.8], 145, '春儿', '「三少爷，粥还热着，您刚醒快趁热喝些。」'],
     ['char_elder', [14.5, null, -0.6], 40, '演武执事', '「觉魂仪式将启，依次上前触碰觉魂碑！」'],
     ['char_elder', [-11.0, null, 14.0], -25, '卓家管事', '「内院重地，非核心弟子不可擅闯。」'],
+    ['char_heiyuwei', [-4.6, null, -26.8], 25, '黑雨卫护卫', '「卧龙阁乃家主重地，闲人止步。」'],
+    ['char_heiyuwei', [21.8, null, -5.8], -35, '黑雨卫巡卫', '「奉家主之命护卫演武场秩序。」'],
     ['char_merchant', [23.2, null, 24.2], 18, '摊主', '「上好元晶碎石与伤药，刚从城郊带回！」'],
     ['char_merchant', [32.0, null, 22.0], -22, '商贩', '「万宝阁今日收灵草，价格公道。」'],
     ['char_merchant', [43.5, null, 28.0], -55, '仓木大师', '「年轻人，眼光不错，可要看看老夫在万宝阁的藏品？」'],
-  ].forEach(([model, pos, yaw, name, line]) => {
-    const n = spawnGLB(model, pos, yaw, 1.34, 0.55);
-    const gltf = modelGltfs.get(model);
-    if (n && gltf && gltf.animations && gltf.animations.length > 0) {
-      const mx = new THREE.AnimationMixer(n);
-      const idleClip = gltf.animations.find((c) => c.name === 'Idle') || gltf.animations[0];
-      const act = mx.clipAction(idleClip);
-      act.time = Math.random() * 1.5;
-      act.play();
-      mixers.push(mx);
-    }
+  ];
+  window.__V82_NPCS__ = [];
+  npcList.forEach(([model, pos, yaw, name, line]) => {
     const gy = getTerrainHeight(pos[0], pos[2]);
-    addProximityLabel(name, [pos[0], gy + 2.35, pos[2]], 8.5);
+    window.__V82_NPCS__.push({ type: model, x: pos[0], z: pos[2], name });
+    if (IS_HANDPAINTED) {
+      spawnHandpaintedCharacter(scene, camera, {
+        type: model, x: pos[0], y: gy, z: pos[2], yawDeg: yaw, name, isPlayer: false,
+      });
+      colliders.push({ x: pos[0], z: pos[2], r: 0.55 });
+    } else {
+      const glbName = model === 'char_heiyuwei' ? 'char_elder' : model;
+      const n = spawnGLB(glbName, pos, yaw, 1.34, 0.55);
+      const gltf = modelGltfs.get(glbName);
+      if (n && gltf && gltf.animations && gltf.animations.length > 0) {
+        const mx = new THREE.AnimationMixer(n);
+        const idleClip = gltf.animations.find((c) => c.name === 'Idle') || gltf.animations[0];
+        const act = mx.clipAction(idleClip);
+        act.time = Math.random() * 1.5;
+        act.play();
+        mixers.push(mx);
+      }
+    }
+    addProximityLabel(name, [pos[0], gy + 2.55, pos[2]], 9.5);
     interactSpots.push({
       id: name, pos: new THREE.Vector3(pos[0], gy, pos[2]), radius: 3.1,
       label: `[E] 对话：${name}`, message: `${name}：${line}`,
@@ -957,11 +977,18 @@ function isBlocked(x, z) {
 
 // Modal toggles (M / B / C / J / ESC)
 const MODAL_IDS = ['modal-world', 'modal-bag', 'modal-char', 'modal-quest', 'modal-settings'];
+let mapOverview = null;
 function toggleModal(id) {
   const el = document.getElementById(id);
   const wasHidden = el.classList.contains('hidden');
   MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden'));
-  if (wasHidden) el.classList.remove('hidden');
+  if (wasHidden) {
+    el.classList.remove('hidden');
+    if (id === 'modal-world' && mapOverview) {
+      const active = document.querySelector('.map-tab-btn.active');
+      mapOverview.switchTab(active && active.dataset.mapTab ? active.dataset.mapTab : 'town');
+    }
+  }
 }
 
 document.querySelectorAll('[data-close]').forEach((btn) => {
@@ -1059,62 +1086,28 @@ document.querySelectorAll('.dev-jumps button').forEach((btn) => {
   });
 });
 
-// Load Macro World Hierarchy JSON
-fetch('./assets/world_hierarchy.json')
-  .then((r) => r.json())
-  .then((data) => {
-    worldTreeEl.innerHTML = (data.nodes || []).map((n) => {
-      const playable = n.status === 'playable';
-      return `<div class="w-node ${playable ? 'playable' : ''}">
-        <div class="w-top"><span>${n.level}</span><span class="w-badge">${playable ? '已解锁探索' : '未解锁'}</span></div>
-        <div class="w-name">${n.name}</div>
-        <div class="w-note">${n.note || ''}</div>
-      </div>`;
-    }).join('');
-  })
-  .catch(() => {});
+// V8.2 Illustrated Town Overview, Ink-Wash Macro World Map & Painted Minimap
+mapOverview = initMapOverview({
+  minimapCanvas,
+  getPlayerState: () => ({
+    x: playerRoot.position.x,
+    z: playerRoot.position.z,
+    dirX: playerRoot.userData.dirX ?? 0.6,
+    dirZ: playerRoot.userData.dirZ ?? 0.8,
+  }),
+  getNpcs: () => window.__V82_NPCS__ || [],
+  teleportPlayer: (x, z) => teleportPlayer(x, z),
+  closeModals: () => MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden')),
+  openWorldModal: (tab = 'town') => {
+    MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden'));
+    document.getElementById('modal-world').classList.remove('hidden');
+    mapOverview.switchTab(tab);
+  },
+  showToast,
+});
 
-// Minimap
-const MINIMAP_MARKS = [
-  [-26, 22.5, '#d4af6a', 4.5], [17.5, -3.5, '#3ef2dc', 5.0],
-  [-16, -29, '#52c4a0', 5.5], [-4, -18.5, '#38a6c4', 7.0],
-  [47.5, 25.5, '#ebb23e', 5.5], [12.5, 18.5, '#d16247', 4.0],
-];
 function drawMinimap() {
-  const w = minimapCanvas.width;
-  const h = minimapCanvas.height;
-  const cx = w * 0.5;
-  const cy = h * 0.5;
-  const rad = w * 0.48;
-  minimapCtx.clearRect(0, 0, w, h);
-  minimapCtx.fillStyle = '#121a18';
-  minimapCtx.beginPath();
-  minimapCtx.arc(cx, cy, rad, 0, Math.PI * 2);
-  minimapCtx.fill();
-  const px = playerRoot.position.x;
-  const pz = playerRoot.position.z;
-  for (const [mx, mz, col, r] of MINIMAP_MARKS) {
-    const dx = (mx - px) * 1.65;
-    const dz = (mz - pz) * 1.65;
-    if (Math.hypot(dx, dz) < rad - 7) {
-      minimapCtx.fillStyle = col;
-      minimapCtx.beginPath();
-      minimapCtx.arc(cx + dx, cy + dz, r, 0, Math.PI * 2);
-      minimapCtx.fill();
-    }
-  }
-  minimapCtx.fillStyle = '#f26a52';
-  minimapCtx.beginPath();
-  minimapCtx.arc(cx, cy - rad + 5, 3, 0, Math.PI * 2);
-  minimapCtx.fill();
-  minimapCtx.fillStyle = '#fff5d6';
-  minimapCtx.beginPath();
-  minimapCtx.arc(cx, cy, 4.5, 0, Math.PI * 2);
-  minimapCtx.fill();
-  minimapCtx.fillStyle = '#2d8ee8';
-  minimapCtx.beginPath();
-  minimapCtx.arc(cx, cy, 2.5, 0, Math.PI * 2);
-  minimapCtx.fill();
+  mapOverview.drawMinimap();
 }
 
 // ---------------------------------------------------------------------------
@@ -1132,6 +1125,34 @@ function stepFrame(dt) {
   if (waterUniforms) waterUniforms.uTime.value = elapsed;
   for (const mx of mixers) mx.update(dt);
   if (playerMixer) playerMixer.update(dt);
+  if (IS_HANDPAINTED) {
+    const pxNow = playerRoot.position.x;
+    const pzNow = playerRoot.position.z;
+    const ddx = pxNow - (playerRoot.userData.prevX ?? pxNow);
+    const ddz = pzNow - (playerRoot.userData.prevZ ?? pzNow);
+    playerRoot.userData.prevX = pxNow;
+    playerRoot.userData.prevZ = pzNow;
+    const distMoved = Math.hypot(ddx, ddz);
+    const isMov = distMoved > 0.002 && distMoved < 3.0;
+    if (isMov) {
+      playerRoot.userData.dirX = ddx / distMoved;
+      playerRoot.userData.dirZ = ddz / distMoved;
+    }
+    updateHandpaintedCharacters(
+      camera,
+      dt,
+      {
+        x: pxNow,
+        y: playerRoot.position.y,
+        z: pzNow,
+        dirX: playerRoot.userData.dirX ?? 0.6,
+        dirZ: playerRoot.userData.dirZ ?? 0.8,
+        isMoving: isMov,
+        isInteracting: interactAnimTimer > 0,
+      },
+      activeInteract ? activeInteract.id : null,
+    );
+  }
 
   let ix = 0;
   let iz = 0;
@@ -1354,6 +1375,7 @@ function stepFrame(dt) {
 }
 
 let paused = false;
+let captureLock = false;
 function animate() {
   if (!paused) {
     requestAnimationFrame(animate);
@@ -1379,6 +1401,17 @@ window.__V7_API__ = {
   setTime: (m) => { setTimeOfDay(m); stepFrame(0.016); },
   triggerStele: () => { const r = window.__TRIGGER_STELE__ ? window.__TRIGGER_STELE__() : null; stepFrame(0.016); return r; },
   toggleModal: (id) => toggleModal(id),
+  setMapTab: (tab) => { if (mapOverview) mapOverview.switchTab(tab); },
+  setCaptureOrtho: (x, z, oh) => {
+    captureLock = true;
+    camLookTarget.set(x, 0, z);
+    orthoHeight = oh;
+    updateCameraProjection();
+    camera.position.copy(camLookTarget).add(camOffset);
+    camera.lookAt(camLookTarget);
+    camera.updateMatrixWorld(true);
+    stepFrame(0.016);
+  },
   closeModals: () => MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden')),
   debugCam: () => {
     const gl = renderer.getContext();
@@ -1405,7 +1438,7 @@ window.__V7_API__ = {
     pos: [Number(playerRoot.position.x.toFixed(2)), Number(playerRoot.position.y.toFixed(2)), Number(playerRoot.position.z.toFixed(2))],
     zone: getZoneName(playerRoot.position),
     artMode: ART_MODE,
-    handpainted: IS_HANDPAINTED ? getHandpaintedStats() : null,
+    handpainted: IS_HANDPAINTED ? { ...getHandpaintedStats(), ...getHandpaintedCharStats() } : null,
   }),
 };
 
@@ -1465,18 +1498,30 @@ async function boot() {
   addLanternLight(new THREE.Vector3(-27.4, 2.5, 24.0), 0xffc890, 4.0, 10);
   addLanternLight(new THREE.Vector3(-25.2, 1.8, 21.6), 0xfff0d0, 3.6, 9);
   dressSlice({ scene, camera, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode: ART_MODE, spawnSprite: (opts) => spawnHandpaintedSprite(scene, camera, opts), spawnDecal: (opts) => spawnGroundDecal(scene, opts) });
-  const pGltf = modelGltfs.get('char_zhuowen');
-  if (pGltf) {
-    playerModel = SkeletonUtils.clone(pGltf.scene);
-    playerModel.scale.setScalar(1.36);
-    playerModel.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    playerRoot.add(playerModel);
-    if (pGltf.animations && pGltf.animations.length > 0) {
-      playerMixer = new THREE.AnimationMixer(playerModel);
-      for (const clip of pGltf.animations) {
-        playerActions[clip.name] = playerMixer.clipAction(clip);
+  if (IS_HANDPAINTED) {
+    spawnHandpaintedCharacter(scene, camera, {
+      type: 'char_zhuowen',
+      x: playerRoot.position.x,
+      y: playerRoot.position.y,
+      z: playerRoot.position.z,
+      yawDeg: 35,
+      name: '卓文',
+      isPlayer: true,
+    });
+  } else {
+    const pGltf = modelGltfs.get('char_zhuowen');
+    if (pGltf) {
+      playerModel = SkeletonUtils.clone(pGltf.scene);
+      playerModel.scale.setScalar(1.36);
+      playerModel.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      playerRoot.add(playerModel);
+      if (pGltf.animations && pGltf.animations.length > 0) {
+        playerMixer = new THREE.AnimationMixer(playerModel);
+        for (const clip of pGltf.animations) {
+          playerActions[clip.name] = playerMixer.clipAction(clip);
+        }
+        playPlayerAnim('Idle');
       }
-      playPlayerAnim('Idle');
     }
   }
 

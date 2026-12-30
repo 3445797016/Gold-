@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《神魂至尊》V7.0 · 2.5D 东方玄幻开放世界 3D RPG</title>
+  <title>《神魂至尊》V8.2 · 2.5D 仙侠手绘交互地图</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316181c' stroke='%23d4b06a' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36' fill='%23f2d99c' font-family='serif'%3E%E9%AD%82%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="importmap">
@@ -22,8 +22,8 @@
   <div id="loading-veil">
     <div class="loading-box">
       <div class="loading-seal">魂</div>
-      <h1>神魂至尊 · 卓家与藤甲城街区（V7.0）</h1>
-      <p id="loading-status">正在加载 3D 古建、骨骼角色与 PBR 地形 (0 / 30)...</p>
+      <h1>神魂至尊 · 卓家与藤甲城（V8.2 手绘版）</h1>
+      <p id="loading-status">正在加载 2.5D 仙侠手绘古建、角色与舆图...</p>
       <div class="loading-bar"><div id="loading-fill"></div></div>
     </div>
   </div>
@@ -82,17 +82,58 @@
     <div class="controls-hint">WASD/点击移动 · 滚轮缩放 · E 交互 · N 昼夜 · ESC 设置</div>
   </div>
 
-  <!-- [M] Macro World Map Modal -->
-  <div id="modal-world" class="modal hidden" role="dialog" aria-modal="true" aria-label="宏观舆图">
-    <div class="modal-card">
-      <header class="modal-head">
-        <div>
-          <h2>天铠大陆 · 宏观舆图（L0–L4 五级世界层级）</h2>
-          <p>与 3D 探索场景共享世界 ID 与状态；未解锁区域禁止任意传送</p>
+  <!-- [M] Illustrated Town & Macro World Map Modal -->
+  <div id="modal-world" class="modal hidden" role="dialog" aria-modal="true" aria-label="藤甲城与宏观舆图">
+    <div class="modal-card map-modal-card">
+      <header class="modal-head map-modal-head">
+        <div class="map-head-left">
+          <h2>神魂至尊 · 仙侠舆图</h2>
+          <div class="map-tabs" role="tablist">
+            <button type="button" class="map-tab-btn active" data-map-tab="town">藤甲城手绘舆图</button>
+            <button type="button" class="map-tab-btn" data-map-tab="macro">宏观世界层级（天铠→三界）</button>
+          </div>
         </div>
         <button data-close="modal-world" type="button" class="close-btn">关闭 [M]</button>
       </header>
-      <div id="world-tree" class="world-tree"></div>
+
+      <!-- Tab 1: Illustrated Town Overview Map -->
+      <div id="map-pane-town" class="map-pane">
+        <div class="map-toolbar">
+          <label class="map-filter-wrap">
+            <span>地标筛选：</span>
+            <select id="map-layer-filter">
+              <option value="all">全部地标（原著 + game_design）</option>
+              <option value="canon">仅原著已核实（canon）</option>
+              <option value="game_design">仅游戏设计（game_design）</option>
+            </select>
+          </label>
+          <div class="map-zoom-controls">
+            <button id="map-zoom-out" type="button" title="缩小">－</button>
+            <button id="map-zoom-reset" type="button" title="重置视角">重置</button>
+            <button id="map-zoom-in" type="button" title="放大">＋</button>
+          </div>
+        </div>
+        <div class="town-map-stage">
+          <canvas id="town-map-canvas" width="960" height="720"></canvas>
+          <div id="town-map-tooltip" class="town-map-tooltip hidden"></div>
+        </div>
+        <div class="map-legend">
+          <span><i class="lg-dot canon"></i>原著已核实地标（实线金印）</span>
+          <span><i class="lg-dot design"></i>game_design 地标（虚线铜印）</span>
+          <span><i class="lg-dot player"></i>卓文位置与朝向</span>
+          <span><i class="lg-dot npc"></i>NPC 人物</span>
+          <span class="lg-tip">点击任意地标或空地可快速传送 · 滚轮缩放 · 拖拽平移</span>
+        </div>
+      </div>
+
+      <!-- Tab 2: Macro World Hierarchy (Ink-wash Breadcrumb & Progression Map) -->
+      <div id="map-pane-macro" class="map-pane hidden">
+        <div id="macro-scroll-wrap" class="macro-scroll-wrap"></div>
+        <div id="macro-node-detail" class="macro-node-detail">
+          <div class="md-head"><strong>宏观世界观说明</strong> <span class="tt-badge canon">实线 = 原著已核实</span> <span class="tt-badge unver">虚线 = 大纲待核实（非 canon）</span></div>
+          <div class="md-body">点击上方五重世界层级或任意水墨节点，查看出处章节与核实状态；当前仅开放【起源层 · 藤甲城卓家】实景探索。</div>
+        </div>
+      </div>
     </div>
   </div>
 
