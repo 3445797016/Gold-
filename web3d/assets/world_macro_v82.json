@@ -1,0 +1,346 @@
+{
+  "schema_version": "world-macro-v8.2",
+  "note": "已核实节点来自原著正文/仓库 canon；待核实节点来自大纲或候选列表，不作为 canon 展示。",
+  "stages": [
+    {
+      "id": "stage_origin",
+      "title": "起源层 · 天铠大陆",
+      "subtitle": "开篇至东土历练（当前可探索：藤甲城）",
+      "verified": true,
+      "nodes": [
+        {
+          "id": "tiankai_continent",
+          "name": "天铠大陆",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.1、Ch.335",
+          "summary": ""
+        },
+        {
+          "id": "dongtu",
+          "name": "东土",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.39、Ch.108、Ch.335",
+          "summary": ""
+        },
+        {
+          "id": "qingxuan_dynasty",
+          "name": "青玄皇朝",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.103、Ch.324、Ch.648",
+          "summary": ""
+        },
+        {
+          "id": "muqin_county",
+          "name": "幕秦郡",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.13、Ch.103、Ch.359",
+          "summary": ""
+        },
+        {
+          "id": "tengjia_city",
+          "name": "藤甲城",
+          "level": "L3",
+          "verified": true,
+          "playable": true,
+          "status": "verified",
+          "refs": "Ch.1、Ch.103",
+          "summary": ""
+        },
+        {
+          "id": "qinglong_hall",
+          "name": "青龙殿",
+          "level": "L3",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.39、Ch.335",
+          "summary": ""
+        },
+        {
+          "id": "jiashen_academy",
+          "name": "嘉神学院",
+          "level": "L3",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.108、Ch.335、Ch.959",
+          "summary": ""
+        },
+        {
+          "id": "xiyu",
+          "name": "西域",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.335",
+          "summary": ""
+        },
+        {
+          "id": "nanman",
+          "name": "南蛮",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.335、Ch.645",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "id": "stage_upper",
+      "title": "上界 · 仓皇大世界",
+      "subtitle": "天铠星飞升后的第一重上界（仓库大纲记录，待正文核实）",
+      "verified": false,
+      "nodes": [
+        {
+          "id": "canghuang_world",
+          "name": "仓皇大世界",
+          "level": "L1",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "Ch.1176、Ch.1223、Ch.1359",
+          "summary": ""
+        },
+        {
+          "id": "jiuyou_realm",
+          "name": "九幽境",
+          "level": "L2",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "",
+          "summary": ""
+        },
+        {
+          "id": "canglong_hall",
+          "name": "苍龙殿",
+          "level": "L3",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "",
+          "summary": ""
+        },
+        {
+          "id": "heilong_city",
+          "name": "黑龙城",
+          "level": "L3",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "Ch.1223",
+          "summary": ""
+        },
+        {
+          "id": "di_tomb",
+          "name": "帝墓",
+          "level": "L3",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "Ch.1232",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "id": "stage_middle",
+      "title": "中层 · 八大天域与星空",
+      "subtitle": "帝释、兜率、六欲、大梵、无量光、夜摩、大自在、华夏",
+      "verified": true,
+      "nodes": [
+        {
+          "id": "eight_sky_domains",
+          "name": "八大天域",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.1896",
+          "summary": ""
+        },
+        {
+          "id": "dishi_domain",
+          "name": "帝释天域",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.1896",
+          "summary": ""
+        },
+        {
+          "id": "doushuai_domain",
+          "name": "兜率天",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.1896",
+          "summary": ""
+        },
+        {
+          "id": "huaxia_domain",
+          "name": "华夏天域",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.1887、Ch.1896",
+          "summary": ""
+        },
+        {
+          "id": "honghuang_domain",
+          "name": "洪荒天域",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.2515",
+          "summary": ""
+        },
+        {
+          "id": "xuanpin_domain",
+          "name": "玄牝天域",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.2515",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "id": "stage_high",
+      "title": "高层 · 界外百域与混沌星空",
+      "subtitle": "超等/无敌界域与太古大陆",
+      "verified": true,
+      "nodes": [
+        {
+          "id": "jiewai_baiyu",
+          "name": "界外百域",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.3397、Ch.3708、Ch.4102",
+          "summary": ""
+        },
+        {
+          "id": "hexu_realm",
+          "name": "赫胥界域",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.3708",
+          "summary": ""
+        },
+        {
+          "id": "wushen_realm",
+          "name": "巫神界域",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.4102",
+          "summary": ""
+        },
+        {
+          "id": "nvwa_realm",
+          "name": "女娲界域",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.4193",
+          "summary": ""
+        },
+        {
+          "id": "taigu_continent",
+          "name": "太古大陆",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "Ch.4505",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "id": "stage_end",
+      "title": "终局 · 重构三界",
+      "subtitle": "太一境重塑混沌星空为人界、神界、魔界（Ch.4851–4861）",
+      "verified": true,
+      "nodes": [
+        {
+          "id": "three_realms",
+          "name": "三界",
+          "level": "L0",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "",
+          "summary": ""
+        },
+        {
+          "id": "human_realm",
+          "name": "人界",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "",
+          "summary": ""
+        },
+        {
+          "id": "god_realm",
+          "name": "神界",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "",
+          "summary": ""
+        },
+        {
+          "id": "demon_realm",
+          "name": "魔界",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "",
+          "summary": ""
+        },
+        {
+          "id": "zhuowen_great_world",
+          "name": "卓文开辟的大世界",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "",
+          "summary": ""
+        }
+      ]
+    }
+  ]
+}
