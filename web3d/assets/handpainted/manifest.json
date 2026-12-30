@@ -245,29 +245,23 @@
     },
     {
       "id": "prop_incense_cauldron",
-      "file": "props/prop_incense_cauldron.webp",
       "category": "props",
+      "file": "props/prop_incense_cauldron.webp",
       "pixel_size": {
-        "width": 320,
-        "height": 512
+        "width": 445,
+        "height": 640
       },
       "anchor": [
         0.5,
-        0.91
+        0.88
       ],
-      "footprint": {
-        "w": 1,
-        "h": 1
-      },
+      "footprint": [
+        1,
+        1
+      ],
       "layer": "game_design",
-      "source": "raw/prop_incense_cauldron.jpg",
-      "source_crop_bbox": [
-        319,
-        163,
-        722,
-        807
-      ],
-      "notes": "Viewed slightly more from the front than the buildings; usable. Retains faint incense smoke."
+      "note": "青铜香炉鼎（修正 3/4 俯视等距角度）",
+      "bytes": 74688
     },
     {
       "id": "prop_lantern_post_pair",
@@ -623,29 +617,23 @@
     },
     {
       "id": "veg_pine_tree",
-      "file": "vegetation/veg_pine_tree.webp",
       "category": "vegetation",
+      "file": "vegetation/veg_pine_tree.webp",
       "pixel_size": {
-        "width": 512,
-        "height": 421
+        "width": 640,
+        "height": 622
       },
       "anchor": [
-        0.512,
-        0.97
+        0.5,
+        0.88
       ],
-      "footprint": {
-        "w": 2,
-        "h": 2
-      },
+      "footprint": [
+        2,
+        2
+      ],
       "layer": "game_design",
-      "source": "raw/veg_pine_tree.jpg",
-      "source_crop_bbox": [
-        127,
-        156,
-        909,
-        799
-      ],
-      "notes": "Anchor is at the trunk base."
+      "note": "仙侠古松（修正 3/4 俯视等距角度）",
+      "bytes": 179692
     },
     {
       "id": "veg_shrub",
@@ -734,6 +722,366 @@
       "source": "raw/ground_grass.jpg",
       "tileable": true,
       "projection": "top-down; project onto 2:1 isometric diamond grid"
+    },
+    {
+      "id": "landmark_juexhun_stele",
+      "category": "landmarks",
+      "file": "landmarks/landmark_juexhun_stele.webp",
+      "pixel_size": {
+        "width": 514,
+        "height": 896
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "canon",
+      "note": "觉魂碑（原著第1章：演武场觉魂仪式，随铠魂品质发光）",
+      "bytes": 110462
+    },
+    {
+      "id": "building_wolong_hall",
+      "category": "buildings",
+      "file": "buildings/building_wolong_hall.webp",
+      "pixel_size": {
+        "width": 896,
+        "height": 818
+      },
+      "anchor": [
+        0.5,
+        0.84
+      ],
+      "footprint": [
+        5,
+        4
+      ],
+      "layer": "canon",
+      "note": "卧龙阁（原著第1-11章：卓鼎天居所，气派胜于普通殿宇）",
+      "bytes": 185026
+    },
+    {
+      "id": "building_ningxiang_loft",
+      "category": "buildings",
+      "file": "buildings/building_ningxiang_loft.webp",
+      "pixel_size": {
+        "width": 744,
+        "height": 896
+      },
+      "anchor": [
+        0.5,
+        0.84
+      ],
+      "footprint": [
+        4,
+        4
+      ],
+      "layer": "canon",
+      "note": "凝香阁（原著第1章：内院精致双层阁楼）",
+      "bytes": 176878
+    },
+    {
+      "id": "building_town_gate",
+      "category": "buildings",
+      "file": "buildings/building_town_gate.webp",
+      "pixel_size": {
+        "width": 731,
+        "height": 896
+      },
+      "anchor": [
+        0.5,
+        0.84
+      ],
+      "footprint": [
+        4,
+        3
+      ],
+      "layer": "game_design",
+      "note": "城门楼 / 卓家府门望楼",
+      "bytes": 166474
+    },
+    {
+      "id": "prop_arena_platform",
+      "category": "props",
+      "file": "props/prop_arena_platform.webp",
+      "pixel_size": {
+        "width": 640,
+        "height": 578
+      },
+      "anchor": [
+        0.5,
+        0.78
+      ],
+      "footprint": [
+        4,
+        4
+      ],
+      "layer": "game_design",
+      "note": "演武木台 / 坊市擂台",
+      "bytes": 86222
+    },
+    {
+      "id": "prop_war_drum",
+      "category": "props",
+      "file": "props/prop_war_drum.webp",
+      "pixel_size": {
+        "width": 489,
+        "height": 640
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "演武场战鼓",
+      "bytes": 86840
+    },
+    {
+      "id": "prop_clan_banner",
+      "category": "props",
+      "file": "props/prop_clan_banner.webp",
+      "pixel_size": {
+        "width": 176,
+        "height": 640
+      },
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "演武场与黑雨卫营旗",
+      "bytes": 31318
+    },
+    {
+      "id": "prop_practice_dummy",
+      "category": "props",
+      "file": "props/prop_practice_dummy.webp",
+      "pixel_size": {
+        "width": 352,
+        "height": 640
+      },
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "演武木人桩",
+      "bytes": 55580
+    },
+    {
+      "id": "building_street_shop",
+      "category": "buildings",
+      "file": "buildings/building_street_shop.webp",
+      "pixel_size": {
+        "width": 813,
+        "height": 844
+      },
+      "anchor": [
+        0.5,
+        0.84
+      ],
+      "footprint": [
+        4,
+        3
+      ],
+      "layer": "game_design",
+      "note": "藤甲城商业街双层商铺（带布棚与幌子招牌）",
+      "bytes": 138176
+    },
+    {
+      "id": "prop_market_stall",
+      "category": "props",
+      "file": "props/prop_market_stall.webp",
+      "pixel_size": {
+        "width": 519,
+        "height": 640
+      },
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "game_design",
+      "note": "商业街布棚集市摊位",
+      "bytes": 85416
+    },
+    {
+      "id": "building_clan_archway",
+      "category": "buildings",
+      "file": "buildings/building_clan_archway.webp",
+      "pixel_size": {
+        "width": 777,
+        "height": 896
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": [
+        4,
+        2
+      ],
+      "layer": "game_design",
+      "note": "卓家内院垂花牌楼",
+      "bytes": 153640
+    },
+    {
+      "id": "building_wanbao_pagoda",
+      "category": "buildings",
+      "file": "buildings/building_wanbao_pagoda.webp",
+      "pixel_size": {
+        "width": 602,
+        "height": 896
+      },
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "footprint": [
+        4,
+        4
+      ],
+      "layer": "game_design",
+      "note": "万宝阁三层八角阁楼",
+      "bytes": 162148
+    },
+    {
+      "id": "veg_willow_tree",
+      "category": "vegetation",
+      "file": "vegetation/veg_willow_tree.webp",
+      "pixel_size": {
+        "width": 610,
+        "height": 640
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "game_design",
+      "note": "庭院垂柳变体",
+      "bytes": 229436
+    },
+    {
+      "id": "veg_shrub_v2",
+      "category": "vegetation",
+      "file": "vegetation/veg_shrub_v2.webp",
+      "pixel_size": {
+        "width": 630,
+        "height": 551
+      },
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "花丛灌木变体",
+      "bytes": 139770
+    },
+    {
+      "id": "veg_rock_v2",
+      "category": "vegetation",
+      "file": "vegetation/veg_rock_v2.webp",
+      "pixel_size": {
+        "width": 412,
+        "height": 640
+      },
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "太湖石苔藓岩变体",
+      "bytes": 98456
+    },
+    {
+      "id": "decal_worn_path",
+      "category": "decals",
+      "file": "decals/decal_worn_path.webp",
+      "pixel_size": {
+        "width": 621,
+        "height": 640
+      },
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "game_design",
+      "note": "地面旧石板步径贴花",
+      "bytes": 100354
+    },
+    {
+      "id": "decal_puddle",
+      "category": "decals",
+      "file": "decals/decal_puddle.webp",
+      "pixel_size": {
+        "width": 640,
+        "height": 477
+      },
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "game_design",
+      "note": "雨后水洼地面贴花",
+      "bytes": 71930
+    },
+    {
+      "id": "decal_fallen_petals",
+      "category": "decals",
+      "file": "decals/decal_fallen_petals.webp",
+      "pixel_size": {
+        "width": 585,
+        "height": 640
+      },
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "game_design",
+      "note": "落英桃花与石缝贴花",
+      "bytes": 82476
     }
   ]
 }

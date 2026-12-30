@@ -12,6 +12,7 @@ import {
   loadHandpaintedManifest,
   getHandpaintedTexture,
   spawnHandpaintedSprite,
+  spawnGroundDecal,
   setHandpaintedTimeOfDay,
   getHandpaintedStats,
 } from './handpainted_sprites.js';
@@ -493,6 +494,7 @@ function addProximityLabel(text, worldPos, radius = 11.5) {
 let clutterToggle = 0;
 function resolveHandpaintedSpec(name, pos, yawDeg, scale) {
   const [x, , z] = pos;
+  const hash = Math.abs(Math.round(x * 7 + z * 13));
   switch (name) {
     case 'house_common':
       if (Math.hypot(x + 13.5, z - 24.0) < 2.0) {
@@ -507,14 +509,30 @@ function resolveHandpaintedSpec(name, pos, yawDeg, scale) {
         return { id: 'building_wall_corner', worldWidth: 6.8 * scale, flipX: false, shadowScale: 0.70 };
       }
       return { id: 'building_wall_straight', worldWidth: 7.6 * scale, flipX: Math.abs(yawDeg) < 45, shadowScale: 0.65 };
+    case 'wall_city_segment':
+      return { id: 'building_wall_straight', worldWidth: 9.8 * scale, flipX: false, shadowScale: 0.68 };
     case 'gatehouse_city':
-      return { id: 'building_gate_wall', worldWidth: 11.4 * scale, flipX: false, shadowScale: 0.76 };
+      return { id: 'building_town_gate', worldWidth: 12.6 * scale, flipX: false, shadowScale: 0.80 };
+    case 'archway_clan':
+      return { id: 'building_clan_archway', worldWidth: 10.8 * scale, flipX: false, shadowScale: 0.70 };
     case 'hall_inner_blue':
-      return { id: 'building_main_hall_double_eave', worldWidth: 15.2 * scale, flipX: false, shadowScale: 0.80 };
+      return { id: 'building_wolong_hall', worldWidth: 16.8 * scale, flipX: false, shadowScale: 0.82 };
     case 'pavilion_ningxiang_jade':
-      return { id: 'building_medium_porch', worldWidth: 13.0 * scale, flipX: false, shadowScale: 0.78 };
+      return { id: 'building_ningxiang_loft', worldWidth: 13.8 * scale, flipX: false, shadowScale: 0.80 };
     case 'shop_twostory':
-      return { id: 'building_medium_porch', worldWidth: 10.6 * scale, flipX: yawDeg > 90, shadowScale: 0.76 };
+      return { id: 'building_street_shop', worldWidth: 10.8 * scale, flipX: yawDeg > 90, shadowScale: 0.78 };
+    case 'pagoda_wanbao':
+      return { id: 'building_wanbao_pagoda', worldWidth: 12.8 * scale, flipX: false, shadowScale: 0.80 };
+    case 'juexhun_stele':
+      return { id: 'landmark_juexhun_stele', worldWidth: 5.2 * scale, flipX: false, shadowScale: 0.74 };
+    case 'sparring_stage':
+      return { id: 'prop_arena_platform', worldWidth: 9.4 * scale, flipX: false, shadowScale: 0.86, depthBias: -0.6 };
+    case 'stall_market_red':
+    case 'stall_market_blue':
+    case 'stall_market_ochre':
+      return { id: 'prop_market_stall', worldWidth: 4.8 * scale, flipX: yawDeg > 90, shadowScale: 0.74 };
+    case 'prop_cart':
+      return { id: 'prop_firewood_stack', worldWidth: 2.5 * scale, flipX: yawDeg < 0, shadowScale: 0.70 };
     case 'brazier_bronze':
       return { id: 'prop_incense_cauldron', worldWidth: 2.25 * scale, flipX: false, shadowScale: 0.65 };
     case 'lantern_stone':
@@ -529,16 +547,18 @@ function resolveHandpaintedSpec(name, pos, yawDeg, scale) {
         shadowScale: 0.68,
       };
     }
-    case 'tree_peach':
-      return { id: 'veg_peach_tree', worldWidth: 7.4 * scale, flipX: yawDeg < 0, shadowScale: 0.45 };
+    case 'tree_peach': {
+      const useWillow = hash % 3 === 0;
+      return { id: useWillow ? 'veg_willow_tree' : 'veg_peach_tree', worldWidth: (useWillow ? 7.6 : 7.4) * scale, flipX: yawDeg < 0, shadowScale: 0.45 };
+    }
     case 'tree_pine':
-      return { id: 'veg_pine_tree', worldWidth: 7.6 * scale, flipX: yawDeg < 0, shadowScale: 0.45 };
+      return { id: 'veg_pine_tree', worldWidth: 7.4 * scale, flipX: yawDeg < 0, shadowScale: 0.46 };
     case 'bamboo_grove':
       return { id: 'veg_bamboo_cluster', worldWidth: 4.2 * scale, flipX: yawDeg < 0, shadowScale: 0.48 };
     case 'shrub_bush':
-      return { id: 'veg_shrub', worldWidth: 2.35 * scale, flipX: (Math.round(yawDeg) % 2) === 0, shadowScale: 0.62 };
+      return { id: (hash % 2 === 0) ? 'veg_shrub_v2' : 'veg_shrub', worldWidth: 2.35 * scale, flipX: (Math.round(yawDeg) % 2) === 0, shadowScale: 0.62 };
     case 'rock_taihu':
-      return { id: 'veg_moss_rock', worldWidth: 2.75 * scale, flipX: yawDeg < 0, shadowScale: 0.65 };
+      return { id: (hash % 2 === 0) ? 'veg_rock_v2' : 'veg_moss_rock', worldWidth: 2.85 * scale, flipX: yawDeg < 0, shadowScale: 0.65 };
     default:
       return null;
   }
@@ -556,6 +576,7 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
         z: pos[2],
         worldWidth: spec.worldWidth,
         flipX: spec.flipX,
+        depthBias: spec.depthBias || 0,
         shadowScale: spec.shadowScale,
         occluderList: isOccluder ? occluderBuildings : null,
         occluderRadius: 5.8 * scale,
@@ -675,17 +696,68 @@ function populateWorld() {
 
   // === 3. 演武场与觉魂碑 ===
   spawnGLB('juexhun_stele', [17.5, null, -3.5], -6, 1.15, 2.6);
-  addLanternLight(new THREE.Vector3(17.5, 4.2, -1.8), 0x38f2d8, 4.2, 16);
+  const steleLight = addLanternLight(new THREE.Vector3(17.5, 4.2, -1.8), 0x38f2d8, 4.4, 17);
+  // Radial spirit aura behind/over 觉魂碑 for 铠魂 quality glow (白蓝黄绿紫橙红金白金赤金)
+  const KAIHUN_TIERS = [
+    { name: '白品铠魂', hex: 0xf0f4ff },
+    { name: '蓝品铠魂', hex: 0x4ca8ff },
+    { name: '黄品铠魂', hex: 0xf7d74c },
+    { name: '绿品铠魂', hex: 0x46e07d },
+    { name: '紫品铠魂', hex: 0xb968ff },
+    { name: '橙品铠魂', hex: 0xff8c38 },
+    { name: '红品铠魂', hex: 0xff3b3b },
+    { name: '金品铠魂', hex: 0xffd23f },
+    { name: '白金品铠魂', hex: 0xeaf6ff },
+    { name: '赤金品铠魂', hex: 0xff5a1f },
+  ];
+  let steleTierIdx = -1;
+  const auraCanvas = document.createElement('canvas');
+  auraCanvas.width = 128; auraCanvas.height = 128;
+  const actx = auraCanvas.getContext('2d');
+  const agrad = actx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  agrad.addColorStop(0.0, 'rgba(255,255,255,0.90)');
+  agrad.addColorStop(0.35, 'rgba(255,255,255,0.42)');
+  agrad.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+  actx.fillStyle = agrad; actx.fillRect(0, 0, 128, 128);
+  const auraTex = new THREE.CanvasTexture(auraCanvas);
+  const steleAuraMat = new THREE.SpriteMaterial({
+    map: auraTex,
+    color: 0x38f2d8,
+    transparent: true,
+    opacity: 0.42,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const steleAura = new THREE.Sprite(steleAuraMat);
+  steleAura.position.set(17.5, getTerrainHeight(17.5, -3.5) + 3.4, -3.2);
+  steleAura.scale.set(4.6, 6.2, 1);
+  steleAura.renderOrder = 320;
+  scene.add(steleAura);
+  window.__STELE_AURA__ = { sprite: steleAura, mat: steleAuraMat, light: steleLight, tiers: KAIHUN_TIERS };
+
+  const cycleSteleQuality = () => {
+    steleTierIdx = (steleTierIdx + 1) % KAIHUN_TIERS.length;
+    const tier = KAIHUN_TIERS[steleTierIdx];
+    steleAuraMat.color.setHex(tier.hex);
+    steleAuraMat.opacity = 0.72;
+    if (steleLight) steleLight.color.setHex(tier.hex);
+    for (const pt of particles) {
+      if (pt.type === 'qi' && pt.mesh && pt.mesh.material) pt.mesh.material.color.setHex(tier.hex);
+    }
+    qiFillEl.style.width = '100%';
+    qiTextEl.textContent = '元力 100 / 100';
+    questDescEl.textContent = `觉魂碑显现【${tier.name}】！探索内院凝香阁与卧龙阁，或经府门前往商业街`;
+    showToast(`古碑轰鸣，碑纹光华大作——显现【${tier.name}】！（白→蓝→黄→绿→紫→橙→红→金→白金→赤金）`);
+    return tier.name;
+  };
+  window.__TRIGGER_STELE__ = cycleSteleQuality;
+
   addProximityLabel('觉魂碑 · 觉魂仪式', [17.5, 8.2, -3.5], 13.5);
   interactSpots.push({
     id: 'stele', pos: new THREE.Vector3(17.5, 0.5, -1.0), radius: 4.4,
-    label: '[E] 触碰 觉魂碑',
-    message: '古碑微震，青芒流转——觉魂仪式将启，玉鼎铠魂蓄势待发（原著第0001章）。',
-    onInteract: () => {
-      qiFillEl.style.width = '100%';
-      qiTextEl.textContent = '元力 100 / 100';
-      questDescEl.textContent = '探索卓家内院凝香阁，或经卓家府门前往商业街';
-    },
+    label: '[E] 触碰 觉魂碑 · 测试铠魂',
+    message: '古碑微震，青芒流转——觉魂仪式将启（原著第0001章）。',
+    onInteract: () => { cycleSteleQuality(); },
   });
   spawnGLB('sparring_stage', [25.0, null, 3.8], -18, 0.88, 0);
   addProximityLabel('演武木台', [25.0, 5.0, 3.8], 10.5);
@@ -714,7 +786,7 @@ function populateWorld() {
 
   spawnGLB('hall_inner_blue', [-1.5, null, -33.5], -4, 1.18, 4.8, false, true);
   addLanternLight(new THREE.Vector3(-1.5, 4.8, -28.0), 0xff7533, 2.8, 13);
-  addProximityLabel('潜龙阁 · 卓家内院', [-1.5, 11.6, -33.5], 13.5);
+  addProximityLabel('卧龙阁 · 卓鼎天居所', [-1.5, 11.6, -33.5], 14.5);
 
   // === 5. 卓家府门与藤甲城商业街（木车、酒坛、三色摊位、坊市擂台、万宝阁） ===
   spawnGLB('gatehouse_city', [12.5, null, 18.5], -32, 0.92, 0);
@@ -1305,6 +1377,7 @@ window.__V7_API__ = {
     for (let i = 0; i < 14; i++) stepFrame(0.05);
   },
   setTime: (m) => { setTimeOfDay(m); stepFrame(0.016); },
+  triggerStele: () => { const r = window.__TRIGGER_STELE__ ? window.__TRIGGER_STELE__() : null; stepFrame(0.016); return r; },
   toggleModal: (id) => toggleModal(id),
   closeModals: () => MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden')),
   debugCam: () => {
@@ -1391,7 +1464,7 @@ async function boot() {
   addLanternLight(new THREE.Vector3(-24.2, 2.4, 21.4), 0xffd0a0, 4.2, 10);
   addLanternLight(new THREE.Vector3(-27.4, 2.5, 24.0), 0xffc890, 4.0, 10);
   addLanternLight(new THREE.Vector3(-25.2, 1.8, 21.6), 0xfff0d0, 3.6, 9);
-  dressSlice({ scene, camera, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode: ART_MODE, spawnSprite: (opts) => spawnHandpaintedSprite(scene, camera, opts) });
+  dressSlice({ scene, camera, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode: ART_MODE, spawnSprite: (opts) => spawnHandpaintedSprite(scene, camera, opts), spawnDecal: (opts) => spawnGroundDecal(scene, opts) });
   const pGltf = modelGltfs.get('char_zhuowen');
   if (pGltf) {
     playerModel = SkeletonUtils.clone(pGltf.scene);

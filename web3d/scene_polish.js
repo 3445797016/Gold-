@@ -668,7 +668,7 @@ function instanceMoss(scene, getTerrainHeight) {
 }
 
 export function dressSlice(ctx) {
-  const { scene, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode = 'classic', spawnSprite } = ctx;
+  const { scene, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode = 'classic', spawnSprite , spawnDecal = null } = ctx;
   mats();
   const gy = (x, z) => getTerrainHeight(x, z);
 
@@ -712,11 +712,38 @@ export function dressSlice(ctx) {
   });
 
   if (artMode === 'handpainted' && spawnSprite) {
-    // Hand-painted 2.5D courtyard & town props (layer: game_design)
+    // Hand-painted 2.5D courtyard, training ground, inner yard, street props & ground decals (layer: game_design)
     const sp = (id, x, z, worldWidth, flipX = false, depthBias = 0, shadowScale = 0.65) =>
       spawnSprite({ id, x, y: gy(x, z), z, worldWidth, flipX, depthBias, shadowScale });
+    const dec = (id, x, z, worldWidth, yaw = 0, opacity = 0.88) =>
+      spawnDecal ? spawnDecal({ id, x, y: gy(x, z), z, worldWidth, yaw, opacity }) : null;
 
-    // Outer courtyard (卓家外院)
+    // --- Ground decals to break up flat empty terrain & transitions ---
+    // Worn flagstone path patches
+    [
+      [-16.0, 14.0, 3.6, 0.2], [-12.5, 11.2, 3.8, 0.8], [-8.4, 8.2, 3.8, -0.3],
+      [-4.2, 5.2, 4.0, 0.5], [1.2, 3.0, 4.0, -0.6], [7.0, 1.2, 4.2, 0.1],
+      [13.5, 0.8, 4.4, 0.4], [19.8, -1.8, 4.2, -0.2], [17.0, -6.4, 4.0, 0.7],
+      [4.5, 15.2, 4.0, 0.3], [16.5, 22.0, 4.2, -0.4], [25.5, 24.5, 4.4, 0.2],
+      [33.5, 25.2, 4.2, 0.9], [40.5, 26.8, 4.0, -0.5],
+      [-13.5, -21.0, 3.8, 0.3], [-6.5, -24.5, 4.0, -0.4], [1.5, -23.5, 3.8, 0.6],
+    ].forEach(([x, z, w, yaw]) => dec('decal_worn_path', x, z, w, yaw, 0.82));
+
+    // Rainwater puddles
+    [
+      [-11.8, 17.8, 2.5, 0.4], [-5.2, 14.8, 2.3, 1.1],
+      [10.2, 5.2, 2.6, -0.5], [27.8, 26.2, 2.7, 0.2],
+      [-10.2, -19.8, 2.4, 0.8],
+    ].forEach(([x, z, w, yaw]) => dec('decal_puddle', x, z, w, yaw, 0.86));
+
+    // Fallen peach petals under trees & courtyards
+    [
+      [-14.5, 15.6, 3.2, 0.1], [-4.8, 14.4, 3.6, 0.7], [-29.5, 27.6, 3.4, -0.4],
+      [-11.2, -16.2, 3.8, 0.3], [-21.5, -23.5, 3.6, 1.0], [5.8, -22.2, 3.6, -0.6],
+      [-1.5, -27.2, 3.4, 0.5], [40.2, 29.5, 3.2, 0.2],
+    ].forEach(([x, z, w, yaw]) => dec('decal_fallen_petals', x, z, w, yaw, 0.88));
+
+    // --- Outer courtyard (卓家外院) ---
     sp('prop_well', -9.6, 15.4, 2.8, false, 0, 0.68);
     colliders.push({ x: -9.6, z: 15.4, r: 1.15 });
     sp('prop_incense_cauldron', -14.2, 17.6, 2.1, false, 0, 0.62);
@@ -736,30 +763,51 @@ export function dressSlice(ctx) {
     sp('prop_lantern_post_pair', 8.8, 19.6, 2.05, false, 0, 0.50);
     sp('prop_stone_steps', -9.8, 2.2, 3.0, false, -0.5, 0.65);
 
-    // Inner courtyard (卓家内院)
+    // --- Inner courtyard (卓家内院 · 凝香阁 & 卧龙阁) ---
     sp('prop_well', -26.8, -15.2, 2.8, false, 0, 0.68);
     colliders.push({ x: -26.8, z: -15.2, r: 1.15 });
     sp('prop_wooden_bench', -8.8, -16.4, 2.6, false, 0, 0.62);
     sp('prop_wooden_bench', 1.6, -16.8, 2.6, true, 0, 0.62);
-    sp('prop_incense_cauldron', -1.5, -26.8, 2.5, false, 0, 0.64);
+    sp('prop_incense_cauldron', -1.5, -26.8, 2.4, false, 0, 0.64);
     sp('prop_lantern_post_pair', -12.8, -24.2, 2.05, false, 0, 0.50);
     sp('prop_lantern_post_pair', 2.2, -25.4, 2.05, false, 0, 0.50);
-    // main hall sprite already includes front stone steps
     sp('prop_vegetable_bed', 6.2, -26.8, 3.8, false, -0.5, 0.68);
     sp('prop_wine_jars', -18.6, -27.2, 1.9, false, 0, 0.64);
 
-    // Training ground (演武场)
+    // --- Training ground (演武场 · 觉魂碑 & 黑雨卫演练区 game_design) ---
+    sp('prop_war_drum', 11.8, 3.2, 2.5, false, 0, 0.66);
+    sp('prop_war_drum', 25.8, -3.2, 2.5, true, 0, 0.66);
+    sp('prop_clan_banner', 9.6, 1.8, 2.3, false, 0, 0.45);
+    sp('prop_clan_banner', 27.6, -0.6, 2.3, true, 0, 0.45);
+    sp('prop_clan_banner', 12.6, -9.8, 2.3, false, 0, 0.45);
+    sp('prop_clan_banner', 24.4, -9.6, 2.3, true, 0, 0.45);
+    sp('prop_practice_dummy', 13.6, 5.0, 2.1, false, 0, 0.56);
+    sp('prop_practice_dummy', 16.4, 6.2, 2.1, true, 0, 0.56);
+    sp('prop_practice_dummy', 22.8, -7.2, 2.1, false, 0, 0.56);
+    sp('prop_practice_dummy', 19.6, -8.8, 2.1, true, 0, 0.56);
     sp('prop_weapon_rack', 11.4, -1.2, 2.4, false, 0, 0.58);
+    colliders.push({ x: 11.4, z: -1.2, r: 1.0 });
     sp('prop_weapon_rack', 24.6, -5.4, 2.4, true, 0, 0.58);
+    colliders.push({ x: 24.6, z: -5.4, r: 1.0 });
     sp('prop_weapon_rack', 14.8, 8.2, 2.4, false, 0, 0.58);
+    colliders.push({ x: 14.8, z: 8.2, r: 1.0 });
     sp('prop_weapon_rack', 21.2, -9.2, 2.3, true, 0, 0.58);
+    colliders.push({ x: 21.2, z: -9.2, r: 1.0 });
     sp('prop_wooden_bench', 10.6, 7.4, 2.6, false, 0, 0.62);
-    sp('prop_wooden_bench', 26.8, 1.2, 2.6, true, 0, 0.62);
-    sp('prop_lantern_post_pair', 14.0, 4.6, 2.0, false, 0, 0.50);
-    sp('prop_lantern_post_pair', 22.8, 4.0, 2.0, false, 0, 0.50);
-    place(scene, makeSandRing(), 14.2, gy(14.2, 1.4), 1.4, 0);
-    place(scene, makeSandRing(), 21.6, gy(21.6, -2.8), -2.8, 20);
-    place(scene, makeSandRing(), 16.4, gy(16.4, -6.2), -6.2, -12);
+    sp('prop_wooden_bench', 27.2, 1.8, 2.6, true, 0, 0.62);
+    sp('prop_lantern_post_pair', 14.2, 3.6, 2.0, false, 0, 0.50);
+    sp('prop_lantern_post_pair', 22.2, 1.8, 2.0, false, 0, 0.50);
+
+    // --- Commercial street (藤甲城商业街) ---
+    sp('prop_clan_banner', 16.4, 17.6, 2.2, false, 0, 0.45);
+    sp('prop_clan_banner', 44.2, 23.8, 2.2, true, 0, 0.45);
+    sp('prop_lantern_post_pair', 21.0, 24.8, 2.0, false, 0, 0.50);
+    sp('prop_lantern_post_pair', 33.4, 25.4, 2.0, false, 0, 0.50);
+    sp('prop_lantern_post_pair', 43.2, 26.2, 2.0, false, 0, 0.50);
+    sp('prop_wooden_bench', 30.2, 25.8, 2.5, false, 0, 0.62);
+    sp('prop_wine_jars', 28.4, 21.8, 1.9, false, 0, 0.64);
+    sp('prop_wine_jars', 36.8, 21.6, 1.9, true, 0, 0.64);
+    sp('prop_firewood_stack', 20.2, 31.4, 2.1, false, 0, 0.66);
   } else {
   place(scene, makeWell(), -9.6, gy(-9.6, 15.4), 15.4, 12);
   colliders.push({ x: -9.6, z: 15.4, r: 1.15 });
@@ -914,7 +962,6 @@ export function dressSlice(ctx) {
   place(scene, makeLaundry(), 36.8, gy(36.8, 31.6), 31.6, 160);
   place(scene, makeCrateStack(), 22.8, gy(22.8, 20.6), 20.6, 10);
   place(scene, makeCrateStack(), 43.6, gy(43.6, 27.8), 27.8, -24);
-  }
 
   place(scene, makeBannerPole(), 25.2, gy(25.2, 24.2), 24.2, -16);
   place(scene, makeBannerPole(), 39.8, gy(39.8, 24.8), 24.8, 12);
@@ -940,8 +987,9 @@ export function dressSlice(ctx) {
   place(scene, makeShopGoods(), 36.6, gy(36.6, 22.2), 22.2, -16);
   place(scene, makeBannerPole(), 32.8, gy(32.8, 26.8), 26.8, 8);
   place(scene, makeBench(), 27.4, gy(27.4, 22.8), 22.8, -10);
+  }
 
-  [
+  if (artMode !== 'handpainted') [
     [-16.2, 13.8], [-14.6, 14.6], [-13.0, 15.2], [-11.2, 15.8],
     [-18.4, 18.8], [-17.2, 20.2], [-16.0, 21.6], [-7.4, 11.2],
     [-5.6, 10.4], [-3.8, 9.6],

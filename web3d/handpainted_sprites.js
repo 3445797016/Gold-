@@ -187,6 +187,59 @@ export function spawnHandpaintedSprite(scene, camera, opts) {
   return entry;
 }
 
+
+const decalEntries = [];
+
+export function spawnGroundDecal(scene, opts) {
+  const {
+    id,
+    x,
+    y = 0,
+    z,
+    worldWidth = 3.0,
+    worldDepth = null,
+    yaw = 0,
+    opacity = 0.88,
+    yOffset = 0.028,
+    renderOrder = -30,
+  } = opts;
+  const meta = getHandpaintedAsset(id);
+  if (!meta) return null;
+
+  const aspect = meta.pixel_size.height / Math.max(1, meta.pixel_size.width);
+  const wd = worldDepth !== null ? worldDepth : worldWidth * aspect;
+  const tex = getHandpaintedTexture(id, false);
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    color: currentTint.clone(),
+    transparent: true,
+    opacity,
+    alphaTest: 0.02,
+    depthTest: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  spriteMaterials.push(mat);
+
+  const geo = new THREE.PlaneGeometry(worldWidth, wd);
+  geo.rotateX(-Math.PI / 2);
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(x, y + yOffset, z);
+  mesh.rotation.y = yaw;
+  mesh.renderOrder = renderOrder;
+  mesh.userData = {
+    isHandpaintedDecal: true,
+    layer: meta.layer || 'game_design',
+    assetId: id,
+  };
+  scene.add(mesh);
+  const entry = { id, mesh, mat, x, y, z, meta };
+  decalEntries.push(entry);
+  return entry;
+}
+
 export function setHandpaintedTimeOfDay(mode) {
   currentTint.copy(TIME_TINTS[mode % TIME_TINTS.length]);
   for (const mat of spriteMaterials) {
@@ -197,6 +250,7 @@ export function setHandpaintedTimeOfDay(mode) {
 export function getHandpaintedStats() {
   return {
     spriteCount: spriteEntries.length,
+    decalCount: decalEntries.length,
     uniqueTextures: textureCache.size,
   };
 }
