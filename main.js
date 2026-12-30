@@ -1,6 +1,27 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import * as SkeletonUtils from './utils/SkeletonUtils.js';
+import {
+  applyPolishedBuildingMaterials,
+  dressBuilding,
+  dressLoftInterior,
+  dressSlice,
+  buildDenseGrass,
+} from './scene_polish.js';
+import {
+  loadHandpaintedManifest,
+  getHandpaintedTexture,
+  spawnHandpaintedSprite,
+  spawnGroundDecal,
+  setHandpaintedTimeOfDay,
+  getHandpaintedStats,
+} from './handpainted_sprites.js';
+
+const urlParams = new URLSearchParams(window.location.search);
+const ART_MODE = urlParams.get('art') === 'classic' ? 'classic' : 'handpainted';
+const IS_HANDPAINTED = ART_MODE === 'handpainted';
+let loftExteriorSprite = null;
+let jadeCauldronMesh = null;
 
 const MODEL_NAMES = [
   'loft_shabby', 'house_common', 'hall_inner_blue', 'pavilion_ningxiang_jade',
@@ -42,9 +63,9 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.88;
+renderer.toneMappingExposure = 1.0;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 viewport.appendChild(renderer.domElement);
 
@@ -78,10 +99,10 @@ updateCameraProjection();
 // ---------------------------------------------------------------------------
 // Lighting System (Day / Dusk / Night)
 // ---------------------------------------------------------------------------
-const hemiLight = new THREE.HemisphereLight(0xc2d4e2, 0x454f3c, 0.60);
+const hemiLight = new THREE.HemisphereLight(0xc2d4e2, 0x454f3c, 0.76);
 scene.add(hemiLight);
 
-const sunLight = new THREE.DirectionalLight(0xffe2ba, 1.50);
+const sunLight = new THREE.DirectionalLight(0xffe2ba, 1.62);
 sunLight.position.set(42, 62, 34);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(2048, 2048);
@@ -97,6 +118,7 @@ sunLight.shadow.normalBias = 0.08;
 scene.add(sunLight);
 
 const lanternLights = [];
+let loftFillLight = null;
 function addLanternLight(pos, colorHex, intensity, distance) {
   const pl = new THREE.PointLight(colorHex, intensity, distance, 1.7);
   pl.position.copy(pos);
@@ -115,12 +137,12 @@ function setTimeOfDay(mode) {
     scene.fog.color.setHex(0x9fb0a8);
     scene.fog.density = 0.0038;
     sunLight.color.setHex(0xffe2ba);
-    sunLight.intensity = 1.50;
+    sunLight.intensity = 1.62;
     sunLight.position.set(42, 62, 34);
     hemiLight.color.setHex(0xc2d4e2);
     hemiLight.groundColor.setHex(0x46513c);
-    hemiLight.intensity = 0.60;
-    renderer.toneMappingExposure = 0.88;
+    hemiLight.intensity = 0.76;
+    renderer.toneMappingExposure = 1.0;
     lanternLights.forEach((l) => { l.light.intensity = l.base * 0.65; });
   } else if (timeMode === 1) {
     scene.background.setHex(0x8a5e44);
@@ -139,14 +161,15 @@ function setTimeOfDay(mode) {
     scene.fog.color.setHex(0x0c1320);
     scene.fog.density = 0.0074;
     sunLight.color.setHex(0x6488d8);
-    sunLight.intensity = 0.50;
+    sunLight.intensity = 0.62;
     sunLight.position.set(-34, 58, 38);
-    hemiLight.color.setHex(0x2d4368);
-    hemiLight.groundColor.setHex(0x11151d);
-    hemiLight.intensity = 0.34;
-    renderer.toneMappingExposure = 0.98;
-    lanternLights.forEach((l) => { l.light.intensity = l.base * 3.0; });
+    hemiLight.color.setHex(0x3a5278);
+    hemiLight.groundColor.setHex(0x1a2230);
+    hemiLight.intensity = 0.46;
+    renderer.toneMappingExposure = 1.08;
+    lanternLights.forEach((l) => { l.light.intensity = l.base * 3.2; });
   }
+  if (IS_HANDPAINTED) setHandpaintedTimeOfDay(timeMode);
 }
 
 // ---------------------------------------------------------------------------
@@ -193,6 +216,23 @@ function getTerrainHeight(x, z) {
   return h;
 }
 
+const LOFT_POSE = { x: -26, z: 22.5, yaw: THREE.MathUtils.degToRad(24), scale: 1.05 };
+function loftLocalXZ(x, z) {
+  const dx = (x - LOFT_POSE.x) / LOFT_POSE.scale;
+  const dz = (z - LOFT_POSE.z) / LOFT_POSE.scale;
+  const c = Math.cos(LOFT_POSE.yaw);
+  const s = Math.sin(LOFT_POSE.yaw);
+  return { x: dx * c - dz * s, z: dx * s + dz * c };
+}
+function playerStandHeight(x, z) {
+  const ground = getTerrainHeight(x, z);
+  const local = loftLocalXZ(x, z);
+  if (Math.abs(local.x) < 3.45 && Math.abs(local.z) < 2.82) {
+    return ground + 0.63;
+  }
+  return ground;
+}
+
 function buildContinuousTerrain() {
   const width = 140;
   const depth = 120;
@@ -213,20 +253,34 @@ function buildContinuousTerrain() {
   splatTex.wrapS = THREE.ClampToEdgeWrapping;
   splatTex.wrapT = THREE.ClampToEdgeWrapping;
 
-  const grassTex = loadRepeatTex('./assets/textures/ground_grass_albedo.png', 1, 1, true);
-  const dirtTex = loadRepeatTex('./assets/textures/ground_dirt_albedo.png', 1, 1, true);
-  const flagTex = loadRepeatTex('./assets/textures/ground_flagstone_albedo.png', 1, 1, true);
-  const plazaTex = loadRepeatTex('./assets/textures/ground_plaza_carved_albedo.png', 1, 1, true);
+  const grassTex = IS_HANDPAINTED
+    ? getHandpaintedTexture('ground_grass', true)
+    : loadRepeatTex('./assets/textures/ground_grass_albedo.png', 1, 1, true);
+  const dirtTex = IS_HANDPAINTED
+    ? getHandpaintedTexture('ground_packed_dirt', true)
+    : loadRepeatTex('./assets/textures/ground_dirt_albedo.png', 1, 1, true);
+  const flagTex = IS_HANDPAINTED
+    ? getHandpaintedTexture('ground_flagstone', true)
+    : loadRepeatTex('./assets/textures/ground_flagstone_albedo.png', 1, 1, true);
+  const plazaTex = IS_HANDPAINTED
+    ? getHandpaintedTexture('ground_flagstone', true)
+    : loadRepeatTex('./assets/textures/ground_plaza_carved_albedo.png', 1, 1, true);
+  grassTex.wrapS = THREE.RepeatWrapping;
+  dirtTex.wrapS = THREE.RepeatWrapping;
+  flagTex.wrapS = THREE.RepeatWrapping;
+  plazaTex.wrapS = THREE.RepeatWrapping;
   const flagNrm = loadRepeatTex('./assets/textures/ground_flagstone_normal.png', 1, 1, false);
 
   const terrainMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
-    roughness: 0.90,
+    roughness: IS_HANDPAINTED ? 0.94 : 0.90,
     metalness: 0.0,
     normalMap: flagNrm,
-    normalScale: new THREE.Vector2(0.55, 0.55),
+    normalScale: IS_HANDPAINTED ? new THREE.Vector2(0.16, 0.16) : new THREE.Vector2(0.55, 0.55),
+    depthWrite: !IS_HANDPAINTED,
   });
 
+  terrainMat.customProgramCacheKey = () => 'v7-polish-splat-v2';
   terrainMat.onBeforeCompile = (shader) => {
     shader.uniforms.uSplat = { value: splatTex };
     shader.uniforms.uGrass = { value: grassTex };
@@ -251,26 +305,49 @@ function buildContinuousTerrain() {
       `)
       .replace('#include <map_fragment>', `
         vec3 sp = texture2D(uSplat, vSplatUv).rgb;
-        vec2 tileUv = vWPos.xz * 0.24;
-        vec3 cGrass = texture2D(uGrass, vWPos.xz * 0.16).rgb * vec3(0.84, 0.88, 0.78);
-        vec3 cDirt  = texture2D(uDirt,  vWPos.xz * 0.20).rgb * vec3(0.88, 0.82, 0.72);
-        vec3 cFlag  = texture2D(uFlag,  tileUv).rgb * vec3(0.92, 0.90, 0.84);
-        vec3 cPlaza = texture2D(uPlaza, vWPos.xz * 0.18).rgb * vec3(0.94, 0.90, 0.82);
+        vec2 warp = vec2(
+          sin(vWPos.x * 0.073 + vWPos.z * 0.051) * 0.42 + sin(vWPos.z * 0.19) * 0.18,
+          cos(vWPos.z * 0.067 - vWPos.x * 0.044) * 0.38 + cos(vWPos.x * 0.17) * 0.16
+        );
+        vec2 xz = vWPos.xz + warp;
+        vec3 cGrass = texture2D(uGrass, xz * 0.078).rgb * vec3(0.86, 0.92, 0.74);
+        vec3 cDirt  = texture2D(uDirt,  xz * 0.084).rgb * vec3(0.96, 0.88, 0.74);
+        vec3 cFlag  = texture2D(uFlag,  xz * 0.096).rgb * vec3(0.98, 0.95, 0.88);
+        vec3 cPlaza = texture2D(uPlaza, xz * 0.092).rgb * vec3(1.00, 0.96, 0.86);
 
-        // Organic micro-variation noise to break up repetition
-        float micro = 0.92 + 0.14 * sin(vWPos.x * 0.31) * cos(vWPos.z * 0.27);
-        vec3 col = mix(cGrass, cDirt, clamp(sp.r * 1.15, 0.0, 1.0));
-        col = mix(col, cPlaza, clamp(sp.b * 1.15, 0.0, 1.0));
-        col = mix(col, cFlag, clamp(sp.g * 1.20, 0.0, 1.0));
-        // Subtle hillside rocky tint on elevated outer slopes
+        vec2 rotUv = mat2(0.80, -0.60, 0.60, 0.80) * xz;
+        vec3 cGrass2 = texture2D(uGrass, rotUv * 0.051 + vec2(0.37, 0.19)).rgb * vec3(0.86, 0.92, 0.74);
+        vec3 cDirt2  = texture2D(uDirt,  rotUv * 0.057 + vec2(0.21, 0.44)).rgb * vec3(0.96, 0.88, 0.74);
+        vec3 cFlag2  = texture2D(uFlag,  rotUv * 0.063 + vec2(0.13, 0.28)).rgb * vec3(0.98, 0.95, 0.88);
+        vec3 cPlaza2 = texture2D(uPlaza, rotUv * 0.059 + vec2(0.41, 0.08)).rgb * vec3(1.00, 0.96, 0.86);
+        float blend = 0.5 + 0.5 * sin(vWPos.x * 0.041 + vWPos.z * 0.033);
+        cGrass = mix(cGrass, cGrass2, 0.38 + blend * 0.16);
+        cDirt  = mix(cDirt,  cDirt2,  0.34 + blend * 0.14);
+        cFlag  = mix(cFlag,  cFlag2,  0.28 + blend * 0.10);
+        cPlaza = mix(cPlaza, cPlaza2, 0.26 + blend * 0.10);
+        float stoneWear = 0.5 + 0.5 * sin(vWPos.x * 0.19 + 1.3) * cos(vWPos.z * 0.16);
+        cFlag = mix(cFlag, cDirt, 0.08 + stoneWear * 0.10);
+        cPlaza = mix(cPlaza, cDirt, 0.10 + stoneWear * 0.10);
+
+        float edgeN = 0.5 + 0.5 * sin(vWPos.x * 0.27 + vWPos.z * 0.19);
+        sp.r = clamp(sp.r + (edgeN - 0.5) * 0.10, 0.0, 1.0);
+        sp.g = clamp(sp.g + (edgeN - 0.5) * 0.08, 0.0, 1.0);
+        sp.b = clamp(sp.b + (0.5 - edgeN) * 0.07, 0.0, 1.0);
+
+        float macro = 0.86 + 0.18 * sin(vWPos.x * 0.037 + 0.6) * cos(vWPos.z * 0.031);
+        float wear = 0.90 + 0.12 * sin(vWPos.x * 0.07 + 1.7) * cos(vWPos.z * 0.055);
+        vec3 col = mix(cGrass, cDirt, clamp(sp.r * 1.12, 0.0, 1.0));
+        col = mix(col, cPlaza, clamp(sp.b * 1.12, 0.0, 1.0));
+        col = mix(col, cFlag, clamp(sp.g * 1.16, 0.0, 1.0));
         float slopeTint = smoothstep(1.2, 4.5, vWPos.y);
         col = mix(col, vec3(0.36, 0.37, 0.33), slopeTint * 0.65);
-        diffuseColor.rgb *= col * micro;
+        diffuseColor.rgb *= col * macro * wear;
       `);
   };
 
   const mesh = new THREE.Mesh(geo, terrainMat);
   mesh.receiveShadow = true;
+  if (IS_HANDPAINTED) mesh.renderOrder = -100;
   scene.add(mesh);
   groundPickables.push(mesh);
 }
@@ -305,10 +382,12 @@ function buildWaterPond() {
       }
     `,
   });
+  if (IS_HANDPAINTED) waterMat.depthWrite = false;
   const pond = new THREE.Mesh(new THREE.PlaneGeometry(16.8, 11.2), waterMat);
   pond.rotation.x = -Math.PI / 2;
   pond.rotation.z = THREE.MathUtils.degToRad(-8);
   pond.position.set(-4.0, 0.30, -18.5);
+  if (IS_HANDPAINTED) pond.renderOrder = -50;
   scene.add(pond);
 
   const padGeo = new THREE.CylinderGeometry(0.56, 0.56, 0.04, 14);
@@ -331,42 +410,38 @@ function buildWaterPond() {
 }
 
 function isPavedOrWater(x, z) {
-  // Skip Martial Arena stone plaza
-  if (x > 2 && x < 33 && z > -16 && z < 12) return true;
-  // Skip Inner Courtyard stone & lotus pond
-  if (x > -28 && x < 10 && z > -42 && z < -10) return true;
-  // Skip Commercial Street & market strip
-  if (x > 10 && x < 54 && z > 12 && z < 38) return true;
-  // Skip Outer Courtyard dirt/flagstone paths
-  if (x > -28 && x < 14 && z > 6 && z < 28) return true;
-  // Skip connecting corridor from outer courtyard to inner archway
-  if (x > -5 && x < 8 && z > -14 && z < 16) return true;
+  // Keep grass out of the lotus pond and the densest building footprints.
+  if (x > -12 && x < 4 && z > -24 && z < -13) return true;
+  if (x > -29 && x < -22 && z > 18 && z < 27) return true;
   return false;
 }
 
 function buildInstancedGrass() {
-  const maxCount = 320;
-  const geo = new THREE.BoxGeometry(0.11, 0.36, 0.06);
-  const mat = new THREE.MeshStandardMaterial({ color: 0x456b34, roughness: 0.92 });
-  const im = new THREE.InstancedMesh(geo, mat, maxCount);
-  const dummy = new THREE.Object3D();
-  let seed = 2026;
-  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-  let placed = 0;
-  for (let tries = 0; tries < 2400 && placed < maxCount; tries++) {
-    const gx = -44 + rand() * 102;
-    const gz = -44 + rand() * 88;
-    if (isPavedOrWater(gx, gz)) continue;
-    dummy.position.set(gx, getTerrainHeight(gx, gz) + 0.14, gz);
-    dummy.rotation.y = rand() * Math.PI * 2;
-    dummy.rotation.z = (rand() - 0.5) * 0.25;
-    dummy.scale.set(1, 0.65 + rand() * 0.75, 1);
-    dummy.updateMatrix();
-    im.setMatrixAt(placed++, dummy.matrix);
+  if (!IS_HANDPAINTED) {
+    buildDenseGrass(scene, getTerrainHeight, isPavedOrWater);
+    return;
   }
-  im.count = placed;
-  im.instanceMatrix.needsUpdate = true;
-  scene.add(im);
+  let seed = 1337;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 65; i++) {
+    const x = -34 + rand() * 84;
+    const z = -34 + rand() * 68;
+    if (isPavedOrWater(x, z)) continue;
+    if (x > 16 && x < 44 && z > 20 && z < 29) continue;
+    const y = getTerrainHeight(x, z);
+    spawnHandpaintedSprite(scene, camera, {
+      id: 'veg_grass_tuft',
+      x,
+      y,
+      z,
+      worldWidth: 1.05 + rand() * 0.55,
+      flipX: rand() > 0.5,
+      noShadow: true,
+    });
+  }
 }
 
 const particles = [];
@@ -401,6 +476,11 @@ const occluderBuildings = [];
 const proximityLabels = [];
 const interactSpots = [];
 const mixers = [];
+const BUILDING_KINDS = new Set([
+  'loft_shabby', 'house_common', 'hall_inner_blue', 'pavilion_ningxiang_jade',
+  'pagoda_wanbao', 'shop_twostory', 'gatehouse_city', 'courtyard_wall',
+]);
+let loftInstance = null;
 
 function addProximityLabel(text, worldPos, radius = 11.5) {
   const el = document.createElement('div');
@@ -411,7 +491,100 @@ function addProximityLabel(text, worldPos, radius = 11.5) {
   proximityLabels.push({ el, pos: new THREE.Vector3(...worldPos), radius });
 }
 
+let clutterToggle = 0;
+function resolveHandpaintedSpec(name, pos, yawDeg, scale) {
+  const [x, , z] = pos;
+  const hash = Math.abs(Math.round(x * 7 + z * 13));
+  switch (name) {
+    case 'house_common':
+      if (Math.hypot(x + 13.5, z - 24.0) < 2.0) {
+        return { id: 'building_medium_porch', worldWidth: 10.2 * scale, flipX: false, shadowScale: 0.78 };
+      }
+      return { id: 'building_small_house', worldWidth: 8.8 * scale, flipX: yawDeg < -45, shadowScale: 0.76 };
+    case 'courtyard_wall':
+      if (Math.hypot(x + 14.0, z + 3.5) < 2.0) {
+        return { id: 'building_moon_gate', worldWidth: 8.2 * scale, flipX: false, shadowScale: 0.65 };
+      }
+      if (Math.hypot(x + 32.0, z - 26.0) < 2.0) {
+        return { id: 'building_wall_corner', worldWidth: 6.8 * scale, flipX: false, shadowScale: 0.70 };
+      }
+      return { id: 'building_wall_straight', worldWidth: 7.6 * scale, flipX: Math.abs(yawDeg) < 45, shadowScale: 0.65 };
+    case 'wall_city_segment':
+      return { id: 'building_wall_straight', worldWidth: 9.8 * scale, flipX: false, shadowScale: 0.68 };
+    case 'gatehouse_city':
+      return { id: 'building_town_gate', worldWidth: 12.6 * scale, flipX: false, shadowScale: 0.80 };
+    case 'archway_clan':
+      return { id: 'building_clan_archway', worldWidth: 10.8 * scale, flipX: false, shadowScale: 0.70 };
+    case 'hall_inner_blue':
+      return { id: 'building_wolong_hall', worldWidth: 16.8 * scale, flipX: false, shadowScale: 0.82 };
+    case 'pavilion_ningxiang_jade':
+      return { id: 'building_ningxiang_loft', worldWidth: 13.8 * scale, flipX: false, shadowScale: 0.80 };
+    case 'shop_twostory':
+      return { id: 'building_street_shop', worldWidth: 10.8 * scale, flipX: yawDeg > 90, shadowScale: 0.78 };
+    case 'pagoda_wanbao':
+      return { id: 'building_wanbao_pagoda', worldWidth: 12.8 * scale, flipX: false, shadowScale: 0.80 };
+    case 'juexhun_stele':
+      return { id: 'landmark_juexhun_stele', worldWidth: 5.2 * scale, flipX: false, shadowScale: 0.74 };
+    case 'sparring_stage':
+      return { id: 'prop_arena_platform', worldWidth: 9.4 * scale, flipX: false, shadowScale: 0.86, depthBias: -0.6 };
+    case 'stall_market_red':
+    case 'stall_market_blue':
+    case 'stall_market_ochre':
+      return { id: 'prop_market_stall', worldWidth: 4.8 * scale, flipX: yawDeg > 90, shadowScale: 0.74 };
+    case 'prop_cart':
+      return { id: 'prop_firewood_stack', worldWidth: 2.5 * scale, flipX: yawDeg < 0, shadowScale: 0.70 };
+    case 'brazier_bronze':
+      return { id: 'prop_incense_cauldron', worldWidth: 2.25 * scale, flipX: false, shadowScale: 0.65 };
+    case 'lantern_stone':
+      return { id: 'prop_stone_lantern', worldWidth: 1.45 * scale, flipX: false, shadowScale: 0.60 };
+    case 'prop_clutter': {
+      clutterToggle += 1;
+      const isJars = clutterToggle % 2 === 1;
+      return {
+        id: isJars ? 'prop_wine_jars' : 'prop_firewood_stack',
+        worldWidth: (isJars ? 1.95 : 2.15) * scale,
+        flipX: yawDeg < 0,
+        shadowScale: 0.68,
+      };
+    }
+    case 'tree_peach': {
+      const useWillow = hash % 3 === 0;
+      return { id: useWillow ? 'veg_willow_tree' : 'veg_peach_tree', worldWidth: (useWillow ? 7.6 : 7.4) * scale, flipX: yawDeg < 0, shadowScale: 0.45 };
+    }
+    case 'tree_pine':
+      return { id: 'veg_pine_tree', worldWidth: 7.4 * scale, flipX: yawDeg < 0, shadowScale: 0.46 };
+    case 'bamboo_grove':
+      return { id: 'veg_bamboo_cluster', worldWidth: 4.2 * scale, flipX: yawDeg < 0, shadowScale: 0.48 };
+    case 'shrub_bush':
+      return { id: (hash % 2 === 0) ? 'veg_shrub_v2' : 'veg_shrub', worldWidth: 2.35 * scale, flipX: (Math.round(yawDeg) % 2) === 0, shadowScale: 0.62 };
+    case 'rock_taihu':
+      return { id: (hash % 2 === 0) ? 'veg_rock_v2' : 'veg_moss_rock', worldWidth: 2.85 * scale, flipX: yawDeg < 0, shadowScale: 0.65 };
+    default:
+      return null;
+  }
+}
+
 function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = false, isOccluder = false) {
+  if (IS_HANDPAINTED && name !== 'loft_shabby') {
+    const spec = resolveHandpaintedSpec(name, pos, yawDeg, scale);
+    if (spec) {
+      const groundY = pos[1] === null ? getTerrainHeight(pos[0], pos[2]) : pos[1];
+      const sp = spawnHandpaintedSprite(scene, camera, {
+        id: spec.id,
+        x: pos[0],
+        y: groundY,
+        z: pos[2],
+        worldWidth: spec.worldWidth,
+        flipX: spec.flipX,
+        depthBias: spec.depthBias || 0,
+        shadowScale: spec.shadowScale,
+        occluderList: isOccluder ? occluderBuildings : null,
+        occluderRadius: 5.8 * scale,
+      });
+      if (colRadius > 0) colliders.push({ x: pos[0], z: pos[2], r: colRadius });
+      return sp ? sp.mesh : null;
+    }
+  }
   const gltf = modelGltfs.get(name);
   if (!gltf) return null;
   const isRigged = name.startsWith('char_');
@@ -420,8 +593,29 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
   inst.position.set(pos[0], groundY, pos[2]);
   inst.rotation.y = THREE.MathUtils.degToRad(yawDeg);
   inst.scale.setScalar(scale);
+  if (BUILDING_KINDS.has(name)) {
+    applyPolishedBuildingMaterials(inst);
+    dressBuilding(inst, name);
+  }
+  if (name === 'loft_shabby') {
+    loftInstance = inst;
+    if (IS_HANDPAINTED) {
+      loftExteriorSprite = spawnHandpaintedSprite(scene, camera, {
+        id: 'building_dilapidated_loft',
+        x: pos[0],
+        y: groundY,
+        z: pos[2],
+        worldWidth: 10.6 * scale,
+        flipX: false,
+        shadowScale: 0.78,
+      });
+    }
+  }
 
   const roofMats = [];
+  const roofMeshes = [];
+  const wallFadeMats = [];
+  const wallFadeMeshes = [];
   const occMats = [];
   inst.traverse((obj) => {
     if (!obj.isMesh) return;
@@ -435,6 +629,11 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
     if (fadeRoof && obj.name.includes('FadeRoof')) {
       obj.material = obj.material.clone();
       roofMats.push(obj.material);
+      roofMeshes.push(obj);
+    } else if (fadeRoof && /Walls|Windows|Timber|GoldTrim|Lanterns|PolishDressing/i.test(obj.name)) {
+      obj.material = obj.material.clone();
+      wallFadeMats.push(obj.material);
+      wallFadeMeshes.push(obj);
     } else if (isOccluder && !/Stone|Plinth|Base/i.test(obj.name)) {
       const em = obj.material && obj.material.emissive;
       const isGlowing = em && (em.r + em.g + em.b) > 0.08;
@@ -448,7 +647,13 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
   scene.add(inst);
   if (colRadius > 0) colliders.push({ x: pos[0], z: pos[2], r: colRadius });
   if (fadeRoof && roofMats.length) {
-    fadeRoofs.push({ cx: pos[0], cz: pos[2], hx: 3.7 * scale, hz: 3.0 * scale, mats: roofMats, alpha: 1 });
+    const shadowMeshes = [];
+    inst.traverse((obj) => { if (obj.isMesh) shadowMeshes.push(obj); });
+    fadeRoofs.push({
+      cx: pos[0], cz: pos[2], hx: 3.7 * scale, hz: 3.0 * scale,
+      mats: roofMats, meshes: roofMeshes, shadowMeshes, alpha: 1,
+      wallFadeMats, wallFadeMeshes, wallAlpha: 1,
+    });
   }
   if (isOccluder && occMats.length) {
     occluderBuildings.push({ cx: pos[0], cz: pos[2], r: 6.2 * scale, mats: occMats, alpha: 1 });
@@ -459,7 +664,7 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
 function populateWorld() {
   // === 1. 破旧阁楼（卓文出生点，屋顶平滑淡出） ===
   spawnGLB('loft_shabby', [-26, null, 22.5], 24, 1.05, 0, true, false);
-  spawnGLB('jade_cauldron', [-24.8, getTerrainHeight(-24.8, 21.8) + 1.04, 21.8], 15, 0.92, 0.7);
+  jadeCauldronMesh = spawnGLB('jade_cauldron', [-24.8, getTerrainHeight(-24.8, 21.8) + 1.04, 21.8], 15, 0.92, 0.7);
   addLanternLight(new THREE.Vector3(-24.8, 2.2, 22.0), 0x42f5d8, 2.2, 8.5);
   addLanternLight(new THREE.Vector3(-27.2, 3.0, 25.2), 0xff9e3d, 2.0, 10);
   addProximityLabel('破旧阁楼 · 卓文居所', [-26, 6.2, 22.5], 12.5);
@@ -491,17 +696,68 @@ function populateWorld() {
 
   // === 3. 演武场与觉魂碑 ===
   spawnGLB('juexhun_stele', [17.5, null, -3.5], -6, 1.15, 2.6);
-  addLanternLight(new THREE.Vector3(17.5, 4.2, -1.8), 0x38f2d8, 4.2, 16);
+  const steleLight = addLanternLight(new THREE.Vector3(17.5, 4.2, -1.8), 0x38f2d8, 4.4, 17);
+  // Radial spirit aura behind/over 觉魂碑 for 铠魂 quality glow (白蓝黄绿紫橙红金白金赤金)
+  const KAIHUN_TIERS = [
+    { name: '白品铠魂', hex: 0xf0f4ff },
+    { name: '蓝品铠魂', hex: 0x4ca8ff },
+    { name: '黄品铠魂', hex: 0xf7d74c },
+    { name: '绿品铠魂', hex: 0x46e07d },
+    { name: '紫品铠魂', hex: 0xb968ff },
+    { name: '橙品铠魂', hex: 0xff8c38 },
+    { name: '红品铠魂', hex: 0xff3b3b },
+    { name: '金品铠魂', hex: 0xffd23f },
+    { name: '白金品铠魂', hex: 0xeaf6ff },
+    { name: '赤金品铠魂', hex: 0xff5a1f },
+  ];
+  let steleTierIdx = -1;
+  const auraCanvas = document.createElement('canvas');
+  auraCanvas.width = 128; auraCanvas.height = 128;
+  const actx = auraCanvas.getContext('2d');
+  const agrad = actx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  agrad.addColorStop(0.0, 'rgba(255,255,255,0.90)');
+  agrad.addColorStop(0.35, 'rgba(255,255,255,0.42)');
+  agrad.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+  actx.fillStyle = agrad; actx.fillRect(0, 0, 128, 128);
+  const auraTex = new THREE.CanvasTexture(auraCanvas);
+  const steleAuraMat = new THREE.SpriteMaterial({
+    map: auraTex,
+    color: 0x38f2d8,
+    transparent: true,
+    opacity: 0.42,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const steleAura = new THREE.Sprite(steleAuraMat);
+  steleAura.position.set(17.5, getTerrainHeight(17.5, -3.5) + 3.4, -3.2);
+  steleAura.scale.set(4.6, 6.2, 1);
+  steleAura.renderOrder = 320;
+  scene.add(steleAura);
+  window.__STELE_AURA__ = { sprite: steleAura, mat: steleAuraMat, light: steleLight, tiers: KAIHUN_TIERS };
+
+  const cycleSteleQuality = () => {
+    steleTierIdx = (steleTierIdx + 1) % KAIHUN_TIERS.length;
+    const tier = KAIHUN_TIERS[steleTierIdx];
+    steleAuraMat.color.setHex(tier.hex);
+    steleAuraMat.opacity = 0.72;
+    if (steleLight) steleLight.color.setHex(tier.hex);
+    for (const pt of particles) {
+      if (pt.type === 'qi' && pt.mesh && pt.mesh.material) pt.mesh.material.color.setHex(tier.hex);
+    }
+    qiFillEl.style.width = '100%';
+    qiTextEl.textContent = '元力 100 / 100';
+    questDescEl.textContent = `觉魂碑显现【${tier.name}】！探索内院凝香阁与卧龙阁，或经府门前往商业街`;
+    showToast(`古碑轰鸣，碑纹光华大作——显现【${tier.name}】！（白→蓝→黄→绿→紫→橙→红→金→白金→赤金）`);
+    return tier.name;
+  };
+  window.__TRIGGER_STELE__ = cycleSteleQuality;
+
   addProximityLabel('觉魂碑 · 觉魂仪式', [17.5, 8.2, -3.5], 13.5);
   interactSpots.push({
     id: 'stele', pos: new THREE.Vector3(17.5, 0.5, -1.0), radius: 4.4,
-    label: '[E] 触碰 觉魂碑',
-    message: '古碑微震，青芒流转——觉魂仪式将启，玉鼎铠魂蓄势待发（原著第0001章）。',
-    onInteract: () => {
-      qiFillEl.style.width = '100%';
-      qiTextEl.textContent = '元力 100 / 100';
-      questDescEl.textContent = '探索卓家内院凝香阁，或经卓家府门前往商业街';
-    },
+    label: '[E] 触碰 觉魂碑 · 测试铠魂',
+    message: '古碑微震，青芒流转——觉魂仪式将启（原著第0001章）。',
+    onInteract: () => { cycleSteleQuality(); },
   });
   spawnGLB('sparring_stage', [25.0, null, 3.8], -18, 0.88, 0);
   addProximityLabel('演武木台', [25.0, 5.0, 3.8], 10.5);
@@ -530,7 +786,7 @@ function populateWorld() {
 
   spawnGLB('hall_inner_blue', [-1.5, null, -33.5], -4, 1.18, 4.8, false, true);
   addLanternLight(new THREE.Vector3(-1.5, 4.8, -28.0), 0xff7533, 2.8, 13);
-  addProximityLabel('潜龙阁 · 卓家内院', [-1.5, 11.6, -33.5], 13.5);
+  addProximityLabel('卧龙阁 · 卓鼎天居所', [-1.5, 11.6, -33.5], 14.5);
 
   // === 5. 卓家府门与藤甲城商业街（木车、酒坛、三色摊位、坊市擂台、万宝阁） ===
   spawnGLB('gatehouse_city', [12.5, null, 18.5], -32, 0.92, 0);
@@ -620,7 +876,7 @@ function populateWorld() {
     ['char_merchant', [32.0, null, 22.0], -22, '商贩', '「万宝阁今日收灵草，价格公道。」'],
     ['char_merchant', [43.5, null, 28.0], -55, '仓木大师', '「年轻人，眼光不错，可要看看老夫在万宝阁的藏品？」'],
   ].forEach(([model, pos, yaw, name, line]) => {
-    const n = spawnGLB(model, pos, yaw, 1.0, 0.55);
+    const n = spawnGLB(model, pos, yaw, 1.34, 0.55);
     const gltf = modelGltfs.get(model);
     if (n && gltf && gltf.animations && gltf.animations.length > 0) {
       const mx = new THREE.AnimationMixer(n);
@@ -781,14 +1037,14 @@ document.querySelectorAll('.slot').forEach((btn) => {
 });
 
 const JUMPS = {
-  loft: [-25.8, 22.8],
+  loft: [-26.15, 22.35],
   outer: [-16.0, 13.5],
   arena: [17.5, 1.0],
   inner: [-7.0, -21.0],
   market: [33.5, 23.5],
 };
 function teleportPlayer(x, z, zoom = null) {
-  playerRoot.position.set(x, getTerrainHeight(x, z), z);
+  playerRoot.position.set(x, playerStandHeight(x, z), z);
   camLookTarget.copy(playerRoot.position);
   moveTarget = null;
   if (zoom !== null) {
@@ -928,7 +1184,7 @@ function stepFrame(dt) {
     } else {
       moveTarget = null;
     }
-    const targetY = getTerrainHeight(playerRoot.position.x, playerRoot.position.z);
+    const targetY = playerStandHeight(playerRoot.position.x, playerRoot.position.z);
     playerRoot.position.y = THREE.MathUtils.lerp(playerRoot.position.y, targetY, 0.3);
     if (playerModel) {
       const targetRot = Math.atan2(vx, vz);
@@ -965,24 +1221,77 @@ function stepFrame(dt) {
   const pz = playerRoot.position.z;
   for (const fr of fadeRoofs) {
     const inside = Math.abs(px - fr.cx) < fr.hx && Math.abs(pz - fr.cz) < fr.hz;
-    const target = inside ? 0.10 : 1.0;
+    const target = inside ? 0.0 : 1.0;
     fr.alpha = THREE.MathUtils.lerp(fr.alpha, target, Math.min(1, dt * 9));
     const trans = fr.alpha < 0.98;
+    const hideShadow = fr.alpha < 0.72;
+    const hideRoof = fr.alpha < 0.28;
     for (const m of fr.mats) {
+      if (m.transparent !== trans) m.needsUpdate = true;
       m.transparent = trans;
       m.depthWrite = !trans;
       m.opacity = fr.alpha;
     }
+    if (fr.meshes) {
+      for (const mesh of fr.meshes) {
+        mesh.castShadow = !hideShadow;
+        mesh.visible = !hideRoof;
+      }
+    }
+    if (fr.shadowMeshes) {
+      for (const mesh of fr.shadowMeshes) {
+        if (mesh.name && mesh.name.includes('FadeRoof')) continue;
+        mesh.castShadow = !hideShadow;
+      }
+    }
+    if (fr.wallFadeMeshes) {
+      const camDirX = Math.sin(CAM_YAW);
+      const camDirZ = Math.cos(CAM_YAW);
+      fr.wallAlpha = THREE.MathUtils.lerp(fr.wallAlpha ?? 1, inside ? 0.10 : 1.0, Math.min(1, dt * 9));
+      for (const mesh of fr.wallFadeMeshes) {
+        mesh.getWorldPosition(projVec);
+        const side = (projVec.x - fr.cx) * camDirX + (projVec.z - fr.cz) * camDirZ;
+        const nearCam = side > -0.35;
+        const target = inside && nearCam ? fr.wallAlpha : 1.0;
+        const mat = mesh.material;
+        if (mat) {
+          const trans = target < 0.98;
+          if (mat.transparent !== trans) mat.needsUpdate = true;
+          mat.transparent = trans;
+          mat.depthWrite = !trans;
+          mat.opacity = target;
+        }
+        mesh.castShadow = target > 0.72;
+        mesh.visible = target > 0.14;
+      }
+    }
+    if (IS_HANDPAINTED && loftExteriorSprite) {
+      loftExteriorSprite.mat.opacity = fr.alpha;
+      loftExteriorSprite.mesh.visible = fr.alpha > 0.04;
+      if (loftExteriorSprite.shadowMesh) loftExteriorSprite.shadowMesh.visible = fr.alpha > 0.04;
+      if (loftInstance) loftInstance.visible = fr.alpha < 0.85;
+      if (jadeCauldronMesh) jadeCauldronMesh.visible = fr.alpha < 0.85;
+    }
+    if (loftFillLight) loftFillLight.intensity = hideShadow ? 7.4 : 1.6;
   }
   for (const ob of occluderBuildings) {
     const behind = px < ob.cx + 2.4 && pz < ob.cz + 2.4 && Math.hypot(px - ob.cx, pz - ob.cz) < ob.r + 3.8;
-    const target = behind ? 0.28 : 1.0;
+    const target = behind ? (ob.isHandpaintedSprite ? 0.38 : 0.28) : 1.0;
     ob.alpha = THREE.MathUtils.lerp(ob.alpha, target, Math.min(1, dt * 9));
-    const trans = ob.alpha < 0.98;
-    for (const m of ob.mats) {
-      m.transparent = trans;
-      m.depthWrite = !trans;
-      m.opacity = ob.alpha;
+    if (ob.isHandpaintedSprite) {
+      for (const m of ob.mats) {
+        m.transparent = true;
+        m.depthWrite = false;
+        m.opacity = ob.alpha;
+      }
+    } else {
+      const trans = ob.alpha < 0.98;
+      for (const m of ob.mats) {
+        if (m.transparent !== trans) m.needsUpdate = true;
+        m.transparent = trans;
+        m.depthWrite = !trans;
+        m.opacity = ob.alpha;
+      }
     }
   }
 
@@ -1037,7 +1346,11 @@ function stepFrame(dt) {
     }
   }
 
-  renderer.render(scene, camera);
+  try {
+    renderer.render(scene, camera);
+  } catch (err) {
+    console.error('render failed', err);
+  }
 }
 
 let paused = false;
@@ -1064,8 +1377,23 @@ window.__V7_API__ = {
     for (let i = 0; i < 14; i++) stepFrame(0.05);
   },
   setTime: (m) => { setTimeOfDay(m); stepFrame(0.016); },
+  triggerStele: () => { const r = window.__TRIGGER_STELE__ ? window.__TRIGGER_STELE__() : null; stepFrame(0.016); return r; },
   toggleModal: (id) => toggleModal(id),
   closeModals: () => MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden')),
+  debugCam: () => {
+    const gl = renderer.getContext();
+    const clear = renderer.getClearColor(new THREE.Color());
+    return {
+      cam: [camera.position.x, camera.position.y, camera.position.z],
+      look: [camLookTarget.x, camLookTarget.y, camLookTarget.z],
+      player: [playerRoot.position.x, playerRoot.position.y, playerRoot.position.z],
+      ortho: orthoHeight,
+      lost: gl.isContextLost(),
+      bg: scene.background ? scene.background.getHex() : null,
+      clear: clear.getHex(),
+      calls: renderer.info.render.calls,
+    };
+  },
   getStats: () => ({
     fps: fpsVal,
     calls: renderer.info.render.calls,
@@ -1076,10 +1404,18 @@ window.__V7_API__ = {
     activeAnim: activeAnimName,
     pos: [Number(playerRoot.position.x.toFixed(2)), Number(playerRoot.position.y.toFixed(2)), Number(playerRoot.position.z.toFixed(2))],
     zone: getZoneName(playerRoot.position),
+    artMode: ART_MODE,
+    handpainted: IS_HANDPAINTED ? getHandpaintedStats() : null,
   }),
 };
 
 async function boot() {
+  camera.position.copy(camLookTarget).add(camOffset);
+  camera.lookAt(camLookTarget);
+  camera.updateMatrixWorld();
+  if (IS_HANDPAINTED) {
+    await loadHandpaintedManifest();
+  }
   buildContinuousTerrain();
   buildWaterPond();
   buildInstancedGrass();
@@ -1106,10 +1442,33 @@ async function boot() {
   })));
 
   populateWorld();
+  dressLoftInterior(loftInstance);
+  if (loftInstance && fadeRoofs[0]) {
+    fadeRoofs[0].shadowMeshes = [];
+    fadeRoofs[0].wallFadeMats = fadeRoofs[0].wallFadeMats || [];
+    fadeRoofs[0].wallFadeMeshes = fadeRoofs[0].wallFadeMeshes || [];
+    loftInstance.traverse((obj) => {
+      if (!obj.isMesh) return;
+      fadeRoofs[0].shadowMeshes.push(obj);
+      if (/PolishDressing|Walls|Windows|Timber|GoldTrim|Lanterns/i.test(obj.name) || (obj.parent && obj.parent.name === 'PolishDressing')) {
+        if (!fadeRoofs[0].wallFadeMeshes.includes(obj)) {
+          obj.material = obj.material.clone();
+          fadeRoofs[0].wallFadeMats.push(obj.material);
+          fadeRoofs[0].wallFadeMeshes.push(obj);
+        }
+      }
+    });
+  }
+  loftFillLight = addLanternLight(new THREE.Vector3(-26.0, 3.05, 22.5), 0xffe8c8, 1.6, 14);
+  addLanternLight(new THREE.Vector3(-25.6, 2.8, 23.2), 0xffe2b8, 5.4, 12);
+  addLanternLight(new THREE.Vector3(-24.2, 2.4, 21.4), 0xffd0a0, 4.2, 10);
+  addLanternLight(new THREE.Vector3(-27.4, 2.5, 24.0), 0xffc890, 4.0, 10);
+  addLanternLight(new THREE.Vector3(-25.2, 1.8, 21.6), 0xfff0d0, 3.6, 9);
+  dressSlice({ scene, camera, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode: ART_MODE, spawnSprite: (opts) => spawnHandpaintedSprite(scene, camera, opts), spawnDecal: (opts) => spawnGroundDecal(scene, opts) });
   const pGltf = modelGltfs.get('char_zhuowen');
   if (pGltf) {
     playerModel = SkeletonUtils.clone(pGltf.scene);
-    playerModel.scale.setScalar(1.04);
+    playerModel.scale.setScalar(1.36);
     playerModel.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     playerRoot.add(playerModel);
     if (pGltf.animations && pGltf.animations.length > 0) {

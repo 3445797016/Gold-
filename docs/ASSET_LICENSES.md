@@ -33,7 +33,9 @@
   - `ShenHunZhiZun/tools/assets_3d/generate_pbr_textures.py`（青砖、灰瓦、碧玉瓦、红漆木、风化木、青石板、演武场雕花石地、草地、泥土及对应法线/粗糙度贴图）
   - `ShenHunZhiZun/tools/assets_3d/generate_foliage_textures.py`（带 Alpha 通道的松针簇、桃花枝、竹叶簇、灌木叶卡）
   - `ShenHunZhiZun/tools/assets_3d/generate_terrain_splatmap.py`（512×512 高斯平滑 4 通道地形混合权重图）
+  - `web3d/tools/generate_polish_textures.py`（不规则青石板、雕花广场、细颗粒泥土/草地、风化灰泥、屋瓦、室内木地板、草叶卡、苔斑与布幡；场景道具由 `web3d/scene_polish.js` 程序化生成）
 - **授权状态**：100% 原创程序化生成，无任何外部图片版权风险。
+- **场景布置说明**：庭院水井、晾衣、兵器架、街摊货箱、阁楼室内家具等装饰摆放属于 `game_design`，不是原著新增地点或新的章节事实。
 
 ---
 
