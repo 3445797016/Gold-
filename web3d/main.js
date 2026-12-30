@@ -977,11 +977,18 @@ function isBlocked(x, z) {
 
 // Modal toggles (M / B / C / J / ESC)
 const MODAL_IDS = ['modal-world', 'modal-bag', 'modal-char', 'modal-quest', 'modal-settings'];
+let mapOverview = null;
 function toggleModal(id) {
   const el = document.getElementById(id);
   const wasHidden = el.classList.contains('hidden');
   MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden'));
-  if (wasHidden) el.classList.remove('hidden');
+  if (wasHidden) {
+    el.classList.remove('hidden');
+    if (id === 'modal-world' && mapOverview) {
+      const active = document.querySelector('.map-tab-btn.active');
+      mapOverview.switchTab(active && active.dataset.mapTab ? active.dataset.mapTab : 'town');
+    }
+  }
 }
 
 document.querySelectorAll('[data-close]').forEach((btn) => {
@@ -1080,7 +1087,7 @@ document.querySelectorAll('.dev-jumps button').forEach((btn) => {
 });
 
 // V8.2 Illustrated Town Overview, Ink-Wash Macro World Map & Painted Minimap
-const mapOverview = initMapOverview({
+mapOverview = initMapOverview({
   minimapCanvas,
   getPlayerState: () => ({
     x: playerRoot.position.x,

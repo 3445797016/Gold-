@@ -73,7 +73,10 @@ export function initMapOverview(ctx) {
   const minimapCtx = minimapCanvas.getContext('2d');
   const mapImg = new Image();
   let mapImgReady = false;
-  mapImg.onload = () => { mapImgReady = true; };
+  mapImg.onload = () => {
+    mapImgReady = true;
+    renderTownOverview();
+  };
   mapImg.src = './assets/handpainted/ui/map_tengjia_painted.webp';
 
   minimapCanvas.style.cursor = 'pointer';
