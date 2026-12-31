@@ -693,3 +693,30 @@ html, body {
   .map-tab-btn { padding: 5px 9px; font-size: 11.5px; }
   .lg-tip { display: none; }
 }
+
+/* V8.3 Canon Source Tooltip & Corrected World Node Badges */
+.tt-src {
+  margin-top: 5px;
+  font-size: 11px;
+  color: #e8cfa0;
+  opacity: 0.92;
+  border-top: 1px solid rgba(212, 176, 106, 0.22);
+  padding-top: 4px;
+}
+.ink-node.corrected {
+  border-color: rgba(240, 146, 92, 0.85);
+  background: linear-gradient(135deg, rgba(84, 42, 24, 0.88), rgba(44, 24, 18, 0.92));
+}
+.tt-badge.corr {
+  background: rgba(240, 146, 92, 0.22);
+  color: #ffb88c;
+  border: 1px solid rgba(240, 146, 92, 0.55);
+}
+.macro-legend {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #cfc4ad;
+}
+.macro-legend .leg-ver { color: #8ad8c4; }
+.macro-legend .leg-corr { color: #ffb88c; }
+.macro-legend .leg-unver { color: #9aa3b2; }

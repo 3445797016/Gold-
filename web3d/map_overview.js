@@ -53,14 +53,22 @@ export function mapUVToWorld(u, v) {
 }
 
 export const TOWN_LANDMARKS = [
-  { id: 'loft', name: '破旧阁楼 · 卓文居所', x: -26.0, z: 22.5, layer: 'canon', ref: '原著 Ch.1', desc: '卓文与春儿所居外院破屋，残破玉鼎藏于此间。', color: '#e8c474', icon: '屋' },
-  { id: 'outer', name: '卓家外院', x: -13.5, z: 16.5, layer: 'canon', ref: '原著 Ch.1', desc: '卓家外院弟子杂居之所，水井、菜圃与厨房皆在院中。', color: '#d8b468', icon: '院' },
-  { id: 'stele', name: '演武场 · 觉魂碑', x: 17.5, z: -3.5, layer: 'canon', ref: '原著 Ch.1', desc: '卓家觉魂仪式所在，古碑随铠魂品质显现十色灵芒。', color: '#42f2dc', icon: '碑' },
-  { id: 'ningxiang', name: '卓家内院 · 凝香阁', x: -16.0, z: -29.0, layer: 'canon', ref: '原著 Ch.1', desc: '内院精致双层阁楼，灵气充沛，曾为卓文旧居。', color: '#64d8b4', icon: '阁' },
-  { id: 'wolong', name: '卧龙阁 · 卓鼎天居所', x: -1.5, z: -33.5, layer: 'canon', ref: '原著 Ch.1–11', desc: '卓家家主卓鼎天所居正殿，气派冠绝全府，黑雨卫拱卫。', color: '#f2b84b', icon: '殿' },
-  { id: 'gate', name: '卓家府门', x: 12.5, z: 18.5, layer: 'game_design', ref: 'game_design', desc: '连接卓家大院与藤甲城坊市街道的门楼望台。', color: '#d97654', icon: '门' },
-  { id: 'market', name: '藤甲城商业街', x: 31.0, z: 24.5, layer: 'game_design', ref: 'game_design', desc: '商铺林立、摊位云集的坊市主街。', color: '#e6a856', icon: '市' },
-  { id: 'wanbao', name: '万宝阁 · 仓木大师', x: 47.5, z: 25.5, layer: 'game_design', ref: 'game_design', desc: '三层八角珍宝楼阁，可淘换灵草与丹药。', color: '#f0bc52', icon: '楼' },
+  { id: 'loft', name: '破旧阁楼 · 卓文居所', x: -26.0, z: 22.5, layer: 'canon', ref: '原著 Ch.1、6', desc: '卓文与春儿所居外院破屋，残破玉鼎藏于此间。', color: '#e8c474', icon: '屋' },
+  { id: 'outer', name: '卓家外院', x: -13.5, z: 16.5, layer: 'canon', ref: '原著 Ch.1、15–18', desc: '卓家外院弟子杂居之所，外院大总管刘涛巡视于此。', color: '#d8b468', icon: '院' },
+  { id: 'stele', name: '演武场 · 觉魂碑', x: 17.5, z: -3.5, layer: 'canon', ref: '原著 Ch.1、9–13', desc: '卓家觉魂仪式所在，家主卓向鼎观礼大典，古碑随铠魂品质显现十色灵芒。', color: '#42f2dc', icon: '碑' },
+  { id: 'ningxiang', name: '内院 · 凝香阁', x: -16.0, z: -29.0, layer: 'canon', ref: '原著 Ch.1、4–5', desc: '内院精致双层阁楼，灵气充沛，曾为卓文旧居。', color: '#64d8b4', icon: '阁' },
+  { id: 'wolong', name: '卧龙阁 · 二伯卓鼎天居所', x: -1.5, z: -33.5, layer: 'canon', ref: '原著 Ch.8–10', desc: '二伯卓鼎天内院深处宅院，由黑雨卫首领龙岩率百人私兵拱卫（注：家主为卓向鼎 Ch.1）。', color: '#f2b84b', icon: '卧' },
+  { id: 'qianlong', name: '潜龙阁 · 卓文新居', x: 14.5, z: -27.5, layer: 'canon', ref: '原著 Ch.13、16–18', desc: '内院核心阁，阁前有广场、高大石碑、朱红大门与双石狮。', color: '#ffd36b', icon: '潜' },
+  { id: 'gongfa', name: '功法阁', x: -27.5, z: -33.5, layer: 'canon', ref: '原著 Ch.25', desc: '内院深处占地宽广的塔状阁楼，典藏卓家历代功法武技。', color: '#d8a862', icon: '功' },
+  { id: 'zhongli', name: '战魂阁 · 三层重力塔', x: 27.5, z: -25.5, layer: 'canon', ref: '原著 Ch.72–73', desc: '战魂阁内三层重力古塔，逐层倍增重力以淬炼肉身元力。', color: '#e89d52', icon: '塔' },
+  { id: 'hualong', name: '化龙池', x: -11.5, z: -37.2, layer: 'canon', ref: '原著 Ch.40', desc: '卓家秘地金黄龙血小池，蕴含一丝上古真龙血脉。', color: '#ffcf48', icon: '池' },
+  { id: 'bailian', name: '白莲阁 · 卓香儿', x: -26.5, z: -19.5, layer: 'canon', ref: '原著 Ch.14、18–19', desc: '内院核心三阁之一，阁主卓香儿。', color: '#b4e4c8', icon: '莲' },
+  { id: 'heilong', name: '黑龙阁 · 卓天', x: 26.0, z: -13.5, layer: 'canon', ref: '原著 Ch.18–20、31', desc: '内院核心三阁之一，阁主卓天。', color: '#9ab0d8', icon: '黑' },
+  { id: 'lanmei', name: '蓝魅阁 · 卓魅雪', x: 13.0, z: -36.8, layer: 'canon', ref: '原著 Ch.18–20、61', desc: '内院核心三阁之一，阁主卓魅雪。', color: '#86c6f2', icon: '魅' },
+  { id: 'gate', name: '卓家府门', x: 12.5, z: 18.5, layer: 'game_design', ref: 'game_design', desc: '连接卓家大院与藤甲城坊市街道的门楼望台（城主古越天 Ch.91、157）。', color: '#d97654', icon: '门' },
+  { id: 'market', name: '藤甲城商业街（卓/王/陈）', x: 31.0, z: 24.5, layer: 'canon', ref: '原著 Ch.27、59、76', desc: '三大家族卓/王/陈坊市云集（柳家与流炎佣兵团驻城外柳川镇 Ch.58、136）。', color: '#e6a856', icon: '市' },
+  { id: 'wanbao', name: '万宝阁（珍宝商阁）', x: 36.0, z: 14.5, layer: 'canon', ref: '原著 Ch.73', desc: '藤甲城独立珍宝商阁，主营灵草丹药，与交易会所分属两处。', color: '#e6c368', icon: '宝' },
+  { id: 'trading', name: '交易会所 · 仓木大师', x: 47.5, z: 25.5, layer: 'canon', ref: '原著 Ch.59–62', desc: '城主府于城中心为三品奥术师仓木大师所建，内禁斗殴、奇珍汇聚。', color: '#f0bc52', icon: '会' },
   { id: 'stage', name: '演武木台', x: 25.0, z: 3.8, layer: 'game_design', ref: 'game_design', desc: '外院与内院弟子切磋较技的木石擂台。', color: '#c48d56', icon: '台' },
 ];
 
@@ -405,8 +413,9 @@ export function initMapOverview(ctx) {
         }).join('');
 
         const nodesHtml = (stage.nodes || []).map((nd) => {
-          const cls = nd.playable ? 'playable' : (nd.verified ? 'verified' : 'unverified');
-          const tag = nd.playable ? '当前探索' : (nd.verified ? (nd.refs || '已核实') : '待核实 / 非 canon');
+          const isCorr = nd.status === 'corrected';
+          const cls = nd.playable ? 'playable' : (isCorr ? 'corrected' : (nd.verified ? 'verified' : 'unverified'));
+          const tag = nd.playable ? '当前探索' : (isCorr ? ('原著纠偏 · ' + (nd.refs || '')) : (nd.verified ? (nd.refs || '已核实') : '待核实 / 非 canon'));
           return `<button type="button" class="ink-node ${cls}" data-node-id="${nd.id}">
             <span class="ink-node-head"><em>${nd.level || '界'}</em><span class="ink-tag">${tag}</span></span>
             <span class="ink-node-name">${nd.name}</span>
@@ -419,6 +428,7 @@ export function initMapOverview(ctx) {
             <div class="macro-stage-head">
               <h3>${stage.title}</h3>
               <p>${stage.subtitle}</p>
+              <div class="macro-legend">原著世界观核查（V8.3）：<span class="leg-ver">● 29 项原著核实</span> · <span class="leg-corr">● 2 项原著纠偏（邹天宗/苍龙殿）</span> · <span class="leg-unver">◌ 8 项待核实</span></div>
             </div>
             <div class="ink-node-flow">${nodesHtml}</div>
           </div>
@@ -439,7 +449,9 @@ export function initMapOverview(ctx) {
             btn.classList.add('selected');
             const badge = nd.playable
               ? '<span class="tt-badge canon">当前可探索场景</span>'
-              : (nd.verified ? '<span class="tt-badge canon">原著已核实</span>' : '<span class="tt-badge unver">待核实 · 非 canon</span>');
+              : (nd.status === 'corrected'
+                ? '<span class="tt-badge corr">原著纠偏</span>'
+                : (nd.verified ? '<span class="tt-badge canon">原著已核实</span>' : '<span class="tt-badge unver">待核实 · 非 canon</span>'));
             macroDetail.innerHTML = `
               <div class="md-head"><strong>${nd.name}</strong> ${badge} <span class="md-ref">${nd.refs || ''}</span></div>
               <div class="md-body">${nd.summary || '该界域尚未解锁探索，仅作宏大世界观层级展示。'}</div>

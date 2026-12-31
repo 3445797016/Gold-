@@ -13,7 +13,7 @@
     "fogColor": "rgba(220, 232, 228, 0.20)",
     "particle": "qi",
     "airship": {
-      "name": "乘风号旗舰",
+      "name": "乘龙号旗舰",
       "targetX": 40,
       "targetY": 10,
       "enabled": true
@@ -82,7 +82,7 @@
     },
     {
       "id": "airship-port",
-      "name": "乘风号飞舟港（北上皇都）",
+      "name": "乘龙号飞舟港（北上皇都）",
       "x": 33,
       "y": 6,
       "w": 10,
@@ -650,7 +650,7 @@
     },
     {
       "id": "airship_dock_1",
-      "name": "乘风号飞舟泊台",
+      "name": "乘龙号飞舟泊台",
       "type": "airship_dock",
       "x": 37,
       "y": 10,
@@ -754,7 +754,7 @@
     },
     {
       "id": "mc_lj",
-      "name": "灵雎",
+      "name": "吕景英",
       "title": "九郡主",
       "x": 21,
       "y": 12,
@@ -838,13 +838,13 @@
     },
     {
       "id": "mc_portal_royal",
-      "name": "乘风号 · 青玄皇朝九郡",
+      "name": "乘龙号 · 青玄皇朝九郡",
       "x": 38,
       "y": 11,
       "radius": 1.8,
       "openMacroLayer": "qingshuan",
       "color": "#287668",
-      "description": "登上乘风号旗舰，北上皇都郡共赴九郡大战！"
+      "description": "登上乘龙号旗舰，北上皇都郡共赴九郡大战！"
     }
   ],
   "landmarks": [
@@ -889,13 +889,13 @@
       "faction": "幕秦侯府",
       "npcs": [
         "吕南天",
-        "灵雎",
+        "吕景英",
         "吕逸涛"
       ],
       "x": 24,
       "y": 10,
       "action": null,
-      "desc": "幕秦郡最高统御者吕南天坐镇之地，亦是龙头飞舟「乘风号」母港。"
+      "desc": "幕秦郡最高统御者吕南天坐镇之地，亦是龙头飞舟「乘龙号」母港。"
     },
     {
       "id": "lm_baichuan",
@@ -957,12 +957,12 @@
     },
     {
       "id": "lm_cap_port",
-      "name": "乘风号飞舟港 · 往皇都郡",
+      "name": "乘龙号飞舟港 · 往皇都郡",
       "category": "宏观航线",
       "chapter": "第0627章+",
       "faction": "九郡大战航线",
       "npcs": [
-        "乘风号船队"
+        "乘龙号船队"
       ],
       "x": 38,
       "y": 11,

@@ -566,6 +566,14 @@ function resolveHandpaintedSpec(name, pos, yawDeg, scale) {
       return { id: (hash % 2 === 0) ? 'veg_shrub_v2' : 'veg_shrub', worldWidth: 2.35 * scale, flipX: (Math.round(yawDeg) % 2) === 0, shadowScale: 0.62 };
     case 'rock_taihu':
       return { id: (hash % 2 === 0) ? 'veg_rock_v2' : 'veg_moss_rock', worldWidth: 2.85 * scale, flipX: yawDeg < 0, shadowScale: 0.65 };
+    case 'gongfa_tower':
+      return { id: 'building_gongfa_tower', worldWidth: 11.4 * scale, flipX: false, shadowScale: 0.78 };
+    case 'zhongli_tower':
+      return { id: 'building_zhongli_tower', worldWidth: 9.8 * scale, flipX: false, shadowScale: 0.76 };
+    case 'hualong_pool':
+      return { id: 'prop_hualong_pool', worldWidth: 7.2 * scale, flipX: false, shadowScale: 0.70 };
+    case 'qianlong_stele_lions':
+      return { id: 'prop_qianlong_stele_lions', worldWidth: 4.8 * scale, flipX: false, shadowScale: 0.68 };
     default:
       return null;
   }
@@ -592,7 +600,13 @@ function spawnGLB(name, pos, yawDeg = 0, scale = 1.0, colRadius = 0, fadeRoof = 
       return sp ? sp.mesh : null;
     }
   }
-  const gltf = modelGltfs.get(name);
+  const CLASSIC_FALLBACK = {
+    gongfa_tower: 'pagoda_wanbao',
+    zhongli_tower: 'pagoda_wanbao',
+    hualong_pool: 'brazier_bronze',
+    qianlong_stele_lions: 'stele_awakening',
+  };
+  const gltf = modelGltfs.get(name) || modelGltfs.get(CLASSIC_FALLBACK[name]);
   if (!gltf) return null;
   const isRigged = name.startsWith('char_');
   const inst = isRigged ? SkeletonUtils.clone(gltf.scene) : gltf.scene.clone(true);
@@ -775,33 +789,95 @@ function populateWorld() {
     addLanternLight(new THREE.Vector3(bp[0], 1.9, bp[2]), 0xff8e28, 2.6, 10);
   });
 
-  // === 4. 卓家内院（垂花牌楼、莲池拱桥、凝香阁、潜龙阁） ===
+  // === 4. 卓家内院（垂花牌楼、莲池拱桥、凝香阁、卧龙阁、潜龙阁、功法阁、战魂阁重力塔、化龙池与内院三阁） ===
   spawnGLB('archway_clan', [1.5, null, -10.5], 8, 1.12, 0);
   addLanternLight(new THREE.Vector3(-0.6, 4.4, -9.2), 0xff5628, 2.4, 11);
   addLanternLight(new THREE.Vector3(3.6, 4.4, -9.2), 0xff5628, 2.4, 11);
   addProximityLabel('卓家内院牌楼', [1.5, 7.2, -10.5], 11.0);
   spawnGLB('bridge_stone_arch', [-3.8, 0.34, -18.5], 88, 1.12, 0);
 
-  spawnGLB('pavilion_ningxiang_jade', [-16.0, null, -29.0], 12, 1.12, 4.2, false, true);
+  // 凝香阁 (canon Ch.1, 4-5)
+  spawnGLB('pavilion_ningxiang_jade', [-16.0, null, -29.0], 12, 1.10, 4.0, false, true);
   addLanternLight(new THREE.Vector3(-12.0, 4.6, -24.5), 0xff6b2e, 3.0, 13);
-  addProximityLabel('凝香阁（卓文原居所）', [-16.0, 11.2, -29.0], 14.0);
+  addProximityLabel('凝香阁（内院 · 卓文原居所）', [-16.0, 11.2, -29.0], 14.0);
   interactSpots.push({
     id: 'ningxiang', pos: new THREE.Vector3(-15.0, 0.55, -23.0), radius: 4.5,
     label: '[E] 凝视 凝香阁',
-    message: '内院元气比外院充沛数倍，此处曾是卓文原本的居所（原著第0001章）。',
+    message: '内院元气比外院充沛数倍，此处曾是卓文原本的内院居所（原著 Ch.1、4–5）。',
   });
 
-  spawnGLB('hall_inner_blue', [-1.5, null, -33.5], -4, 1.18, 4.8, false, true);
+  // 卧龙阁 · 二伯卓鼎天居所 (canon Ch.8-10; 家主为卓向鼎 Ch.1)
+  spawnGLB('hall_inner_blue', [-1.5, null, -33.5], -4, 1.16, 4.6, false, true);
   addLanternLight(new THREE.Vector3(-1.5, 4.8, -28.0), 0xff7533, 2.8, 13);
-  addProximityLabel('卧龙阁 · 卓鼎天居所', [-1.5, 11.6, -33.5], 14.5);
+  addProximityLabel('卧龙阁 · 二伯卓鼎天居所（黑雨卫）', [-1.5, 11.6, -33.5], 15.0);
+  interactSpots.push({
+    id: 'wolong', pos: new THREE.Vector3(-1.5, 0.55, -27.5), radius: 4.2,
+    label: '[E] 察看 卧龙阁',
+    message: '二伯卓鼎天位于内院深处的宅院，由百名私兵黑雨卫镇守（原著 Ch.8–10；卓家家主为卓向鼎 Ch.1）。',
+  });
 
-  // === 5. 卓家府门与藤甲城商业街（木车、酒坛、三色摊位、坊市擂台、万宝阁） ===
+  // 潜龙阁 (canon Ch.13, 16-18: 内院核心阁，阁前广场、高大石碑、朱红大门、双石狮)
+  spawnGLB('hall_inner_blue', [14.5, null, -27.5], -8, 1.06, 4.0, false, true);
+  spawnGLB('qianlong_stele_lions', [14.5, null, -19.5], 0, 1.0, 1.6, false, false);
+  addLanternLight(new THREE.Vector3(14.5, 4.6, -22.5), 0xff8a36, 2.9, 13);
+  addProximityLabel('潜龙阁 · 卓文新居（石碑双狮）', [14.5, 11.4, -27.5], 15.0);
+  interactSpots.push({
+    id: 'qianlong', pos: new THREE.Vector3(14.5, 0.55, -16.8), radius: 4.4,
+    label: '[E] 踏入 潜龙阁前广场',
+    message: '卓文觉魂后受封之内院核心阁，前有广场、高大石碑、朱红大门与双石狮（原著 Ch.13、16–18）。',
+  });
+
+  // 功法阁 (canon Ch.25: 内院深处占地宽广、似塔状之阁楼)
+  spawnGLB('gongfa_tower', [-27.5, null, -33.5], 12, 1.04, 3.8, false, true);
+  addLanternLight(new THREE.Vector3(-25.0, 5.2, -29.5), 0xffa042, 2.8, 13);
+  addProximityLabel('功法阁 · 内院深处', [-27.5, 12.2, -33.5], 15.0);
+  interactSpots.push({
+    id: 'gongfa', pos: new THREE.Vector3(-24.5, 0.55, -28.0), radius: 4.4,
+    label: '[E] 瞻仰 功法阁',
+    message: '卓家内院深处占地宽广的塔状阁楼，典藏卓家历代功法武技（原著 Ch.25）。',
+  });
+
+  // 战魂阁 · 三层重力塔 (canon Ch.72-73)
+  spawnGLB('zhongli_tower', [27.5, null, -25.5], -16, 1.05, 3.4, false, true);
+  addLanternLight(new THREE.Vector3(25.5, 4.8, -21.5), 0xffb84d, 3.0, 13);
+  addProximityLabel('战魂阁 · 三层重力塔', [27.5, 12.0, -25.5], 15.0);
+  interactSpots.push({
+    id: 'zhongli', pos: new THREE.Vector3(24.5, 0.55, -20.5), radius: 4.4,
+    label: '[E] 感应 重力塔',
+    message: '战魂阁内三层重力塔，逐层倍增重力以淬炼肉身与元力（原著 Ch.72–73）。',
+  });
+
+  // 化龙池 (canon Ch.40: 卓家秘地金黄龙血小池)
+  spawnGLB('hualong_pool', [-11.5, null, -37.2], 0, 1.0, 2.4, false, false);
+  addLanternLight(new THREE.Vector3(-11.5, 2.6, -37.2), 0xffcf48, 3.4, 12);
+  addProximityLabel('化龙池 · 真龙血秘地', [-11.5, 6.2, -37.2], 13.5);
+  interactSpots.push({
+    id: 'hualong', pos: new THREE.Vector3(-11.5, 0.55, -33.6), radius: 3.8,
+    label: '[E] 探视 化龙池',
+    message: '卓家内院秘地，池水呈金黄色泽，蕴含一丝上古真龙血脉（原著 Ch.40）。',
+  });
+
+  // 内院三阁：白莲阁（卓香儿）、黑龙阁（卓天）、蓝魅阁（卓魅雪）(canon Ch.14, 18-19, 31)
+  spawnGLB('pavilion_ningxiang_jade', [-26.5, null, -19.5], 18, 0.88, 3.2, false, true);
+  addProximityLabel('白莲阁 · 卓香儿', [-26.5, 9.6, -19.5], 12.5);
+  spawnGLB('hall_inner_blue', [26.0, null, -13.5], -14, 0.86, 3.2, false, true);
+  addProximityLabel('黑龙阁 · 卓天', [26.0, 9.6, -13.5], 12.5);
+  spawnGLB('pavilion_ningxiang_jade', [13.0, null, -36.8], -12, 0.84, 3.0, false, true);
+  addProximityLabel('蓝魅阁 · 卓魅雪', [13.0, 9.4, -36.8], 12.5);
+
+  // === 5. 卓家府门与藤甲城商业街（木车、酒坛、三色摊位、坊市擂台、万宝阁、交易会所） ===
   spawnGLB('gatehouse_city', [12.5, null, 18.5], -32, 0.92, 0);
   addLanternLight(new THREE.Vector3(10.5, 4.8, 21.0), 0xff6a28, 2.6, 13);
   addProximityLabel('卓家府门', [12.5, 8.8, 18.5], 12.5);
 
   spawnGLB('shop_twostory', [26.0, null, 17.5], -18, 1.05, 3.4, false, true);
   spawnGLB('shop_twostory', [36.0, null, 14.5], -14, 1.08, 3.4, false, true);
+  addProximityLabel('万宝阁（珍宝商阁）', [36.0, 8.8, 14.5], 13.5);
+  interactSpots.push({
+    id: 'wanbao_shop', pos: new THREE.Vector3(36.0, 0.5, 19.0), radius: 3.8,
+    label: '[E] 步入 万宝阁',
+    message: '藤甲城独立珍宝商阁（原著 Ch.73），专营灵草丹药，与城主府为仓木大师所建的交易会所分属两处。',
+  });
   spawnGLB('shop_twostory', [28.5, null, 33.0], 160, 1.04, 3.4, false, true);
   addLanternLight(new THREE.Vector3(26.0, 3.6, 21.5), 0xff8e38, 2.5, 12);
   addLanternLight(new THREE.Vector3(36.0, 3.6, 18.5), 0xff8e38, 2.5, 12);
@@ -809,7 +885,12 @@ function populateWorld() {
 
   spawnGLB('pagoda_wanbao', [47.5, null, 25.5], -24, 1.08, 3.6, false, true);
   addLanternLight(new THREE.Vector3(44.5, 4.4, 27.5), 0xffa638, 3.4, 15);
-  addProximityLabel('万宝阁 · 仓木大师', [47.5, 11.5, 25.5], 15.5);
+  addProximityLabel('交易会所 · 仓木大师', [47.5, 11.5, 25.5], 15.5);
+  interactSpots.push({
+    id: 'trading_hall', pos: new THREE.Vector3(43.5, 0.5, 27.5), radius: 4.2,
+    label: '[E] 踏入 交易会所',
+    message: '城主府于城中心为三品奥术师仓木大师所建，内禁斗殴、奇珍汇聚（原著 Ch.59–62）。',
+  });
 
   spawnGLB('sparring_stage', [37.5, null, 35.5], -12, 0.85, 0);
   addProximityLabel('坊市之争擂台', [37.5, 4.8, 35.5], 11.5);
@@ -876,14 +957,14 @@ function populateWorld() {
 
   // === 7. NPCs (Hand-painted 2.5D sprites in default mode; GLB in ?art=classic) ===
   const npcList = [
-    ['char_chuner', [-22.8, null, 26.8], 145, '春儿', '「三少爷，粥还热着，您刚醒快趁热喝些。」'],
-    ['char_elder', [14.5, null, -0.6], 40, '演武执事', '「觉魂仪式将启，依次上前触碰觉魂碑！」'],
-    ['char_elder', [-11.0, null, 14.0], -25, '卓家管事', '「内院重地，非核心弟子不可擅闯。」'],
-    ['char_heiyuwei', [-4.6, null, -26.8], 25, '黑雨卫护卫', '「卧龙阁乃家主重地，闲人止步。」'],
-    ['char_heiyuwei', [21.8, null, -5.8], -35, '黑雨卫巡卫', '「奉家主之命护卫演武场秩序。」'],
-    ['char_merchant', [23.2, null, 24.2], 18, '摊主', '「上好元晶碎石与伤药，刚从城郊带回！」'],
-    ['char_merchant', [32.0, null, 22.0], -22, '商贩', '「万宝阁今日收灵草，价格公道。」'],
-    ['char_merchant', [43.5, null, 28.0], -55, '仓木大师', '「年轻人，眼光不错，可要看看老夫在万宝阁的藏品？」'],
+    ['char_chuner', [-22.8, null, 26.8], 145, '春儿', '「三少爷，粥还热着，您刚醒快趁热喝些。」（原著 Ch.1）'],
+    ['char_elder', [14.5, null, -0.6], 40, '演武执事', '「觉魂仪式将启，家主卓向鼎正于主位观礼，依次上前触碰觉魂碑！」（原著 Ch.1、9）'],
+    ['char_elder', [-11.0, null, 14.0], -25, '外院大总管 · 刘涛', '「外院事务归老夫统管，内院乃潜龙、白莲、黑龙、蓝魅四阁核心重地。」（原著 Ch.15–18）'],
+    ['char_heiyuwei', [-4.6, null, -26.8], 25, '黑雨卫首领 · 龙岩', '「卧龙阁乃二爷卓鼎天重地，百名黑雨卫镇守，闲人止步！」（原著 Ch.8–10）'],
+    ['char_elder', [21.8, null, -5.8], -35, '卧龙阁管家 · 乔老', '「老朽奉二爷卓鼎天之命照看规矩，觉魂大典切莫生事。」（原著 Ch.8）'],
+    ['char_merchant', [23.2, null, 24.2], 18, '坊市摊主', '「藤甲城三大家族卓、王、陈瓜分坊市，城外柳川镇的佣兵也常来采买！」（原著 Ch.27、59）'],
+    ['char_merchant', [32.0, null, 22.0], -22, '万宝阁伙计', '「这边是万宝阁，东头八角楼才是城主府为仓木大师建的交易会所！」（原著 Ch.59、73）'],
+    ['char_merchant', [43.5, null, 28.0], -55, '仓木大师', '「老夫坐镇城主府所建交易会所，内禁斗殴；小友眼光不错，可要品鉴奇珍？」（原著 Ch.59–62）'],
   ];
   window.__V82_NPCS__ = [];
   npcList.forEach(([model, pos, yaw, name, line]) => {
@@ -959,7 +1040,11 @@ function showToast(msg) {
 
 function getZoneName(p) {
   if (p.x < -19 && p.z > 16) return '破旧阁楼';
-  if (p.z < -11) return '卓家内院 · 凝香阁';
+  if (p.z < -11) {
+    if (p.x > 6) return '卓家内院 · 潜龙阁与战魂阁';
+    if (p.x < -20) return '卓家内院 · 功法阁与白莲阁';
+    return '卓家内院 · 凝香阁与卧龙阁';
+  }
   if (p.x > 6 && p.z < 10) return '卓家演武场';
   if (p.x > 16 && p.z >= 10) return '藤甲城商业街';
   return '卓家外院';

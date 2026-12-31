@@ -1,344 +1,494 @@
 {
-  "schema_version": "world-macro-v8.2",
-  "note": "已核实节点来自原著正文/仓库 canon；待核实节点来自大纲或候选列表，不作为 canon 展示。",
+  "version": "v8.3",
+  "research_counts": {
+    "verified": 29,
+    "corrected": 2,
+    "unverified": 8,
+    "total_researched": 39
+  },
   "stages": [
     {
-      "id": "stage_origin",
-      "title": "起源层 · 天铠大陆",
-      "subtitle": "开篇至东土历练（当前可探索：藤甲城）",
+      "id": "stage_1_qingshuan",
+      "title": "第一重 · 藤甲城与青玄皇朝",
+      "subtitle": "卓文起点（藤甲城三大家族卓/王/陈、城主古越天）→ 幕秦郡（乘龙号、九郡主吕景英）→ 青玄皇朝",
       "verified": true,
       "nodes": [
         {
-          "id": "tiankai_continent",
-          "name": "天铠大陆",
-          "level": "L1",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.1、Ch.335",
-          "summary": ""
-        },
-        {
-          "id": "dongtu",
-          "name": "东土",
-          "level": "L2",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.39、Ch.108、Ch.335",
-          "summary": ""
-        },
-        {
-          "id": "qingxuan_dynasty",
-          "name": "青玄皇朝",
-          "level": "L2",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.103、Ch.324、Ch.648",
-          "summary": ""
-        },
-        {
-          "id": "muqin_county",
-          "name": "幕秦郡",
-          "level": "L2",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.13、Ch.103、Ch.359",
-          "summary": ""
-        },
-        {
           "id": "tengjia_city",
-          "name": "藤甲城",
+          "name": "藤甲城（卓家·王家·陈家）",
           "level": "L3",
           "verified": true,
           "playable": true,
           "status": "verified",
-          "refs": "Ch.1、Ch.103",
-          "summary": ""
+          "refs": "第1–194章",
+          "summary": "故事起点。城主古越天为全城第一强者（Ch.91、157）；城内三大家族为卓家（家主卓向鼎，二伯卓鼎天居内院卧龙阁掌黑雨卫）、王家、陈家（Ch.59、76、155）；柳家与流炎佣兵团位于城外柳川镇（Ch.58、136）。"
         },
         {
-          "id": "qinglong_hall",
-          "name": "青龙殿",
-          "level": "L3",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.39、Ch.335",
-          "summary": ""
-        },
-        {
-          "id": "jiashen_academy",
-          "name": "嘉神学院",
-          "level": "L3",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.108、Ch.335、Ch.959",
-          "summary": ""
-        },
-        {
-          "id": "xiyu",
-          "name": "西域",
+          "id": "muqin_jun",
+          "name": "幕秦郡（乘龙号 · 元气塔）",
           "level": "L2",
           "verified": true,
           "playable": false,
           "status": "verified",
-          "refs": "Ch.335",
-          "summary": ""
+          "refs": "第156–626章",
+          "summary": "藤甲城所属大郡。幕秦侯府九郡主吕景英（Ch.160）驾乘龙头飞舟「乘龙号」（Ch.156）抵藤甲城；郡都设元气塔与奥术公会。"
         },
         {
-          "id": "nanman",
-          "name": "南蛮",
-          "level": "L2",
+          "id": "anding_city",
+          "name": "安定城",
+          "level": "L3",
           "verified": true,
           "playable": false,
           "status": "verified",
-          "refs": "Ch.335、Ch.645",
+          "refs": "第273章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_273.html",
           "summary": ""
+        },
+        {
+          "id": "yeyang_city",
+          "name": "邺阳城",
+          "level": "L3",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第273章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_273.html",
+          "summary": ""
+        },
+        {
+          "id": "qinghuo_city",
+          "name": "青火城",
+          "level": "L3",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第669章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_669.html",
+          "summary": ""
+        },
+        {
+          "id": "ouyang_city",
+          "name": "欧阳城",
+          "level": "L3",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "",
+          "sourceUrl": "",
+          "summary": "【待核实 / 非 canon】尚未在原著正文中检索到确切章节依据。"
         }
       ]
     },
     {
-      "id": "stage_upper",
-      "title": "上界 · 仓皇大世界",
-      "subtitle": "天铠星飞升后的第一重上界（仓库大纲记录，待正文核实）",
-      "verified": false,
+      "id": "stage_2_tiankai",
+      "title": "第二重 · 天铠大陆（中原 · 东土九幽境）",
+      "subtitle": "主称「中原」（Ch.335，别名中土）；九幽境（神幽境、龙幽境）归属天铠大陆东土核心（Ch.930）",
+      "verified": true,
+      "nodes": [
+        {
+          "id": "zhongyuan",
+          "name": "中原（主称 · 别名中土）",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第335章",
+          "summary": "天铠大陆核心腹地，原著主称「中原」（Ch.335），非「中土」。"
+        },
+        {
+          "id": "jiuyou_realm",
+          "name": "九幽境（东土核心）",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第930章、第1305章、第1512章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_930.html",
+          "summary": ""
+        },
+        {
+          "id": "nine_nether_shenyou",
+          "name": "神幽境（九幽境属地）",
+          "level": "L3",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第1305章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_1305.html",
+          "summary": ""
+        },
+        {
+          "id": "longyou_realm",
+          "name": "龙幽境（九幽境属地）",
+          "level": "L3",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第930章、第1305章",
+          "summary": "九幽境下属核心幽境之一，归属天铠大陆东土体系。"
+        },
+        {
+          "id": "tiankai_star",
+          "name": "天铠星",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第1817章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_1817.html",
+          "summary": ""
+        },
+        {
+          "id": "fentian_city",
+          "name": "焚天城",
+          "level": "L3",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第1580章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_1580.html",
+          "summary": ""
+        },
+        {
+          "id": "bingxue_gong",
+          "name": "冰雪宫",
+          "level": "L3",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第1585章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_1585.html",
+          "summary": ""
+        },
+        {
+          "id": "hundun_shenmiao",
+          "name": "混沌神庙",
+          "level": "L3",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第1751章、第1759章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_1751.html",
+          "summary": ""
+        },
+        {
+          "id": "four_battlefields",
+          "name": "四大战场",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第1759章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_1759.html",
+          "summary": ""
+        },
+        {
+          "id": "menghu_men",
+          "name": "猛虎门",
+          "level": "L3",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "",
+          "sourceUrl": "https://www.newton.com.tw/wiki/%E7%A5%9E%E9%AD%82%E8%87%B3%E5%B0%8A",
+          "summary": "【待核实 / 非 canon】尚未在原著正文中检索到确切章节依据。"
+        },
+        {
+          "id": "nine_holy_mansions",
+          "name": "九大圣府",
+          "level": "L2",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "",
+          "sourceUrl": "https://www.newton.com.tw/wiki/%E7%A5%9E%E9%AD%82%E8%87%B3%E5%B0%8A",
+          "summary": "【待核实 / 非 canon】尚未在原著正文中检索到确切章节依据。"
+        },
+        {
+          "id": "heihai_islands",
+          "name": "黑海岛屿",
+          "level": "L3",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "",
+          "sourceUrl": "https://www.newton.com.tw/wiki/%E7%A5%9E%E9%AD%82%E8%87%B3%E5%B0%8A",
+          "summary": "【待核实 / 非 canon】尚未在原著正文中检索到确切章节依据。"
+        },
+        {
+          "id": "jinluan_hall",
+          "name": "金銮殿",
+          "level": "L3",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "",
+          "sourceUrl": "",
+          "summary": "【待核实 / 非 canon】尚未在原著正文中检索到确切章节依据。"
+        }
+      ]
+    },
+    {
+      "id": "stage_3_canghuang",
+      "title": "第三重 · 仓皇大世界与原著纠偏",
+      "subtitle": "含 2 项原著纠偏：邹天宗为焚天宗人物非宗门（Ch.1409）；苍龙殿为真龙骨架遗迹古殿非主宰势力（Ch.801）",
+      "verified": true,
       "nodes": [
         {
           "id": "canghuang_world",
           "name": "仓皇大世界",
           "level": "L1",
-          "verified": false,
+          "verified": true,
           "playable": false,
-          "status": "unverified",
-          "refs": "Ch.1176、Ch.1223、Ch.1359",
-          "summary": ""
-        },
-        {
-          "id": "jiuyou_realm",
-          "name": "九幽境",
-          "level": "L2",
-          "verified": false,
-          "playable": false,
-          "status": "unverified",
-          "refs": "",
-          "summary": ""
+          "status": "verified",
+          "refs": "第1176–1534章",
+          "summary": "天铠大陆之上浩瀚大世界，冰火两极殿、焚天宗、天峰魔宫等超级势力林立。"
         },
         {
           "id": "canglong_hall",
-          "name": "苍龙殿",
+          "name": "苍龙殿（纠偏：真龙骨架遗迹古殿）",
           "level": "L3",
-          "verified": false,
+          "verified": true,
           "playable": false,
-          "status": "unverified",
-          "refs": "",
+          "status": "corrected",
+          "refs": "第801章、第1411章、第1442章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_801.html",
+          "summary": "【原著纠偏】"
+        },
+        {
+          "id": "zoutian_sect",
+          "name": "邹天宗（纠偏：焚天宗人物，非宗门）",
+          "level": "L3",
+          "verified": true,
+          "playable": false,
+          "status": "corrected",
+          "refs": "第1409章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_1409.html",
+          "summary": "【原著纠偏】"
+        }
+      ]
+    },
+    {
+      "id": "stage_4_tianyu",
+      "title": "第四重 · 华夏大陆与星空天域",
+      "subtitle": "飞升星海、华夏大陆（Ch.2651）、妖域（Ch.3106）、杀戮天域（Ch.3109）",
+      "verified": true,
+      "nodes": [
+        {
+          "id": "huaxia_continent",
+          "name": "华夏大陆",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第2651章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_2651.html",
           "summary": ""
         },
         {
-          "id": "heilong_city",
-          "name": "黑龙城",
-          "level": "L3",
-          "verified": false,
+          "id": "yao_domain",
+          "name": "妖域",
+          "level": "L1",
+          "verified": true,
           "playable": false,
-          "status": "unverified",
-          "refs": "Ch.1223",
+          "status": "verified",
+          "refs": "第3106章、第3282章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_3106.html",
           "summary": ""
         },
         {
-          "id": "di_tomb",
-          "name": "帝墓",
-          "level": "L3",
-          "verified": false,
+          "id": "shalu_domain",
+          "name": "杀戮天域",
+          "level": "L1",
+          "verified": true,
           "playable": false,
-          "status": "unverified",
-          "refs": "Ch.1232",
+          "status": "verified",
+          "refs": "第3109章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_3109.html",
           "summary": ""
         }
       ]
     },
     {
-      "id": "stage_middle",
-      "title": "中层 · 八大天域与星空",
-      "subtitle": "帝释、兜率、六欲、大梵、无量光、夜摩、大自在、华夏",
+      "id": "stage_5_jiewai",
+      "title": "第五重 · 界外五等界域与圣城神城",
+      "subtitle": "低/中/高/超/无敌五等界域（Ch.4107–4669）与已核实/待核实界域对照",
       "verified": true,
       "nodes": [
         {
-          "id": "eight_sky_domains",
-          "name": "八大天域",
-          "level": "L1",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.1896",
-          "summary": ""
-        },
-        {
-          "id": "dishi_domain",
-          "name": "帝释天域",
-          "level": "L2",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.1896",
-          "summary": ""
-        },
-        {
-          "id": "doushuai_domain",
-          "name": "兜率天",
-          "level": "L2",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.1896",
-          "summary": ""
-        },
-        {
-          "id": "huaxia_domain",
-          "name": "华夏天域",
-          "level": "L2",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.1887、Ch.1896",
-          "summary": ""
-        },
-        {
-          "id": "honghuang_domain",
-          "name": "洪荒天域",
-          "level": "L1",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.2515",
-          "summary": ""
-        },
-        {
-          "id": "xuanpin_domain",
-          "name": "玄牝天域",
-          "level": "L1",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.2515",
-          "summary": ""
-        }
-      ]
-    },
-    {
-      "id": "stage_high",
-      "title": "高层 · 界外百域与混沌星空",
-      "subtitle": "超等/无敌界域与太古大陆",
-      "verified": true,
-      "nodes": [
-        {
-          "id": "jiewai_baiyu",
-          "name": "界外百域",
-          "level": "L1",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.3397、Ch.3708、Ch.4102",
-          "summary": ""
-        },
-        {
-          "id": "hexu_realm",
-          "name": "赫胥界域",
-          "level": "L2",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.3708",
-          "summary": ""
-        },
-        {
-          "id": "wushen_realm",
-          "name": "巫神界域",
-          "level": "L2",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.4102",
-          "summary": ""
-        },
-        {
-          "id": "nvwa_realm",
-          "name": "女娲界域",
-          "level": "L2",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.4193",
-          "summary": ""
-        },
-        {
-          "id": "taigu_continent",
-          "name": "太古大陆",
-          "level": "L1",
-          "verified": true,
-          "playable": false,
-          "status": "verified",
-          "refs": "Ch.4505",
-          "summary": ""
-        }
-      ]
-    },
-    {
-      "id": "stage_end",
-      "title": "终局 · 重构三界",
-      "subtitle": "太一境重塑混沌星空为人界、神界、魔界（Ch.4851–4861）",
-      "verified": true,
-      "nodes": [
-        {
-          "id": "three_realms",
-          "name": "三界",
+          "id": "realm_grade_low",
+          "name": "低等界域",
           "level": "L0",
           "verified": true,
           "playable": false,
           "status": "verified",
-          "refs": "",
+          "refs": "第4107章、第4324章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4324.html",
           "summary": ""
         },
         {
-          "id": "human_realm",
-          "name": "人界",
+          "id": "realm_grade_middle",
+          "name": "中等界域",
+          "level": "L0",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第4107章、第4324章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4107.html",
+          "summary": ""
+        },
+        {
+          "id": "realm_grade_high",
+          "name": "高等界域",
+          "level": "L0",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第4241章、第4324章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4241.html",
+          "summary": ""
+        },
+        {
+          "id": "realm_grade_super",
+          "name": "超等界域",
+          "level": "L0",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第4241章、第4324章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4324.html",
+          "summary": ""
+        },
+        {
+          "id": "realm_grade_invincible",
+          "name": "无敌界域",
+          "level": "L0",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第4241章、第4640章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4241.html",
+          "summary": ""
+        },
+        {
+          "id": "guangming_realm",
+          "name": "光明界域",
           "level": "L1",
           "verified": true,
           "playable": false,
           "status": "verified",
-          "refs": "",
+          "refs": "第4107章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4107.html",
           "summary": ""
         },
         {
-          "id": "god_realm",
-          "name": "神界",
+          "id": "xuyan_realm",
+          "name": "虚阎界域",
           "level": "L1",
           "verified": true,
           "playable": false,
           "status": "verified",
-          "refs": "",
+          "refs": "第4307章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4307.html",
           "summary": ""
         },
         {
-          "id": "demon_realm",
-          "name": "魔界",
+          "id": "xuyan_divine_city",
+          "name": "虚阎神城",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第4307章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4307.html",
+          "summary": ""
+        },
+        {
+          "id": "wushen_holy_city",
+          "name": "巫神圣城",
+          "level": "L2",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第4115章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4115.html",
+          "summary": ""
+        },
+        {
+          "id": "zixuan_realm",
+          "name": "紫璇界域",
           "level": "L1",
           "verified": true,
           "playable": false,
           "status": "verified",
-          "refs": "",
+          "refs": "第4324章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4324.html",
           "summary": ""
         },
         {
-          "id": "zhuowen_great_world",
-          "name": "卓文开辟的大世界",
+          "id": "canglan_realm",
+          "name": "沧澜界域",
           "level": "L1",
           "verified": true,
           "playable": false,
           "status": "verified",
-          "refs": "",
+          "refs": "第4470章、第4639章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4639.html",
           "summary": ""
+        },
+        {
+          "id": "yigui_realm",
+          "name": "异鬼界域",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第4664章、第4669章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4669.html",
+          "summary": ""
+        },
+        {
+          "id": "shenran_realm",
+          "name": "神燃界域",
+          "level": "L1",
+          "verified": true,
+          "playable": false,
+          "status": "verified",
+          "refs": "第4664章、第4669章",
+          "sourceUrl": "https://www.ttkan.co/novel/pagea/shenhunzhizun-bayi_4664.html",
+          "summary": ""
+        },
+        {
+          "id": "ziling_realm",
+          "name": "紫菱界域",
+          "level": "L1",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "第4471章（和图书目录题《紫菱神城》）",
+          "sourceUrl": "https://www.hetubook.com/book/4959/index.html",
+          "summary": "【待核实 / 非 canon】尚未在原著正文中检索到确切章节依据。"
+        },
+        {
+          "id": "canglan_hall",
+          "name": "沧澜圣殿",
+          "level": "L2",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "",
+          "sourceUrl": "",
+          "summary": "【待核实 / 非 canon】尚未在原著正文中检索到确切章节依据。"
+        },
+        {
+          "id": "yuanshi_space",
+          "name": "原始空间",
+          "level": "L0",
+          "verified": false,
+          "playable": false,
+          "status": "unverified",
+          "refs": "待核实",
+          "summary": "【待核实 / 非 canon】原著终局前界外大纲词条，尚无直接章节正文核实记录。"
         }
       ]
     }

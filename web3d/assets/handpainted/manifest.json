@@ -1,6 +1,6 @@
 {
   "name": "神魂至尊 — 藤甲城卓家外院 hand-painted 2.5D sprite pack",
-  "version": 1,
+  "version": "v8.3",
   "style_reference": "raw/concept_style_v2.jpg",
   "layer": "game_design",
   "description": "Decorative game-design assets; not assertions about novel canon.",
@@ -760,7 +760,7 @@
         4
       ],
       "layer": "canon",
-      "note": "卧龙阁（原著第1-11章：卓鼎天居所，气派胜于普通殿宇）",
+      "note": "卧龙阁（原著第8-10章：二伯卓鼎天内院深处宅院，非家主正殿，黑雨卫百人亲卫拱卫）",
       "bytes": 185026
     },
     {
@@ -960,7 +960,7 @@
         4
       ],
       "layer": "game_design",
-      "note": "万宝阁三层八角阁楼",
+      "note": "交易会所 · 仓木大师（城主府于城中心为三品奥术师仓木大师所建，Ch.59-62；万宝阁为独立商阁 Ch.73）",
       "bytes": 162148
     },
     {
@@ -1282,6 +1282,101 @@
       "layer": "game_design",
       "note": "藤甲城商贩/摊主 · 背侧 3/4 (NE/NW)",
       "bytes": 28788
+    },
+    {
+      "id": "building_gongfa_tower",
+      "category": "buildings",
+      "file": "building_gongfa_tower.webp",
+      "pixel_size": {
+        "width": 370,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.87
+      ],
+      "footprint": [
+        4,
+        4
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.25"
+      ],
+      "note": "功法阁（原著第25章：卓家内院深处占地宽广、似塔状之阁楼，造型与落位为 game_design）",
+      "bytes": 62350
+    },
+    {
+      "id": "building_zhongli_tower",
+      "category": "buildings",
+      "file": "building_zhongli_tower.webp",
+      "pixel_size": {
+        "width": 285,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.89
+      ],
+      "footprint": [
+        3,
+        3
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.72",
+        "Ch.73"
+      ],
+      "note": "战魂阁 · 三层重力塔（原著第72-73章：三层重力修炼古塔，造型与落位为 game_design）",
+      "bytes": 53120
+    },
+    {
+      "id": "prop_hualong_pool",
+      "category": "props",
+      "file": "prop_hualong_pool.webp",
+      "pixel_size": {
+        "width": 384,
+        "height": 336
+      },
+      "anchor": [
+        0.5,
+        0.78
+      ],
+      "footprint": [
+        3,
+        3
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.40"
+      ],
+      "note": "化龙池（原著第40章：卓家秘地金黄龙血小池，造型与落位为 game_design）",
+      "bytes": 46124
+    },
+    {
+      "id": "prop_qianlong_stele_lions",
+      "category": "props",
+      "file": "prop_qianlong_stele_lions.webp",
+      "pixel_size": {
+        "width": 285,
+        "height": 384
+      },
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.16",
+        "Ch.17",
+        "Ch.18"
+      ],
+      "note": "潜龙阁前广场高大石碑与双石狮（原著第16-18章，造型与落位为 game_design）",
+      "bytes": 35628
     }
   ]
 }
