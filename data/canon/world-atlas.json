@@ -2,68 +2,591 @@
   "schemaVersion": "2.0",
   "source": "《神魂至尊》（作者：八异，共 4,861 章，本地全文 TXT 核验）",
   "hierarchyLevels": [
-    { "code": "L0", "name": "宇宙世界层", "desc": "不同世界、位面、星空与界外百域" },
-    { "code": "L1", "name": "大世界层", "desc": "大陆、天域、星域、大型界域" },
-    { "code": "L2", "name": "区域层", "desc": "皇朝、郡域、宗门领地、大型山脉" },
-    { "code": "L3", "name": "自由探索层", "desc": "城池、家族、森林、荒地、岛屿" },
-    { "code": "L4", "name": "独立场景层", "desc": "建筑内部、秘境、洞府、塔内空间" }
+    {
+      "code": "L0",
+      "name": "宇宙世界层",
+      "desc": "不同世界、位面、星空与界外百域"
+    },
+    {
+      "code": "L1",
+      "name": "大世界层",
+      "desc": "大陆、天域、星域、大型界域"
+    },
+    {
+      "code": "L2",
+      "name": "区域层",
+      "desc": "皇朝、郡域、宗门领地、大型山脉"
+    },
+    {
+      "code": "L3",
+      "name": "自由探索层",
+      "desc": "城池、家族、森林、荒地、岛屿"
+    },
+    {
+      "code": "L4",
+      "name": "独立场景层",
+      "desc": "建筑内部、秘境、洞府、塔内空间"
+    }
   ],
   "nodes": [
-    { "id": "tiankai_continent", "name": "天铠大陆", "level": "L1", "parent_id": null, "coordinates": null, "canon_verified": true, "source_chapters": [1, 335], "factions": ["青龙殿", "嘉神学院", "焚天宗", "奥术师公会"], "note": "五大区域：东土、西域、南蛮、北极、中原" },
-    { "id": "dongtu", "name": "东土", "level": "L2", "parent_id": "tiankai_continent", "coordinates": null, "canon_verified": true, "source_chapters": [39, 108, 335], "factions": ["青龙殿", "嘉神学院", "青玄皇朝"] },
-    { "id": "jiashen_academy", "name": "嘉神学院", "level": "L3", "parent_id": "dongtu", "coordinates": null, "canon_verified": true, "source_chapters": [108, 335, 959], "factions": ["嘉神学院"], "note": "东土势力次于青龙殿，后涉嘉神岛苦海无涯帆船航行" },
-    { "id": "nanman", "name": "南蛮", "level": "L2", "parent_id": "tiankai_continent", "coordinates": null, "canon_verified": true, "source_chapters": [335, 644, 645], "factions": ["焚天宗"] },
-    { "id": "qingshuan_empire", "name": "青玄皇朝", "level": "L2", "parent_id": "dongtu", "coordinates": null, "canon_verified": true, "source_chapters": [103, 324, 627], "factions": ["皇室（青帝）"], "note": "九郡制；皇都郡占皇朝约三分之一面积" },
-    { "id": "huangdu_jun", "name": "皇都郡", "level": "L2", "parent_id": "qingshuan_empire", "coordinates": null, "canon_verified": true, "source_chapters": [103, 324, 627], "factions": ["青帝"] },
-    { "id": "muqin_jun", "name": "幕秦郡", "level": "L2", "parent_id": "qingshuan_empire", "coordinates": null, "canon_verified": true, "source_chapters": [103, 325, 356], "factions": ["幕秦侯府", "百川侯府", "陨星苑", "玉女星苑", "奥术师公会"] },
-    { "id": "tengjia_city", "name": "藤甲城", "level": "L3", "parent_id": "muqin_jun", "coordinates": null, "canon_verified": true, "source_chapters": [1, 2, 6, 103], "factions": ["城主府", "卓家", "王家", "柳家"] },
-    { "id": "zhuo_old_house", "name": "卓家外院 · 破旧阁楼与屋顶", "level": "L4", "parent_id": "tengjia_city", "coordinates": null, "canon_verified": true, "source_chapters": [1, 6], "npcs": ["卓文", "春儿"] },
-    { "id": "duanyan_city", "name": "断岩城", "level": "L3", "parent_id": "muqin_jun", "coordinates": null, "canon_verified": true, "source_chapters": [220, 270, 295, 306], "factions": ["奥术公会分部", "城主府", "玄宝阁", "赵家", "林家"] },
-    { "id": "blood_swamp", "name": "血色沼泽 · 九极皇元池", "level": "L4", "parent_id": "muqin_jun", "coordinates": null, "canon_verified": true, "source_chapters": [301, 306, 318], "factions": ["断岩城", "安定城"] },
-    { "id": "sandrock_island", "name": "砂岩岛（飞升岛）", "level": "L4", "parent_id": "muqin_jun", "coordinates": null, "canon_verified": true, "source_chapters": [356, 357, 372], "note": "元气塔第一层千座飞升岛之一，单岛面积堪比三分之一幕秦郡" },
-    { "id": "muqin_other_cities", "name": "幕秦郡他城及诸岛", "level": "L3", "parent_id": "muqin_jun", "coordinates": null, "canon_verified": true, "source_chapters": [325, 356], "note": "原文另载流觞城（Ch.325）、番碧城/玉商城/辟谷城/金银岛/黑风岛（Ch.356）" },
-    { "id": "canghuang_world", "name": "仓皇大世界", "level": "L1", "parent_id": null, "coordinates": null, "canon_verified": true, "source_chapters": [1176, 1223, 1359, 1534], "factions": ["苍龙殿", "冰火两极殿", "邹天宗", "焚天宗"] },
-    { "id": "eight_heaven_domains", "name": "八大天域", "level": "L0", "parent_id": null, "coordinates": null, "canon_verified": true, "source_chapters": [1896, 2025], "note": "帝释天域（最强）、兜率天、六欲天、大梵天、无量光天、夜摩天、大自在天、华夏天域" },
-    { "id": "honghuang_domain", "name": "洪荒天域", "level": "L1", "parent_id": "eight_heaven_domains", "coordinates": null, "canon_verified": true, "source_chapters": [2515], "note": "高于八大天域的星空核心位面，众多种族汇聚" },
-    { "id": "xuanpin_domain", "name": "玄牝天域（第九天域）", "level": "L1", "parent_id": null, "coordinates": null, "canon_verified": true, "source_chapters": [2515], "note": "人族大本营，由洪荒天域分裂而出，隔域外星空与天堑" },
-    { "id": "jiewai_baiyu", "name": "界外百域", "level": "L0", "parent_id": null, "coordinates": null, "canon_verified": true, "source_chapters": [3397, 3708, 4032, 4193, 4325, 4505], "factions": ["洪武圣宗", "女娲氏族", "赫胥氏族", "紫璇氏族", "太古天道院"] },
-    { "id": "hexu_city", "name": "赫胥神城", "level": "L3", "parent_id": "jiewai_baiyu", "coordinates": null, "canon_verified": true, "source_chapters": [4032, 4033], "note": "位于赫胥界域正上空数亿公里" },
-    { "id": "wujin_mountains", "name": "乌金山脉 · 七情六欲山", "level": "L2", "parent_id": "jiewai_baiyu", "coordinates": null, "canon_verified": true, "source_chapters": [4193], "note": "位于女娲界域西北部" },
-    { "id": "taigu_continent", "name": "太古大陆", "level": "L1", "parent_id": "jiewai_baiyu", "coordinates": null, "canon_verified": true, "source_chapters": [4505], "factions": ["太古天道院"], "note": "约八成巨峰构成，含南部码头、神舰交通、百万人口凌霄村" }
+    {
+      "id": "tiankai_continent",
+      "name": "天铠大陆",
+      "level": "L1",
+      "parent_id": null,
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        1,
+        335
+      ],
+      "factions": [
+        "青龙殿",
+        "嘉神学院",
+        "焚天宗",
+        "奥术师公会"
+      ],
+      "note": "五大区域：东土、西域、南蛮、北极、中原"
+    },
+    {
+      "id": "dongtu",
+      "name": "东土",
+      "level": "L2",
+      "parent_id": "tiankai_continent",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        39,
+        108,
+        335
+      ],
+      "factions": [
+        "青龙殿",
+        "嘉神学院",
+        "青玄皇朝"
+      ]
+    },
+    {
+      "id": "jiashen_academy",
+      "name": "嘉神学院",
+      "level": "L3",
+      "parent_id": "dongtu",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        108,
+        335,
+        959
+      ],
+      "factions": [
+        "嘉神学院"
+      ],
+      "note": "东土势力次于青龙殿，后涉嘉神岛苦海无涯帆船航行"
+    },
+    {
+      "id": "nanman",
+      "name": "南蛮",
+      "level": "L2",
+      "parent_id": "tiankai_continent",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        335,
+        644,
+        645
+      ],
+      "factions": [
+        "焚天宗"
+      ]
+    },
+    {
+      "id": "qingshuan_empire",
+      "name": "青玄皇朝",
+      "level": "L2",
+      "parent_id": "dongtu",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        103,
+        324,
+        627
+      ],
+      "factions": [
+        "皇室（青帝）"
+      ],
+      "note": "九郡制；皇都郡占皇朝约三分之一面积"
+    },
+    {
+      "id": "huangdu_jun",
+      "name": "皇都郡",
+      "level": "L2",
+      "parent_id": "qingshuan_empire",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        103,
+        324,
+        627
+      ],
+      "factions": [
+        "青帝"
+      ]
+    },
+    {
+      "id": "muqin_jun",
+      "name": "幕秦郡",
+      "level": "L2",
+      "parent_id": "qingshuan_empire",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        103,
+        325,
+        356
+      ],
+      "factions": [
+        "幕秦侯府",
+        "百川侯府",
+        "陨星苑",
+        "玉女星苑",
+        "奥术师公会"
+      ]
+    },
+    {
+      "id": "tengjia_city",
+      "name": "藤甲城",
+      "level": "L3",
+      "parent_id": "muqin_jun",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        1,
+        2,
+        6,
+        59,
+        76,
+        91,
+        155,
+        156,
+        160
+      ],
+      "factions": [
+        "城主府（古越天）",
+        "卓家（卓向鼎）",
+        "王家",
+        "陈家"
+      ],
+      "note": "城内三大家族为卓、王、陈（Ch.59、76、155）；柳家与流炎佣兵团驻城外柳川镇（Ch.58、136）。"
+    },
+    {
+      "id": "zhuo_old_house",
+      "name": "卓家外院 · 破旧阁楼与屋顶",
+      "level": "L4",
+      "parent_id": "tengjia_city",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        1,
+        6
+      ],
+      "npcs": [
+        "卓文",
+        "春儿"
+      ]
+    },
+    {
+      "id": "duanyan_city",
+      "name": "断岩城",
+      "level": "L3",
+      "parent_id": "muqin_jun",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        220,
+        270,
+        295,
+        306
+      ],
+      "factions": [
+        "奥术公会分部",
+        "城主府",
+        "玄宝阁",
+        "赵家",
+        "林家"
+      ]
+    },
+    {
+      "id": "blood_swamp",
+      "name": "血色沼泽 · 九极皇元池",
+      "level": "L4",
+      "parent_id": "muqin_jun",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        301,
+        306,
+        318
+      ],
+      "factions": [
+        "断岩城",
+        "安定城"
+      ]
+    },
+    {
+      "id": "sandrock_island",
+      "name": "砂岩岛（飞升岛）",
+      "level": "L4",
+      "parent_id": "muqin_jun",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        356,
+        357,
+        372
+      ],
+      "note": "元气塔第一层千座飞升岛之一，单岛面积堪比三分之一幕秦郡"
+    },
+    {
+      "id": "muqin_other_cities",
+      "name": "幕秦郡他城及诸岛",
+      "level": "L3",
+      "parent_id": "muqin_jun",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        325,
+        356
+      ],
+      "note": "原文另载流觞城（Ch.325）、番碧城/玉商城/辟谷城/金银岛/黑风岛（Ch.356）"
+    },
+    {
+      "id": "canghuang_world",
+      "name": "仓皇大世界",
+      "level": "L1",
+      "parent_id": null,
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        801,
+        1176,
+        1223,
+        1359,
+        1409,
+        1411,
+        1442,
+        1534
+      ],
+      "factions": [
+        "冰火两极殿",
+        "焚天宗",
+        "天峰魔宫"
+      ],
+      "note": "原著核实：邹天宗为焚天宗人物（Ch.1409），非宗门；苍龙殿为真龙骨架内古殿遗迹（Ch.801、1411），非主宰势力。"
+    },
+    {
+      "id": "eight_heaven_domains",
+      "name": "八大天域",
+      "level": "L0",
+      "parent_id": null,
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        1896,
+        2025
+      ],
+      "note": "帝释天域（最强）、兜率天、六欲天、大梵天、无量光天、夜摩天、大自在天、华夏天域"
+    },
+    {
+      "id": "honghuang_domain",
+      "name": "洪荒天域",
+      "level": "L1",
+      "parent_id": "eight_heaven_domains",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        2515
+      ],
+      "note": "高于八大天域的星空核心位面，众多种族汇聚"
+    },
+    {
+      "id": "xuanpin_domain",
+      "name": "玄牝天域（第九天域）",
+      "level": "L1",
+      "parent_id": null,
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        2515
+      ],
+      "note": "人族大本营，由洪荒天域分裂而出，隔域外星空与天堑"
+    },
+    {
+      "id": "jiewai_baiyu",
+      "name": "界外百域",
+      "level": "L0",
+      "parent_id": null,
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        3397,
+        3708,
+        4032,
+        4193,
+        4325,
+        4505
+      ],
+      "factions": [
+        "洪武圣宗",
+        "女娲氏族",
+        "赫胥氏族",
+        "紫璇氏族",
+        "太古天道院"
+      ]
+    },
+    {
+      "id": "hexu_city",
+      "name": "赫胥神城",
+      "level": "L3",
+      "parent_id": "jiewai_baiyu",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        4032,
+        4033
+      ],
+      "note": "位于赫胥界域正上空数亿公里"
+    },
+    {
+      "id": "wujin_mountains",
+      "name": "乌金山脉 · 七情六欲山",
+      "level": "L2",
+      "parent_id": "jiewai_baiyu",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        4193
+      ],
+      "note": "位于女娲界域西北部"
+    },
+    {
+      "id": "taigu_continent",
+      "name": "太古大陆",
+      "level": "L1",
+      "parent_id": "jiewai_baiyu",
+      "coordinates": null,
+      "canon_verified": true,
+      "source_chapters": [
+        4505
+      ],
+      "factions": [
+        "太古天道院"
+      ],
+      "note": "约八成巨峰构成，含南部码头、神舰交通、百万人口凌霄村"
+    }
   ],
   "relations": [
-    { "subject": "藤甲城", "relation": "隶属", "object": "幕秦郡", "chapter": 103, "status": "原文明确" },
-    { "subject": "皇都郡", "relation": "面积占比", "object": "青玄皇朝约三分之一", "chapter": 324, "status": "原文明确" },
-    { "subject": "飞升岛（砂岩岛）", "relation": "单岛规模", "object": "约三分之一幕秦郡", "chapter": 357, "status": "原文明确" },
-    { "subject": "嘉神学院", "relation": "东土地位", "object": "次于青龙殿", "chapter": 335, "status": "原文明确" },
-    { "subject": "赫胥神城", "relation": "垂直方位", "object": "赫胥界域正上空数亿公里", "chapter": 4032, "status": "原文明确" },
-    { "subject": "七情六欲山", "relation": "位于", "object": "乌金山脉（女娲界域西北）", "chapter": 4193, "status": "原文明确" },
-    { "subject": "史染神城", "relation": "古传送阵直连", "object": "紫璇圣城", "chapter": 4325, "status": "原文明确" },
-    { "subject": "玄牝天域", "relation": "来源", "object": "从洪荒天域分裂而来", "chapter": 2515, "status": "原文明确" }
+    {
+      "subject": "藤甲城",
+      "relation": "隶属",
+      "object": "幕秦郡",
+      "chapter": 103,
+      "status": "原文明确"
+    },
+    {
+      "subject": "皇都郡",
+      "relation": "面积占比",
+      "object": "青玄皇朝约三分之一",
+      "chapter": 324,
+      "status": "原文明确"
+    },
+    {
+      "subject": "飞升岛（砂岩岛）",
+      "relation": "单岛规模",
+      "object": "约三分之一幕秦郡",
+      "chapter": 357,
+      "status": "原文明确"
+    },
+    {
+      "subject": "嘉神学院",
+      "relation": "东土地位",
+      "object": "次于青龙殿",
+      "chapter": 335,
+      "status": "原文明确"
+    },
+    {
+      "subject": "赫胥神城",
+      "relation": "垂直方位",
+      "object": "赫胥界域正上空数亿公里",
+      "chapter": 4032,
+      "status": "原文明确"
+    },
+    {
+      "subject": "七情六欲山",
+      "relation": "位于",
+      "object": "乌金山脉（女娲界域西北）",
+      "chapter": 4193,
+      "status": "原文明确"
+    },
+    {
+      "subject": "史染神城",
+      "relation": "古传送阵直连",
+      "object": "紫璇圣城",
+      "chapter": 4325,
+      "status": "原文明确"
+    },
+    {
+      "subject": "玄牝天域",
+      "relation": "来源",
+      "object": "从洪荒天域分裂而来",
+      "chapter": 2515,
+      "status": "原文明确"
+    }
   ],
   "resources": [
-    { "id": "res_crystal", "name": "淬炼晶玉（翠晶玉）", "type": "矿产", "location": "砂岩岛地下甬道", "chapter": 372, "detail": "火红色似火焰，岩浆淬炼形成", "coordinates": null },
-    { "id": "res_garden", "name": "庄园药园灵药", "type": "药材", "location": "庄园药园", "chapter": 537, "detail": "大量不同品阶灵药", "coordinates": null },
-    { "id": "res_inherit", "name": "五座远古传承", "type": "传承", "location": "元气塔第四层", "chapter": 544, "detail": "核心区域五座远古传承", "coordinates": null },
-    { "id": "res_pill", "name": "天然神丹", "type": "丹药", "location": "丹炉星域 · 神丹秘境", "chapter": 2354, "detail": "天地自行形成，蕴含星空规则", "coordinates": null },
-    { "id": "res_herb_valley", "name": "神药谷神药", "type": "灵药", "location": "丹阵塔塔顶 · 神药谷", "chapter": 2818, "detail": "开放一千名额，获五株神药自动传送离开", "coordinates": null },
-    { "id": "res_greenstone", "name": "碧石矿脉", "type": "矿产", "location": "死亡峡谷深处", "chapter": 3135, "detail": "角色感应到的深谷矿脉", "coordinates": null }
+    {
+      "id": "res_crystal",
+      "name": "淬炼晶玉（翠晶玉）",
+      "type": "矿产",
+      "location": "砂岩岛地下甬道",
+      "chapter": 372,
+      "detail": "火红色似火焰，岩浆淬炼形成",
+      "coordinates": null
+    },
+    {
+      "id": "res_garden",
+      "name": "庄园药园灵药",
+      "type": "药材",
+      "location": "庄园药园",
+      "chapter": 537,
+      "detail": "大量不同品阶灵药",
+      "coordinates": null
+    },
+    {
+      "id": "res_inherit",
+      "name": "五座远古传承",
+      "type": "传承",
+      "location": "元气塔第四层",
+      "chapter": 544,
+      "detail": "核心区域五座远古传承",
+      "coordinates": null
+    },
+    {
+      "id": "res_pill",
+      "name": "天然神丹",
+      "type": "丹药",
+      "location": "丹炉星域 · 神丹秘境",
+      "chapter": 2354,
+      "detail": "天地自行形成，蕴含星空规则",
+      "coordinates": null
+    },
+    {
+      "id": "res_herb_valley",
+      "name": "神药谷神药",
+      "type": "灵药",
+      "location": "丹阵塔塔顶 · 神药谷",
+      "chapter": 2818,
+      "detail": "开放一千名额，获五株神药自动传送离开",
+      "coordinates": null
+    },
+    {
+      "id": "res_greenstone",
+      "name": "碧石矿脉",
+      "type": "矿产",
+      "location": "死亡峡谷深处",
+      "chapter": 3135,
+      "detail": "角色感应到的深谷矿脉",
+      "coordinates": null
+    }
   ],
   "quest_nodes": [
-    { "id": "q_001", "chapter": 1, "scene": "tengjia-city", "title": "残破玉鼎觉醒", "summary": "卓文在卓家外院破旧阁楼醒来，春儿照料，觉醒玉鼎铠魂。" },
-    { "id": "q_002", "chapter": 6, "scene": "tengjia-city", "title": "破屋屋顶打坐突破", "summary": "夜深不扰春儿，登破旧阁楼屋顶盘膝调息突破。" },
-    { "id": "q_003", "chapter": 13, "scene": "tengjia-city", "title": "三生铠魂碎碑", "summary": "演武场觉魂碑前触发异象，震裂觉魂碑。" },
-    { "id": "q_004", "chapter": 55, "scene": "annihilation-forest", "title": "血煞岩夺宝", "summary": "柳家联手佣兵联盟闯入血煞岩。" },
-    { "id": "q_005", "chapter": 140, "scene": "annihilation-forest", "title": "天煞冥眼 · 远古洞府", "summary": "绝地旋涡开启远古洞府，三件中级灵宝现世。" },
-    { "id": "q_006", "chapter": 270, "scene": "duanyan-city", "title": "奥术大典 · 灵咒塔", "summary": "闯九层灵咒塔禁制，赢取第八层四品元阵。" },
-    { "id": "q_007", "chapter": 306, "scene": "blood-swamp", "title": "三局两胜争皇元池", "summary": "断岩城与安定城对峙，争抢三滴皇极精血圣池。" },
-    { "id": "q_008", "chapter": 357, "scene": "sandrock-island", "title": "砂岩岛飞升突围", "summary": "突破四大高级城池围堵，夺得圣城中枢晋级元气塔二层。" },
-    { "id": "q_009", "chapter": 460, "scene": "muqin-capital", "title": "元气塔百强出征", "summary": "郡都放榜，登乘风号北上皇都迎战九郡大战。" }
+    {
+      "id": "q_001",
+      "chapter": 1,
+      "scene": "tengjia-city",
+      "title": "残破玉鼎觉醒",
+      "summary": "卓文在卓家外院破旧阁楼醒来，春儿照料，觉醒玉鼎铠魂。"
+    },
+    {
+      "id": "q_002",
+      "chapter": 6,
+      "scene": "tengjia-city",
+      "title": "破屋屋顶打坐突破",
+      "summary": "夜深不扰春儿，登破旧阁楼屋顶盘膝调息突破。"
+    },
+    {
+      "id": "q_003",
+      "chapter": 13,
+      "scene": "tengjia-city",
+      "title": "三生铠魂碎碑",
+      "summary": "演武场觉魂碑前触发异象，震裂觉魂碑。"
+    },
+    {
+      "id": "q_004",
+      "chapter": 55,
+      "scene": "annihilation-forest",
+      "title": "血煞岩夺宝",
+      "summary": "柳家联手佣兵联盟闯入血煞岩。"
+    },
+    {
+      "id": "q_005",
+      "chapter": 140,
+      "scene": "annihilation-forest",
+      "title": "天煞冥眼 · 远古洞府",
+      "summary": "绝地旋涡开启远古洞府，三件中级灵宝现世。"
+    },
+    {
+      "id": "q_006",
+      "chapter": 270,
+      "scene": "duanyan-city",
+      "title": "奥术大典 · 灵咒塔",
+      "summary": "闯九层灵咒塔禁制，赢取第八层四品元阵。"
+    },
+    {
+      "id": "q_007",
+      "chapter": 306,
+      "scene": "blood-swamp",
+      "title": "三局两胜争皇元池",
+      "summary": "断岩城与安定城对峙，争抢三滴皇极精血圣池。"
+    },
+    {
+      "id": "q_008",
+      "chapter": 357,
+      "scene": "sandrock-island",
+      "title": "砂岩岛飞升突围",
+      "summary": "突破四大高级城池围堵，夺得圣城中枢晋级元气塔二层。"
+    },
+    {
+      "id": "q_009",
+      "chapter": 460,
+      "scene": "muqin-capital",
+      "title": "元气塔百强出征",
+      "summary": "郡都放榜，登乘龙号北上皇都迎战九郡大战。"
+    }
   ],
   "correction_log": [
-    { "item": "焚天宗章节", "external_claim": "Ch.335", "verified_finding": "Ch.335 含五域/青龙殿/嘉神学院，未出现焚天宗；焚天宗首见于 Ch.644–645", "action": "按原文修正" },
-    { "item": "破屋屋顶打坐", "external_claim": "前六章（未指定具体章）", "verified_finding": "明确位于 Ch.6", "action": "补全章节索引" },
-    { "item": "皇都郡三分之一面积", "external_claim": "皇都郡疆域占青玄皇朝三分之一", "verified_finding": "原文 Ch.324 确有记载", "action": "核实入库" },
-    { "item": "砂岩岛定位", "external_claim": "元气塔之争相关特殊地图", "verified_finding": "原文 Ch.357 明确其为元气塔第一层无尽海洋千座飞升岛之一，单岛面积堪比三分之一幕秦郡", "action": "已同步至场景与宏观舆图" }
+    {
+      "item": "焚天宗章节",
+      "external_claim": "Ch.335",
+      "verified_finding": "Ch.335 含五域/青龙殿/嘉神学院，未出现焚天宗；焚天宗首见于 Ch.644–645",
+      "action": "按原文修正"
+    },
+    {
+      "item": "破屋屋顶打坐",
+      "external_claim": "前六章（未指定具体章）",
+      "verified_finding": "明确位于 Ch.6",
+      "action": "补全章节索引"
+    },
+    {
+      "item": "皇都郡三分之一面积",
+      "external_claim": "皇都郡疆域占青玄皇朝三分之一",
+      "verified_finding": "原文 Ch.324 确有记载",
+      "action": "核实入库"
+    },
+    {
+      "item": "砂岩岛定位",
+      "external_claim": "元气塔之争相关特殊地图",
+      "verified_finding": "原文 Ch.357 明确其为元气塔第一层无尽海洋千座飞升岛之一，单岛面积堪比三分之一幕秦郡",
+      "action": "已同步至场景与宏观舆图"
+    }
   ]
 }

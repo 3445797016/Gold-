@@ -13,10 +13,34 @@
       "parent": null,
       "breadcrumb": "L0 诸天界域",
       "edges": [
-        { "from": "tiankai", "to": "canghuang", "label": "破空飞升 · Ch.1176", "style": "ascend", "labelOffset": 0.5 },
-        { "from": "canghuang", "to": "tianyu", "label": "十八层天梯 · Ch.2025", "style": "ascend", "labelOffset": 0.5 },
-        { "from": "tianyu", "to": "jiewai", "label": "界外星门 · Ch.3397", "style": "ascend", "labelOffset": 0.5 },
-        { "from": "jiewai", "to": "shen_sheng", "label": "终局决战 · Ch.4850+", "style": "myth", "labelOffset": 0.62 }
+        {
+          "from": "tiankai",
+          "to": "canghuang",
+          "label": "破空飞升 · Ch.1176",
+          "style": "ascend",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "canghuang",
+          "to": "tianyu",
+          "label": "十八层天梯 · Ch.2025",
+          "style": "ascend",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "tianyu",
+          "to": "jiewai",
+          "label": "界外星门 · Ch.3397",
+          "style": "ascend",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "jiewai",
+          "to": "shen_sheng",
+          "label": "终局决战 · Ch.4850+",
+          "style": "myth",
+          "labelOffset": 0.62
+        }
       ],
       "nodes": [
         {
@@ -44,9 +68,9 @@
           "radius": 32,
           "color": "#456e8f",
           "chapter": "第1176–1870章",
-          "realm": "圣人 / 苍龙殿主宰",
-          "faction": "冰火两极殿 · 邹天宗 · 天峰魔宫 · 焚天宗",
-          "summary": "天铠大陆之上的浩瀚大世界，苍龙殿、冰火两极殿、邹天宗、黑龙城（原大仓城，Ch.1223）及九十九府域汇聚。",
+          "realm": "圣人 / 焚天宗 · 冰火两极殿等大势力",
+          "faction": "冰火两极殿 · 焚天宗（含邹天宗等强者） · 天峰魔宫 · 苍龙殿遗迹",
+          "summary": "天铠大陆之上的浩瀚大世界（Ch.1176–1534）。注：苍龙殿实为真龙骨架内雕凿的古殿遗迹（Ch.801、1411、1442），非主宰宗门；邹天宗为焚天宗人物名（Ch.1409），非宗门。",
           "drillLayer": null
         },
         {
@@ -55,7 +79,7 @@
           "type": "starfield",
           "badge": "L1 · 可下钻",
           "x": 0.61,
-          "y": 0.40,
+          "y": 0.4,
           "radius": 36,
           "color": "#8e5f36",
           "chapter": "第1887–3200章",
@@ -106,18 +130,83 @@
       "parent": "universe",
       "breadcrumb": "L1 天铠大陆",
       "regions": [
-        { "label": "北 极", "x": 0.49, "y": 0.16, "rx": 0.22, "ry": 0.10, "color": "rgba(118, 152, 168, 0.24)" },
-        { "label": "西 域", "x": 0.19, "y": 0.48, "rx": 0.15, "ry": 0.20, "color": "rgba(179, 146, 98, 0.22)" },
-        { "label": "中 原", "x": 0.49, "y": 0.48, "rx": 0.18, "ry": 0.17, "color": "rgba(155, 165, 128, 0.22)" },
-        { "label": "东 土", "x": 0.79, "y": 0.49, "rx": 0.17, "ry": 0.26, "color": "rgba(56, 125, 108, 0.26)" },
-        { "label": "南 蛮", "x": 0.49, "y": 0.82, "rx": 0.22, "ry": 0.11, "color": "rgba(176, 96, 72, 0.22)" }
+        {
+          "label": "北 极",
+          "x": 0.49,
+          "y": 0.16,
+          "rx": 0.22,
+          "ry": 0.1,
+          "color": "rgba(118, 152, 168, 0.24)"
+        },
+        {
+          "label": "西 域",
+          "x": 0.19,
+          "y": 0.48,
+          "rx": 0.15,
+          "ry": 0.2,
+          "color": "rgba(179, 146, 98, 0.22)"
+        },
+        {
+          "label": "中 原",
+          "x": 0.49,
+          "y": 0.48,
+          "rx": 0.18,
+          "ry": 0.17,
+          "color": "rgba(155, 165, 128, 0.22)"
+        },
+        {
+          "label": "东 土",
+          "x": 0.79,
+          "y": 0.49,
+          "rx": 0.17,
+          "ry": 0.26,
+          "color": "rgba(56, 125, 108, 0.26)"
+        },
+        {
+          "label": "南 蛮",
+          "x": 0.49,
+          "y": 0.82,
+          "rx": 0.22,
+          "ry": 0.11,
+          "color": "rgba(176, 96, 72, 0.22)"
+        }
       ],
       "edges": [
-        { "from": "qinglong", "to": "jiashen", "label": "东土次席", "style": "territory", "labelOffset": 0.5 },
-        { "from": "qinglong", "to": "qingshuan", "label": "统御疆域", "style": "territory", "labelOffset": 0.5 },
-        { "from": "qingshuan", "to": "fentian", "label": "南蛮来使", "style": "route", "labelOffset": 0.52 },
-        { "from": "central_hub", "to": "aoshu_hq", "label": "公会脉络", "style": "guild", "labelOffset": 0.5 },
-        { "from": "aoshu_hq", "to": "qingshuan", "label": "奥术分部", "style": "guild", "labelOffset": 0.5 }
+        {
+          "from": "qinglong",
+          "to": "jiashen",
+          "label": "东土次席",
+          "style": "territory",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "qinglong",
+          "to": "qingshuan",
+          "label": "统御疆域",
+          "style": "territory",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "qingshuan",
+          "to": "fentian",
+          "label": "南蛮来使",
+          "style": "route",
+          "labelOffset": 0.52
+        },
+        {
+          "from": "central_hub",
+          "to": "aoshu_hq",
+          "label": "公会脉络",
+          "style": "guild",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "aoshu_hq",
+          "to": "qingshuan",
+          "label": "奥术分部",
+          "style": "guild",
+          "labelOffset": 0.5
+        }
       ],
       "nodes": [
         {
@@ -141,7 +230,7 @@
           "type": "sect",
           "badge": "东土霸主",
           "x": 0.77,
-          "y": 0.30,
+          "y": 0.3,
           "radius": 26,
           "color": "#235f63",
           "chapter": "Ch.0039 / Ch.0335",
@@ -251,18 +340,75 @@
       "parent": "tiankai",
       "breadcrumb": "L2 青玄皇朝",
       "regions": [
-        { "label": "青玄皇朝疆域", "x": 0.50, "y": 0.50, "rx": 0.44, "ry": 0.41, "color": "rgba(62, 118, 102, 0.14)" }
+        {
+          "label": "青玄皇朝疆域",
+          "x": 0.5,
+          "y": 0.5,
+          "rx": 0.44,
+          "ry": 0.41,
+          "color": "rgba(62, 118, 102, 0.14)"
+        }
       ],
       "edges": [
-        { "from": "bingfeng", "to": "huangdu", "label": "九郡大战", "style": "route", "labelOffset": 0.5 },
-        { "from": "lihuo", "to": "huangdu", "label": "九郡大战", "style": "route", "labelOffset": 0.5 },
-        { "from": "muqin", "to": "huangdu", "label": "飞舟北上", "style": "route", "labelOffset": 0.5 },
-        { "from": "liuyan", "to": "muqin", "label": "比邻接壤", "style": "border", "labelOffset": 0.5 },
-        { "from": "liuyan", "to": "huangdu", "label": "九郡大战", "style": "route", "labelOffset": 0.5 },
-        { "from": "ganmeng", "to": "huangdu", "label": "", "style": "territory" },
-        { "from": "xijiang", "to": "huangdu", "label": "", "style": "territory" },
-        { "from": "nanfeng", "to": "huangdu", "label": "", "style": "territory" },
-        { "from": "chuangui", "to": "huangdu", "label": "", "style": "territory" }
+        {
+          "from": "bingfeng",
+          "to": "huangdu",
+          "label": "九郡大战",
+          "style": "route",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "lihuo",
+          "to": "huangdu",
+          "label": "九郡大战",
+          "style": "route",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "muqin",
+          "to": "huangdu",
+          "label": "飞舟北上",
+          "style": "route",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "liuyan",
+          "to": "muqin",
+          "label": "比邻接壤",
+          "style": "border",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "liuyan",
+          "to": "huangdu",
+          "label": "九郡大战",
+          "style": "route",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "ganmeng",
+          "to": "huangdu",
+          "label": "",
+          "style": "territory"
+        },
+        {
+          "from": "xijiang",
+          "to": "huangdu",
+          "label": "",
+          "style": "territory"
+        },
+        {
+          "from": "nanfeng",
+          "to": "huangdu",
+          "label": "",
+          "style": "territory"
+        },
+        {
+          "from": "chuangui",
+          "to": "huangdu",
+          "label": "",
+          "style": "territory"
+        }
       ],
       "nodes": [
         {
@@ -270,7 +416,7 @@
           "name": "皇都郡（占约1/3疆域）",
           "type": "capital",
           "badge": "九郡之首 · Ch.324",
-          "x": 0.50,
+          "x": 0.5,
           "y": 0.47,
           "radius": 34,
           "color": "#b8872c",
@@ -280,8 +426,36 @@
           "summary": "疆域几乎占青玄皇朝三分之一面积，青帝坐镇皇城金銮殿，其余八郡共尊。",
           "drillLayer": null
         },
-        { "id": "bingfeng", "name": "冰封郡", "type": "prefecture", "badge": "顶强郡域", "x": 0.34, "y": 0.20, "radius": 23, "color": "#4f839c", "chapter": "九郡大战", "realm": "强郡", "faction": "问傲雪", "summary": "除皇都郡外最强大的郡域之一。", "drillLayer": null },
-        { "id": "lihuo", "name": "离火郡", "type": "prefecture", "badge": "顶强郡域", "x": 0.68, "y": 0.22, "radius": 23, "color": "#b44a37", "chapter": "九郡大战", "realm": "强郡", "faction": "烈云公子", "summary": "与冰封郡并列的强盛郡域。", "drillLayer": null },
+        {
+          "id": "bingfeng",
+          "name": "冰封郡",
+          "type": "prefecture",
+          "badge": "顶强郡域",
+          "x": 0.34,
+          "y": 0.2,
+          "radius": 23,
+          "color": "#4f839c",
+          "chapter": "九郡大战",
+          "realm": "强郡",
+          "faction": "问傲雪",
+          "summary": "除皇都郡外最强大的郡域之一。",
+          "drillLayer": null
+        },
+        {
+          "id": "lihuo",
+          "name": "离火郡",
+          "type": "prefecture",
+          "badge": "顶强郡域",
+          "x": 0.68,
+          "y": 0.22,
+          "radius": 23,
+          "color": "#b44a37",
+          "chapter": "九郡大战",
+          "realm": "强郡",
+          "faction": "烈云公子",
+          "summary": "与冰封郡并列的强盛郡域。",
+          "drillLayer": null
+        },
         {
           "id": "muqin",
           "name": "幕秦郡",
@@ -297,11 +471,81 @@
           "summary": "青玄皇朝东南郡域，另见流觞城(Ch.325)、番碧/玉商/辟谷城与金银/黑风岛(Ch.356)。已开放 6 张 2.5D 场景。",
           "drillLayer": "muqin"
         },
-        { "id": "liuyan", "name": "流炎郡", "type": "prefecture", "badge": "紧邻幕秦左侧", "x": 0.49, "y": 0.79, "radius": 21, "color": "#a8643c", "chapter": "第0627章", "realm": "中下郡域", "faction": "邱昌盛 · 邱少云", "summary": "位于幕秦郡左侧并接壤，与幕秦郡结队共赴皇都。", "drillLayer": null },
-        { "id": "ganmeng", "name": "甘蒙郡", "type": "prefecture", "badge": "九郡之一", "x": 0.21, "y": 0.36, "radius": 19, "color": "#5f7a66", "chapter": "九郡大战", "realm": "郡域", "faction": "甘宁", "summary": "青玄皇朝八大外郡之一。", "drillLayer": null },
-        { "id": "xijiang", "name": "西疆郡", "type": "prefecture", "badge": "九郡之一", "x": 0.18, "y": 0.61, "radius": 19, "color": "#8c744c", "chapter": "九郡大战", "realm": "郡域", "faction": "西疆郡主", "summary": "皇朝西境郡域，设一座元气塔。", "drillLayer": null },
-        { "id": "nanfeng", "name": "南枫郡", "type": "prefecture", "badge": "九郡之一", "x": 0.30, "y": 0.76, "radius": 19, "color": "#9c5646", "chapter": "九郡大战", "realm": "郡域", "faction": "刘一峰", "summary": "青玄皇朝南侧郡域。", "drillLayer": null },
-        { "id": "chuangui", "name": "川桂郡", "type": "prefecture", "badge": "九郡之一", "x": 0.82, "y": 0.44, "radius": 19, "color": "#577e78", "chapter": "九郡大战", "realm": "郡域", "faction": "邵杰天", "summary": "青玄皇朝东偏南郡域。", "drillLayer": null }
+        {
+          "id": "liuyan",
+          "name": "流炎郡",
+          "type": "prefecture",
+          "badge": "紧邻幕秦左侧",
+          "x": 0.49,
+          "y": 0.79,
+          "radius": 21,
+          "color": "#a8643c",
+          "chapter": "第0627章",
+          "realm": "中下郡域",
+          "faction": "邱昌盛 · 邱少云",
+          "summary": "位于幕秦郡左侧并接壤，与幕秦郡结队共赴皇都。",
+          "drillLayer": null
+        },
+        {
+          "id": "ganmeng",
+          "name": "甘蒙郡",
+          "type": "prefecture",
+          "badge": "九郡之一",
+          "x": 0.21,
+          "y": 0.36,
+          "radius": 19,
+          "color": "#5f7a66",
+          "chapter": "九郡大战",
+          "realm": "郡域",
+          "faction": "甘宁",
+          "summary": "青玄皇朝八大外郡之一。",
+          "drillLayer": null
+        },
+        {
+          "id": "xijiang",
+          "name": "西疆郡",
+          "type": "prefecture",
+          "badge": "九郡之一",
+          "x": 0.18,
+          "y": 0.61,
+          "radius": 19,
+          "color": "#8c744c",
+          "chapter": "九郡大战",
+          "realm": "郡域",
+          "faction": "西疆郡主",
+          "summary": "皇朝西境郡域，设一座元气塔。",
+          "drillLayer": null
+        },
+        {
+          "id": "nanfeng",
+          "name": "南枫郡",
+          "type": "prefecture",
+          "badge": "九郡之一",
+          "x": 0.3,
+          "y": 0.76,
+          "radius": 19,
+          "color": "#9c5646",
+          "chapter": "九郡大战",
+          "realm": "郡域",
+          "faction": "刘一峰",
+          "summary": "青玄皇朝南侧郡域。",
+          "drillLayer": null
+        },
+        {
+          "id": "chuangui",
+          "name": "川桂郡",
+          "type": "prefecture",
+          "badge": "九郡之一",
+          "x": 0.82,
+          "y": 0.44,
+          "radius": 19,
+          "color": "#577e78",
+          "chapter": "九郡大战",
+          "realm": "郡域",
+          "faction": "邵杰天",
+          "summary": "青玄皇朝东偏南郡域。",
+          "drillLayer": null
+        }
       ]
     },
     "muqin": {
@@ -313,34 +557,257 @@
       "parent": "qingshuan",
       "breadcrumb": "L2 幕秦郡",
       "regions": [
-        { "label": "湮灭森林荒境", "x": 0.16, "y": 0.67, "rx": 0.12, "ry": 0.14, "color": "rgba(50, 92, 68, 0.28)" },
-        { "label": "血色沼泽", "x": 0.65, "y": 0.61, "rx": 0.10, "ry": 0.08, "color": "rgba(138, 62, 58, 0.20)" },
-        { "label": "砂岩岛海域", "x": 0.83, "y": 0.72, "rx": 0.12, "ry": 0.13, "color": "rgba(70, 122, 134, 0.22)" }
+        {
+          "label": "湮灭森林荒境",
+          "x": 0.16,
+          "y": 0.67,
+          "rx": 0.12,
+          "ry": 0.14,
+          "color": "rgba(50, 92, 68, 0.28)"
+        },
+        {
+          "label": "血色沼泽",
+          "x": 0.65,
+          "y": 0.61,
+          "rx": 0.1,
+          "ry": 0.08,
+          "color": "rgba(138, 62, 58, 0.20)"
+        },
+        {
+          "label": "砂岩岛海域",
+          "x": 0.83,
+          "y": 0.72,
+          "rx": 0.12,
+          "ry": 0.13,
+          "color": "rgba(70, 122, 134, 0.22)"
+        }
       ],
       "edges": [
-        { "from": "forest", "to": "tengjia", "label": "一日行程", "style": "road", "labelOffset": 0.48 },
-        { "from": "tengjia", "to": "duanyan", "label": "数十万里 · 半月", "style": "road", "labelOffset": 0.5 },
-        { "from": "tengjia", "to": "muqin_cap", "label": "乘风号飞舟", "style": "airship", "labelOffset": 0.34 },
-        { "from": "duanyan", "to": "anding", "label": "", "style": "road" },
-        { "from": "duanyan", "to": "yeyang", "label": "奥术大典", "style": "road", "labelOffset": 0.5 },
-        { "from": "duanyan", "to": "blood_swamp", "label": "", "style": "danger" },
-        { "from": "anding", "to": "blood_swamp", "label": "皇元池", "style": "danger", "labelOffset": 0.48 },
-        { "from": "duanyan", "to": "muqin_cap", "label": "元气塔晋级", "style": "route", "labelOffset": 0.54 },
-        { "from": "ouyang", "to": "muqin_cap", "label": "", "style": "territory" },
-        { "from": "qinghuo", "to": "muqin_cap", "label": "", "style": "territory" },
-        { "from": "sand_island", "to": "muqin_cap", "label": "飞升岛试炼", "style": "route", "labelOffset": 0.52 }
+        {
+          "from": "forest",
+          "to": "tengjia",
+          "label": "一日行程",
+          "style": "road",
+          "labelOffset": 0.48
+        },
+        {
+          "from": "tengjia",
+          "to": "duanyan",
+          "label": "数十万里 · 半月",
+          "style": "road",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "tengjia",
+          "to": "muqin_cap",
+          "label": "乘风号飞舟",
+          "style": "airship",
+          "labelOffset": 0.34
+        },
+        {
+          "from": "duanyan",
+          "to": "anding",
+          "label": "",
+          "style": "road"
+        },
+        {
+          "from": "duanyan",
+          "to": "yeyang",
+          "label": "奥术大典",
+          "style": "road",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "duanyan",
+          "to": "blood_swamp",
+          "label": "",
+          "style": "danger"
+        },
+        {
+          "from": "anding",
+          "to": "blood_swamp",
+          "label": "皇元池",
+          "style": "danger",
+          "labelOffset": 0.48
+        },
+        {
+          "from": "duanyan",
+          "to": "muqin_cap",
+          "label": "元气塔晋级",
+          "style": "route",
+          "labelOffset": 0.54
+        },
+        {
+          "from": "ouyang",
+          "to": "muqin_cap",
+          "label": "",
+          "style": "territory"
+        },
+        {
+          "from": "qinghuo",
+          "to": "muqin_cap",
+          "label": "",
+          "style": "territory"
+        },
+        {
+          "from": "sand_island",
+          "to": "muqin_cap",
+          "label": "飞升岛试炼",
+          "style": "route",
+          "labelOffset": 0.52
+        }
       ],
       "nodes": [
-        { "id": "tengjia", "name": "藤甲城", "type": "starter-city", "badge": "2.5D 可探索", "x": 0.28, "y": 0.72, "radius": 26, "color": "#2b7a69", "chapter": "Ch.0001–0220", "realm": "凝血境 → 阳实境", "faction": "城主府 · 卓/王/柳 · 春儿", "summary": "幕秦郡低级城池，含破旧阁楼、厨房、春儿、破屋屋顶、演武场觉魂碑、神石广场、交易会所及三大家族。", "sceneId": "tengjia-city" },
-        { "id": "forest", "name": "湮灭森林", "type": "dungeon", "badge": "2.5D 可探索", "x": 0.14, "y": 0.65, "radius": 23, "color": "#4f6f46", "chapter": "Ch.0040–0185", "realm": "一二级元兽 · 远古洞府", "faction": "佣兵联盟 · 柳家探宝队", "summary": "距藤甲城一日行程，含血煞岩小山谷与天煞冥眼远古洞府。", "sceneId": "annihilation-forest" },
-        { "id": "duanyan", "name": "断岩城", "type": "super-city", "badge": "2.5D 可探索", "x": 0.49, "y": 0.56, "radius": 25, "color": "#8e5f36", "chapter": "Ch.0220–0306", "realm": "阳实境 → 皇极境", "faction": "奥术公会分部 · 玄宝阁 · 赵/林家", "summary": "超级城池，含九层灵咒塔、奥术大典广场、玄宝阁与城主府。", "sceneId": "duanyan-city" },
-        { "id": "anding", "name": "安定城", "type": "super-city", "badge": "超级城池", "x": 0.55, "y": 0.40, "radius": 17, "color": "#7b6c52", "chapter": "Ch.0260+", "realm": "超级城池", "faction": "苏阳", "summary": "与断岩城同时发现九极皇元池的周边超级城池。", "drillLayer": null },
-        { "id": "yeyang", "name": "邺阳城", "type": "super-city", "badge": "超级城池", "x": 0.39, "y": 0.40, "radius": 17, "color": "#7b6c52", "chapter": "Ch.0260+", "realm": "超级城池", "faction": "周毅", "summary": "与断岩城、安定城比肩的超级城池。", "drillLayer": null },
-        { "id": "blood_swamp", "name": "血色沼泽 · 九极皇元池", "type": "secret", "badge": "2.5D 可探索", "x": 0.65, "y": 0.62, "radius": 20, "color": "#a84438", "chapter": "Ch.0301–0325", "realm": "皇极境机缘", "faction": "断岩城 vs 安定城", "summary": "三滴九轮皇极境精血所化圣池，两城三局两胜争夺。", "sceneId": "blood-swamp" },
-        { "id": "muqin_cap", "name": "幕秦郡郡都（元气塔）", "type": "capital", "badge": "2.5D 可探索", "x": 0.72, "y": 0.23, "radius": 28, "color": "#b8872c", "chapter": "Ch.0336–0626", "realm": "昭王 → 玄尊", "faction": "幕秦侯府 · 五大势力 · 奥术公会", "summary": "皇朝九座元气塔之一所在，可进飞升岛或乘乘风号北上皇都。", "sceneId": "muqin-capital" },
-        { "id": "sand_island", "name": "砂岩岛（飞升岛）", "type": "secret", "badge": "2.5D 可探索", "x": 0.84, "y": 0.72, "radius": 21, "color": "#3d7a8a", "chapter": "Ch.0356–0395", "realm": "元气塔第一层", "faction": "九龙/嘉峪/雷宇/青蛟四城", "summary": "单岛规模堪比三分之一幕秦郡；另同卷提及金银岛、黑风岛、番碧/玉商/辟谷城。", "sceneId": "sandrock-island" },
-        { "id": "ouyang", "name": "欧阳城", "type": "city", "badge": "郡内重城", "x": 0.56, "y": 0.24, "radius": 14, "color": "#647a6f", "chapter": "Ch.0350+", "realm": "郡内重城", "faction": "欧阳家族", "summary": "幕秦郡知名城池。", "drillLayer": null },
-        { "id": "qinghuo", "name": "青火城", "type": "city", "badge": "郡内重城", "x": 0.84, "y": 0.42, "radius": 14, "color": "#945a46", "chapter": "Ch.0450+", "realm": "郡内重城", "faction": "青火城势力", "summary": "幕秦郡东部重城之一。", "drillLayer": null }
+        {
+          "id": "tengjia",
+          "name": "藤甲城",
+          "type": "starter-city",
+          "badge": "2.5D 可探索",
+          "x": 0.28,
+          "y": 0.72,
+          "radius": 26,
+          "color": "#2b7a69",
+          "chapter": "Ch.0001–0220",
+          "realm": "凝血境 → 阳实境",
+          "faction": "城主府 · 卓/王/柳 · 春儿",
+          "summary": "幕秦郡低级城池，含破旧阁楼、厨房、春儿、破屋屋顶、演武场觉魂碑、神石广场、交易会所及三大家族。",
+          "sceneId": "tengjia-city"
+        },
+        {
+          "id": "forest",
+          "name": "湮灭森林",
+          "type": "dungeon",
+          "badge": "2.5D 可探索",
+          "x": 0.14,
+          "y": 0.65,
+          "radius": 23,
+          "color": "#4f6f46",
+          "chapter": "Ch.0040–0185",
+          "realm": "一二级元兽 · 远古洞府",
+          "faction": "佣兵联盟 · 柳家探宝队",
+          "summary": "距藤甲城一日行程，含血煞岩小山谷与天煞冥眼远古洞府。",
+          "sceneId": "annihilation-forest"
+        },
+        {
+          "id": "duanyan",
+          "name": "断岩城",
+          "type": "super-city",
+          "badge": "2.5D 可探索",
+          "x": 0.49,
+          "y": 0.56,
+          "radius": 25,
+          "color": "#8e5f36",
+          "chapter": "Ch.0220–0306",
+          "realm": "阳实境 → 皇极境",
+          "faction": "奥术公会分部 · 玄宝阁 · 赵/林家",
+          "summary": "超级城池，含九层灵咒塔、奥术大典广场、玄宝阁与城主府。",
+          "sceneId": "duanyan-city"
+        },
+        {
+          "id": "anding",
+          "name": "安定城",
+          "type": "super-city",
+          "badge": "超级城池",
+          "x": 0.55,
+          "y": 0.4,
+          "radius": 17,
+          "color": "#7b6c52",
+          "chapter": "Ch.0260+",
+          "realm": "超级城池",
+          "faction": "苏阳",
+          "summary": "与断岩城同时发现九极皇元池的周边超级城池。",
+          "drillLayer": null
+        },
+        {
+          "id": "yeyang",
+          "name": "邺阳城",
+          "type": "super-city",
+          "badge": "超级城池",
+          "x": 0.39,
+          "y": 0.4,
+          "radius": 17,
+          "color": "#7b6c52",
+          "chapter": "Ch.0260+",
+          "realm": "超级城池",
+          "faction": "周毅",
+          "summary": "与断岩城、安定城比肩的超级城池。",
+          "drillLayer": null
+        },
+        {
+          "id": "blood_swamp",
+          "name": "血色沼泽 · 九极皇元池",
+          "type": "secret",
+          "badge": "2.5D 可探索",
+          "x": 0.65,
+          "y": 0.62,
+          "radius": 20,
+          "color": "#a84438",
+          "chapter": "Ch.0301–0325",
+          "realm": "皇极境机缘",
+          "faction": "断岩城 vs 安定城",
+          "summary": "三滴九轮皇极境精血所化圣池，两城三局两胜争夺。",
+          "sceneId": "blood-swamp"
+        },
+        {
+          "id": "muqin_cap",
+          "name": "幕秦郡郡都（元气塔）",
+          "type": "capital",
+          "badge": "2.5D 可探索",
+          "x": 0.72,
+          "y": 0.23,
+          "radius": 28,
+          "color": "#b8872c",
+          "chapter": "Ch.0336–0626",
+          "realm": "昭王 → 玄尊",
+          "faction": "幕秦侯府 · 五大势力 · 奥术公会",
+          "summary": "皇朝九座元气塔之一所在，可进飞升岛或乘乘龙号北上皇都。",
+          "sceneId": "muqin-capital"
+        },
+        {
+          "id": "sand_island",
+          "name": "砂岩岛（飞升岛）",
+          "type": "secret",
+          "badge": "2.5D 可探索",
+          "x": 0.84,
+          "y": 0.72,
+          "radius": 21,
+          "color": "#3d7a8a",
+          "chapter": "Ch.0356–0395",
+          "realm": "元气塔第一层",
+          "faction": "九龙/嘉峪/雷宇/青蛟四城",
+          "summary": "单岛规模堪比三分之一幕秦郡；另同卷提及金银岛、黑风岛、番碧/玉商/辟谷城。",
+          "sceneId": "sandrock-island"
+        },
+        {
+          "id": "ouyang",
+          "name": "欧阳城",
+          "type": "city",
+          "badge": "郡内重城",
+          "x": 0.56,
+          "y": 0.24,
+          "radius": 14,
+          "color": "#647a6f",
+          "chapter": "Ch.0350+",
+          "realm": "郡内重城",
+          "faction": "欧阳家族",
+          "summary": "幕秦郡知名城池。",
+          "drillLayer": null
+        },
+        {
+          "id": "qinghuo",
+          "name": "青火城",
+          "type": "city",
+          "badge": "郡内重城",
+          "x": 0.84,
+          "y": 0.42,
+          "radius": 14,
+          "color": "#945a46",
+          "chapter": "Ch.0450+",
+          "realm": "郡内重城",
+          "faction": "青火城势力",
+          "summary": "幕秦郡东部重城之一。",
+          "drillLayer": null
+        }
       ]
     },
     "tianyu": {
@@ -352,29 +819,241 @@
       "parent": "universe",
       "breadcrumb": "L1 八大天域",
       "regions": [
-        { "label": "八大天域星空", "x": 0.36, "y": 0.49, "rx": 0.31, "ry": 0.36, "color": "rgba(142, 95, 54, 0.16)" },
-        { "label": "洪荒/玄牝高阶星域", "x": 0.80, "y": 0.48, "rx": 0.16, "ry": 0.34, "color": "rgba(74, 110, 148, 0.18)" }
+        {
+          "label": "八大天域星空",
+          "x": 0.36,
+          "y": 0.49,
+          "rx": 0.31,
+          "ry": 0.36,
+          "color": "rgba(142, 95, 54, 0.16)"
+        },
+        {
+          "label": "洪荒/玄牝高阶星域",
+          "x": 0.8,
+          "y": 0.48,
+          "rx": 0.16,
+          "ry": 0.34,
+          "color": "rgba(74, 110, 148, 0.18)"
+        }
       ],
       "edges": [
-        { "from": "huaxia", "to": "dishi", "label": "最强天域", "style": "route", "labelOffset": 0.5 },
-        { "from": "huaxia", "to": "danlu", "label": "神丹秘境", "style": "airship", "labelOffset": 0.5 },
-        { "from": "dishi", "to": "honghuang", "label": "跨越天堑", "style": "ascend", "labelOffset": 0.5 },
-        { "from": "honghuang", "to": "xuanpin", "label": "人族分裂", "style": "border", "labelOffset": 0.5 },
-        { "from": "xuanpin", "to": "death_canyon", "label": "杀戮天域", "style": "danger", "labelOffset": 0.5 }
+        {
+          "from": "huaxia",
+          "to": "dishi",
+          "label": "最强天域",
+          "style": "route",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "huaxia",
+          "to": "danlu",
+          "label": "神丹秘境",
+          "style": "airship",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "dishi",
+          "to": "honghuang",
+          "label": "跨越天堑",
+          "style": "ascend",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "honghuang",
+          "to": "xuanpin",
+          "label": "人族分裂",
+          "style": "border",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "xuanpin",
+          "to": "death_canyon",
+          "label": "杀戮天域",
+          "style": "danger",
+          "labelOffset": 0.5
+        }
       ],
       "nodes": [
-        { "id": "dishi", "name": "帝释天域", "type": "starfield", "badge": "八大之首", "x": 0.42, "y": 0.24, "radius": 24, "color": "#b8872c", "chapter": "Ch.1896", "realm": "最强天域", "faction": "帝释势力", "summary": "八大天域中实力最强的天域。", "drillLayer": null },
-        { "id": "huaxia", "name": "华夏天域", "type": "starfield", "badge": "卓文起点", "x": 0.24, "y": 0.44, "radius": 22, "color": "#2b7a69", "chapter": "Ch.1887 / Ch.1896", "realm": "初入天域", "faction": "静芸宫", "summary": "卓文破开天域壁垒后所处之天域。", "drillLayer": null },
-        { "id": "doushuai", "name": "兜率天", "type": "starfield", "badge": "八大天域", "x": 0.47, "y": 0.42, "radius": 15, "color": "#6f7d64", "chapter": "Ch.1896", "realm": "天域", "faction": "—", "summary": "Ch.1896 核实八大天域之一。", "drillLayer": null },
-        { "id": "liuyu", "name": "六欲天", "type": "starfield", "badge": "八大天域", "x": 0.20, "y": 0.65, "radius": 15, "color": "#9c5c6a", "chapter": "Ch.1896 / Ch.2437", "realm": "天域", "faction": "六欲宫", "summary": "八大天域之一，含六欲宫剧情。", "drillLayer": null },
-        { "id": "dafan", "name": "大梵天", "type": "starfield", "badge": "八大天域", "x": 0.36, "y": 0.64, "radius": 15, "color": "#8c6e46", "chapter": "Ch.1896", "realm": "天域", "faction": "—", "summary": "Ch.1896 核实八大天域之一。", "drillLayer": null },
-        { "id": "wuliang", "name": "无量光天", "type": "starfield", "badge": "八大天域", "x": 0.50, "y": 0.62, "radius": 15, "color": "#a88d42", "chapter": "Ch.1896", "realm": "天域", "faction": "—", "summary": "Ch.1896 核实八大天域之一。", "drillLayer": null },
-        { "id": "yemo", "name": "夜摩天", "type": "starfield", "badge": "八大天域", "x": 0.22, "y": 0.25, "radius": 14, "color": "#55687a", "chapter": "Ch.1896", "realm": "天域", "faction": "—", "summary": "Ch.1896 核实八大天域之一。", "drillLayer": null },
-        { "id": "dazizai", "name": "大自在天", "type": "starfield", "badge": "八大天域", "x": 0.24, "y": 0.79, "radius": 14, "color": "#64587e", "chapter": "Ch.1896", "realm": "天域", "faction": "—", "summary": "Ch.1896 核实八大天域之一。", "drillLayer": null },
-        { "id": "danlu", "name": "丹炉星域 · 神丹秘境", "type": "secret", "badge": "天然神丹", "x": 0.57, "y": 0.77, "radius": 18, "color": "#a85436", "chapter": "Ch.2354 / Ch.2818", "realm": "混元主", "faction": "丹塔 / 丹阵仙盟", "summary": "存在天地自成的天然神丹；另有丹阵塔顶神药谷（开放千名额，获五株神药自动传送）。", "drillLayer": null },
-        { "id": "honghuang", "name": "洪荒天域", "type": "world", "badge": "星空核心", "x": 0.78, "y": 0.26, "radius": 26, "color": "#446a8c", "chapter": "Ch.2515", "realm": "高于八大天域", "faction": "众多种族", "summary": "高于八大天域的星空核心位面，众多种族并立。", "drillLayer": null },
-        { "id": "xuanpin", "name": "玄牝天域（第九天域）", "type": "world", "badge": "人族大本营", "x": 0.82, "y": 0.52, "radius": 26, "color": "#286e60", "chapter": "Ch.2515", "realm": "第九天域", "faction": "人族 / 丹阵仙盟", "summary": "由洪荒天域分裂而来的人族大本营，与八大天域隔着域外星空及天堑。", "drillLayer": null },
-        { "id": "death_canyon", "name": "死亡峡谷 · 碧石矿脉", "type": "secret", "badge": "Ch.3135", "x": 0.78, "y": 0.76, "radius": 18, "color": "#7a3b34", "chapter": "Ch.3128 / Ch.3135", "realm": "杀戮天域", "faction": "鸿轩神城", "summary": "杀戮天域险地，深处感应出碧石矿脉。", "drillLayer": null }
+        {
+          "id": "dishi",
+          "name": "帝释天域",
+          "type": "starfield",
+          "badge": "八大之首",
+          "x": 0.42,
+          "y": 0.24,
+          "radius": 24,
+          "color": "#b8872c",
+          "chapter": "Ch.1896",
+          "realm": "最强天域",
+          "faction": "帝释势力",
+          "summary": "八大天域中实力最强的天域。",
+          "drillLayer": null
+        },
+        {
+          "id": "huaxia",
+          "name": "华夏天域",
+          "type": "starfield",
+          "badge": "卓文起点",
+          "x": 0.24,
+          "y": 0.44,
+          "radius": 22,
+          "color": "#2b7a69",
+          "chapter": "Ch.1887 / Ch.1896",
+          "realm": "初入天域",
+          "faction": "静芸宫",
+          "summary": "卓文破开天域壁垒后所处之天域。",
+          "drillLayer": null
+        },
+        {
+          "id": "doushuai",
+          "name": "兜率天",
+          "type": "starfield",
+          "badge": "八大天域",
+          "x": 0.47,
+          "y": 0.42,
+          "radius": 15,
+          "color": "#6f7d64",
+          "chapter": "Ch.1896",
+          "realm": "天域",
+          "faction": "—",
+          "summary": "Ch.1896 核实八大天域之一。",
+          "drillLayer": null
+        },
+        {
+          "id": "liuyu",
+          "name": "六欲天",
+          "type": "starfield",
+          "badge": "八大天域",
+          "x": 0.2,
+          "y": 0.65,
+          "radius": 15,
+          "color": "#9c5c6a",
+          "chapter": "Ch.1896 / Ch.2437",
+          "realm": "天域",
+          "faction": "六欲宫",
+          "summary": "八大天域之一，含六欲宫剧情。",
+          "drillLayer": null
+        },
+        {
+          "id": "dafan",
+          "name": "大梵天",
+          "type": "starfield",
+          "badge": "八大天域",
+          "x": 0.36,
+          "y": 0.64,
+          "radius": 15,
+          "color": "#8c6e46",
+          "chapter": "Ch.1896",
+          "realm": "天域",
+          "faction": "—",
+          "summary": "Ch.1896 核实八大天域之一。",
+          "drillLayer": null
+        },
+        {
+          "id": "wuliang",
+          "name": "无量光天",
+          "type": "starfield",
+          "badge": "八大天域",
+          "x": 0.5,
+          "y": 0.62,
+          "radius": 15,
+          "color": "#a88d42",
+          "chapter": "Ch.1896",
+          "realm": "天域",
+          "faction": "—",
+          "summary": "Ch.1896 核实八大天域之一。",
+          "drillLayer": null
+        },
+        {
+          "id": "yemo",
+          "name": "夜摩天",
+          "type": "starfield",
+          "badge": "八大天域",
+          "x": 0.22,
+          "y": 0.25,
+          "radius": 14,
+          "color": "#55687a",
+          "chapter": "Ch.1896",
+          "realm": "天域",
+          "faction": "—",
+          "summary": "Ch.1896 核实八大天域之一。",
+          "drillLayer": null
+        },
+        {
+          "id": "dazizai",
+          "name": "大自在天",
+          "type": "starfield",
+          "badge": "八大天域",
+          "x": 0.24,
+          "y": 0.79,
+          "radius": 14,
+          "color": "#64587e",
+          "chapter": "Ch.1896",
+          "realm": "天域",
+          "faction": "—",
+          "summary": "Ch.1896 核实八大天域之一。",
+          "drillLayer": null
+        },
+        {
+          "id": "danlu",
+          "name": "丹炉星域 · 神丹秘境",
+          "type": "secret",
+          "badge": "天然神丹",
+          "x": 0.57,
+          "y": 0.77,
+          "radius": 18,
+          "color": "#a85436",
+          "chapter": "Ch.2354 / Ch.2818",
+          "realm": "混元主",
+          "faction": "丹塔 / 丹阵仙盟",
+          "summary": "存在天地自成的天然神丹；另有丹阵塔顶神药谷（开放千名额，获五株神药自动传送）。",
+          "drillLayer": null
+        },
+        {
+          "id": "honghuang",
+          "name": "洪荒天域",
+          "type": "world",
+          "badge": "星空核心",
+          "x": 0.78,
+          "y": 0.26,
+          "radius": 26,
+          "color": "#446a8c",
+          "chapter": "Ch.2515",
+          "realm": "高于八大天域",
+          "faction": "众多种族",
+          "summary": "高于八大天域的星空核心位面，众多种族并立。",
+          "drillLayer": null
+        },
+        {
+          "id": "xuanpin",
+          "name": "玄牝天域（第九天域）",
+          "type": "world",
+          "badge": "人族大本营",
+          "x": 0.82,
+          "y": 0.52,
+          "radius": 26,
+          "color": "#286e60",
+          "chapter": "Ch.2515",
+          "realm": "第九天域",
+          "faction": "人族 / 丹阵仙盟",
+          "summary": "由洪荒天域分裂而来的人族大本营，与八大天域隔着域外星空及天堑。",
+          "drillLayer": null
+        },
+        {
+          "id": "death_canyon",
+          "name": "死亡峡谷 · 碧石矿脉",
+          "type": "secret",
+          "badge": "Ch.3135",
+          "x": 0.78,
+          "y": 0.76,
+          "radius": 18,
+          "color": "#7a3b34",
+          "chapter": "Ch.3128 / Ch.3135",
+          "realm": "杀戮天域",
+          "faction": "鸿轩神城",
+          "summary": "杀戮天域险地，深处感应出碧石矿脉。",
+          "drillLayer": null
+        }
       ]
     },
     "jiewai": {
@@ -386,22 +1065,144 @@
       "parent": "universe",
       "breadcrumb": "L1 界外太古",
       "regions": [
-        { "label": "界外百域氏族界", "x": 0.36, "y": 0.48, "rx": 0.30, "ry": 0.34, "color": "rgba(168, 68, 56, 0.14)" },
-        { "label": "太古大陆(八成巨峰)", "x": 0.80, "y": 0.49, "rx": 0.16, "ry": 0.30, "color": "rgba(40, 110, 96, 0.18)" }
+        {
+          "label": "界外百域氏族界",
+          "x": 0.36,
+          "y": 0.48,
+          "rx": 0.3,
+          "ry": 0.34,
+          "color": "rgba(168, 68, 56, 0.14)"
+        },
+        {
+          "label": "太古大陆(八成巨峰)",
+          "x": 0.8,
+          "y": 0.49,
+          "rx": 0.16,
+          "ry": 0.3,
+          "color": "rgba(40, 110, 96, 0.18)"
+        }
       ],
       "edges": [
-        { "from": "shiran", "to": "zixuan", "label": "古传送阵直连", "style": "airship", "labelOffset": 0.5 },
-        { "from": "hexu", "to": "nvwa", "label": "三大氏族", "style": "territory", "labelOffset": 0.5 },
-        { "from": "zixuan", "to": "taigu", "label": "神舰抵达", "style": "ascend", "labelOffset": 0.5 },
-        { "from": "taigu", "to": "shen_sheng2", "label": "终局", "style": "myth", "labelOffset": 0.5 }
+        {
+          "from": "shiran",
+          "to": "zixuan",
+          "label": "古传送阵直连",
+          "style": "airship",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "hexu",
+          "to": "nvwa",
+          "label": "三大氏族",
+          "style": "territory",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "zixuan",
+          "to": "taigu",
+          "label": "神舰抵达",
+          "style": "ascend",
+          "labelOffset": 0.5
+        },
+        {
+          "from": "taigu",
+          "to": "shen_sheng2",
+          "label": "终局",
+          "style": "myth",
+          "labelOffset": 0.5
+        }
       ],
       "nodes": [
-        { "id": "hexu", "name": "赫胥神城（数亿公里高空）", "type": "capital", "badge": "Ch.4032", "x": 0.28, "y": 0.28, "radius": 24, "color": "#8e5f36", "chapter": "Ch.4032–4033", "realm": "垂直悬空双层", "faction": "赫胥氏族", "summary": "位于赫胥界域正上空数亿公里，适宜设计为地面主域与悬空巨城双独立场景。", "drillLayer": null },
-        { "id": "nvwa", "name": "乌金山脉 · 七情六欲山", "type": "region", "badge": "Ch.4193", "x": 0.26, "y": 0.66, "radius": 22, "color": "#4f6f46", "chapter": "Ch.4193", "realm": "女娲界域西北", "faction": "女娲氏族", "summary": "乌金山脉坐落女娲界域西北部，七情六欲山行踪飘忽。", "drillLayer": null },
-        { "id": "shiran", "name": "史染神城", "type": "city", "badge": "Ch.4325", "x": 0.48, "y": 0.36, "radius": 18, "color": "#586882", "chapter": "Ch.4325", "realm": "史染界域核心", "faction": "史染势力", "summary": "城内设古传送阵，可直达紫璇圣城。", "drillLayer": null },
-        { "id": "zixuan", "name": "紫璇圣城", "type": "city", "badge": "Ch.4325", "x": 0.48, "y": 0.64, "radius": 18, "color": "#7b5478", "chapter": "Ch.4325", "realm": "紫璇界域", "faction": "紫璇氏族", "summary": "与史染神城由古传送阵直连。", "drillLayer": null },
-        { "id": "taigu", "name": "太古大陆（凌霄村/码头）", "type": "world", "badge": "Ch.4505", "x": 0.80, "y": 0.38, "radius": 28, "color": "#286e60", "chapter": "Ch.4505", "realm": "高阶限制区", "faction": "太古天道院", "summary": "约八成区域由巨峰构成，外部靠神舰抵达南部码头，禁飞行神器随意穿行；凌霄村人口超百万。", "drillLayer": null },
-        { "id": "shen_sheng2", "name": "神圣星城 · 终局", "type": "capital", "badge": "Ch.4708–4861", "x": 0.80, "y": 0.70, "radius": 22, "color": "#b8872c", "chapter": "Ch.4708–4861", "realm": "宇宙法相巅峰", "faction": "万族共聚", "summary": "太古终局篇核心星城。", "drillLayer": null }
+        {
+          "id": "hexu",
+          "name": "赫胥神城（数亿公里高空）",
+          "type": "capital",
+          "badge": "Ch.4032",
+          "x": 0.28,
+          "y": 0.28,
+          "radius": 24,
+          "color": "#8e5f36",
+          "chapter": "Ch.4032–4033",
+          "realm": "垂直悬空双层",
+          "faction": "赫胥氏族",
+          "summary": "位于赫胥界域正上空数亿公里，适宜设计为地面主域与悬空巨城双独立场景。",
+          "drillLayer": null
+        },
+        {
+          "id": "nvwa",
+          "name": "乌金山脉 · 七情六欲山",
+          "type": "region",
+          "badge": "Ch.4193",
+          "x": 0.26,
+          "y": 0.66,
+          "radius": 22,
+          "color": "#4f6f46",
+          "chapter": "Ch.4193",
+          "realm": "女娲界域西北",
+          "faction": "女娲氏族",
+          "summary": "乌金山脉坐落女娲界域西北部，七情六欲山行踪飘忽。",
+          "drillLayer": null
+        },
+        {
+          "id": "shiran",
+          "name": "史染神城",
+          "type": "city",
+          "badge": "Ch.4325",
+          "x": 0.48,
+          "y": 0.36,
+          "radius": 18,
+          "color": "#586882",
+          "chapter": "Ch.4325",
+          "realm": "史染界域核心",
+          "faction": "史染势力",
+          "summary": "城内设古传送阵，可直达紫璇圣城。",
+          "drillLayer": null
+        },
+        {
+          "id": "zixuan",
+          "name": "紫璇圣城",
+          "type": "city",
+          "badge": "Ch.4325",
+          "x": 0.48,
+          "y": 0.64,
+          "radius": 18,
+          "color": "#7b5478",
+          "chapter": "Ch.4325",
+          "realm": "紫璇界域",
+          "faction": "紫璇氏族",
+          "summary": "与史染神城由古传送阵直连。",
+          "drillLayer": null
+        },
+        {
+          "id": "taigu",
+          "name": "太古大陆（凌霄村/码头）",
+          "type": "world",
+          "badge": "Ch.4505",
+          "x": 0.8,
+          "y": 0.38,
+          "radius": 28,
+          "color": "#286e60",
+          "chapter": "Ch.4505",
+          "realm": "高阶限制区",
+          "faction": "太古天道院",
+          "summary": "约八成区域由巨峰构成，外部靠神舰抵达南部码头，禁飞行神器随意穿行；凌霄村人口超百万。",
+          "drillLayer": null
+        },
+        {
+          "id": "shen_sheng2",
+          "name": "神圣星城 · 终局",
+          "type": "capital",
+          "badge": "Ch.4708–4861",
+          "x": 0.8,
+          "y": 0.7,
+          "radius": 22,
+          "color": "#b8872c",
+          "chapter": "Ch.4708–4861",
+          "realm": "宇宙法相巅峰",
+          "faction": "万族共聚",
+          "summary": "太古终局篇核心星城。",
+          "drillLayer": null
+        }
       ]
     }
   }
