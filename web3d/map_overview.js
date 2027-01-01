@@ -76,7 +76,30 @@ export function initMapOverview(ctx) {
   const {
     minimapCanvas, getPlayerState, getNpcs, teleportPlayer,
     closeModals, openWorldModal, showToast,
+    sceneId = 'tengjia',
+    landmarks = TOWN_LANDMARKS,
+    mapImageSrc = './assets/handpainted/ui/map_tengjia_painted.webp',
+    mapCalib = MAP_CALIB,
+    onTravelScene = null,
   } = ctx;
+  const ACTIVE_LANDMARKS = landmarks;
+  if (mapCalib && mapCalib !== MAP_CALIB) {
+    MAP_CALIB.centerX = mapCalib.centerX;
+    MAP_CALIB.centerZ = mapCalib.centerZ;
+    MAP_CALIB.orthoHeight = mapCalib.orthoHeight;
+    _calibCam.left = (-MAP_CALIB.orthoHeight * MAP_CALIB.aspect) / 2;
+    _calibCam.right = (MAP_CALIB.orthoHeight * MAP_CALIB.aspect) / 2;
+    _calibCam.top = MAP_CALIB.orthoHeight / 2;
+    _calibCam.bottom = -MAP_CALIB.orthoHeight / 2;
+    _calibCam.position.set(
+      MAP_CALIB.centerX + MAP_CALIB.camOffset.x,
+      MAP_CALIB.camOffset.y,
+      MAP_CALIB.centerZ + MAP_CALIB.camOffset.z,
+    );
+    _calibCam.lookAt(MAP_CALIB.centerX, 0, MAP_CALIB.centerZ);
+    _calibCam.updateProjectionMatrix();
+    _calibCam.updateMatrixWorld(true);
+  }
 
   const minimapCtx = minimapCanvas.getContext('2d');
   const mapImg = new Image();
@@ -85,7 +108,7 @@ export function initMapOverview(ctx) {
     mapImgReady = true;
     renderTownOverview();
   };
-  mapImg.src = './assets/handpainted/ui/map_tengjia_painted.webp';
+  mapImg.src = mapImageSrc;
 
   minimapCanvas.style.cursor = 'pointer';
   minimapCanvas.title = '点击展开藤甲城手绘舆图 [M]';
@@ -157,9 +180,9 @@ export function initMapOverview(ctx) {
   }
 
   function getVisibleLandmarks() {
-    if (layerFilter === 'canon') return TOWN_LANDMARKS.filter((l) => l.layer === 'canon');
-    if (layerFilter === 'game_design') return TOWN_LANDMARKS.filter((l) => l.layer === 'game_design');
-    return TOWN_LANDMARKS;
+    if (layerFilter === 'canon') return ACTIVE_LANDMARKS.filter((l) => l.layer === 'canon');
+    if (layerFilter === 'game_design') return ACTIVE_LANDMARKS.filter((l) => l.layer === 'game_design');
+    return ACTIVE_LANDMARKS;
   }
 
   function renderTownOverview() {
@@ -455,10 +478,16 @@ export function initMapOverview(ctx) {
             macroDetail.innerHTML = `
               <div class="md-head"><strong>${nd.name}</strong> ${badge} <span class="md-ref">${nd.refs || ''}</span></div>
               <div class="md-body">${nd.summary || '该界域尚未解锁探索，仅作宏大世界观层级展示。'}</div>
-              ${nd.playable ? '<button type="button" class="md-jump-btn" id="macro-back-town">切换至藤甲城手绘舆图</button>' : ''}
+              ${nd.playable ? `<button type="button" class="md-jump-btn" id="macro-back-town">${(nd.sceneId && nd.sceneId !== sceneId) ? ('前往【' + nd.name + '】实景探索') : '切换至当前场景手绘舆图'}</button>` : ''}
             `;
             const backBtn = document.getElementById('macro-back-town');
-            if (backBtn) backBtn.addEventListener('click', () => switchTab('town'));
+            if (backBtn) backBtn.addEventListener('click', () => {
+              if (nd.sceneId && nd.sceneId !== sceneId && onTravelScene) {
+                onTravelScene(nd.sceneId);
+              } else {
+                switchTab('town');
+              }
+            });
           });
         });
       }
@@ -501,7 +530,7 @@ export function initMapOverview(ctx) {
     minimapCtx.fillStyle = vg;
     minimapCtx.fillRect(0, 0, w, h);
 
-    for (const lm of TOWN_LANDMARKS) {
+    for (const lm of ACTIVE_LANDMARKS) {
       const uv = worldToMapUV(lm.x, lm.z);
       const mx = imgX + uv.u * drawW;
       const my = imgY + uv.v * drawH;

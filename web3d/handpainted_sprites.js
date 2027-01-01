@@ -148,7 +148,7 @@ export function spawnHandpaintedSprite(scene, camera, opts) {
     .addScaledVector(_camFwd, depthBias);
 
   // Strict back-to-front sorting along orthographic camera view axis
-  const camDepth = x * _camFwd.x + z * _camFwd.z + depthBias;
+  const camDepth = x * _camFwd.x + z * _camFwd.z + (opts.keepDepthOrder ? 0 : depthBias);
   mesh.renderOrder = 200 + Math.round(camDepth * 10);
   mesh.frustumCulled = true;
   scene.add(mesh);

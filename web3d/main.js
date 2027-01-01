@@ -5,7 +5,16 @@ import {
   setHandpaintedCharTimeOfDay,
   getHandpaintedCharStats,
 } from './handpainted_characters.js';
-import { initMapOverview } from './map_overview.js';
+import { initMapOverview, TOWN_LANDMARKS } from './map_overview.js';
+import {
+  FOREST_LANDMARKS,
+  FOREST_MAP_CALIB,
+  applyForestAtmosphere,
+  FOREST_SPAWN,
+  getForestZoneName,
+  buildForestTerrain,
+  populateAnnihilationForest,
+} from './scene_annihilation_forest.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import * as SkeletonUtils from './utils/SkeletonUtils.js';
 import {
@@ -27,6 +36,20 @@ import {
 const urlParams = new URLSearchParams(window.location.search);
 const ART_MODE = urlParams.get('art') === 'classic' ? 'classic' : 'handpainted';
 const IS_HANDPAINTED = ART_MODE === 'handpainted';
+const CURRENT_SCENE = urlParams.get('scene') === 'annihilation-forest' ? 'annihilation-forest' : 'tengjia';
+const IS_FOREST = CURRENT_SCENE === 'annihilation-forest';
+
+function travelToScene(targetScene) {
+  const next = new URLSearchParams();
+  if (targetScene === 'annihilation-forest') next.set('scene', 'annihilation-forest');
+  if (!IS_HANDPAINTED) next.set('art', 'classic');
+  const qs = next.toString();
+  window.location.href = window.location.pathname + (qs ? '?' + qs : '');
+}
+
+(() => {
+
+})();
 let loftExteriorSprite = null;
 let jadeCauldronMesh = null;
 
@@ -176,6 +199,11 @@ function setTimeOfDay(mode) {
     renderer.toneMappingExposure = 1.08;
     lanternLights.forEach((l) => { l.light.intensity = l.base * 3.2; });
   }
+  if (IS_FOREST) {
+    applyForestAtmosphere(scene, timeMode);
+    sunLight.intensity *= 0.92;
+    hemiLight.intensity *= 0.95;
+  }
   if (IS_HANDPAINTED) setHandpaintedTimeOfDay(timeMode);
 }
 
@@ -197,6 +225,7 @@ function loadRepeatTex(path, rx, ry, isColor = true) {
 }
 
 function getTerrainHeight(x, z) {
+  if (IS_FOREST) return 0;
   // Smooth terraced elevation + recessed lotus pond + outer valley hills
   let h = 0.0;
   // Gentle organic meadow undulation outside paved courtyards
@@ -868,7 +897,15 @@ function populateWorld() {
   // === 5. 卓家府门与藤甲城商业街（木车、酒坛、三色摊位、坊市擂台、万宝阁、交易会所） ===
   spawnGLB('gatehouse_city', [12.5, null, 18.5], -32, 0.92, 0);
   addLanternLight(new THREE.Vector3(10.5, 4.8, 21.0), 0xff6a28, 2.6, 13);
-  addProximityLabel('卓家府门', [12.5, 8.8, 18.5], 12.5);
+  addProximityLabel('卓家府门 · 往湮灭森林', [12.5, 8.8, 18.5], 12.5);
+  interactSpots.push({
+    id: 'portal_forest',
+    pos: new THREE.Vector3(12.5, 0.5, 22.8),
+    radius: 4.2,
+    label: '[E] 启程前往 湮灭森林（Ch.45 / Ch.112）',
+    message: '出卓家府门，沿城郊百里官道奔赴湮灭森林！',
+    onInteract: () => travelToScene('annihilation-forest'),
+  });
 
   spawnGLB('shop_twostory', [26.0, null, 17.5], -18, 1.05, 3.4, false, true);
   spawnGLB('shop_twostory', [36.0, null, 14.5], -14, 1.08, 3.4, false, true);
@@ -1039,6 +1076,7 @@ function showToast(msg) {
 }
 
 function getZoneName(p) {
+  if (IS_FOREST) return getForestZoneName(p);
   if (p.x < -19 && p.z > 16) return '破旧阁楼';
   if (p.z < -11) {
     if (p.x > 6) return '卓家内院 · 潜龙阁与战魂阁';
@@ -1183,12 +1221,19 @@ mapOverview = initMapOverview({
   getNpcs: () => window.__V82_NPCS__ || [],
   teleportPlayer: (x, z) => teleportPlayer(x, z),
   closeModals: () => MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden')),
+  travelToScene: (s) => travelToScene(s),
+
   openWorldModal: (tab = 'town') => {
     MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden'));
     document.getElementById('modal-world').classList.remove('hidden');
     mapOverview.switchTab(tab);
   },
   showToast,
+  sceneId: CURRENT_SCENE,
+  landmarks: IS_FOREST ? FOREST_LANDMARKS : TOWN_LANDMARKS,
+  mapImageSrc: IS_FOREST ? './assets/handpainted/ui/map_forest_painted.webp' : './assets/handpainted/ui/map_tengjia_painted.webp',
+  mapCalib: IS_FOREST ? FOREST_MAP_CALIB : undefined,
+  onTravelScene: travelToScene,
 });
 
 function drawMinimap() {
@@ -1381,7 +1426,17 @@ function stepFrame(dt) {
     if (loftFillLight) loftFillLight.intensity = hideShadow ? 7.4 : 1.6;
   }
   for (const ob of occluderBuildings) {
-    const behind = px < ob.cx + 2.4 && pz < ob.cz + 2.4 && Math.hypot(px - ob.cx, pz - ob.cz) < ob.r + 3.8;
+    let behind = px < ob.cx + 2.4 && pz < ob.cz + 2.4 && Math.hypot(px - ob.cx, pz - ob.cz) < ob.r + 3.8;
+    if (ob.forestVisual) {
+      const dx = px - ob.cx, dz = pz - ob.cz;
+      const right = (dx - dz) * Math.SQRT1_2;
+      const toward = (dx + dz) * Math.SQRT1_2;
+      const v = ob.forestVisual;
+      const body = -toward * Math.sin(CAM_PITCH) + 1.14 * Math.cos(CAM_PITCH);
+      behind = toward < 0.15 && Math.abs(right) < v.w * 0.47
+        && body > -(1 - v.anchorY) * v.h - 0.8
+        && body < v.anchorY * v.h + 0.8;
+    }
     const target = behind ? (ob.isHandpaintedSprite ? 0.38 : 0.28) : 1.0;
     ob.alpha = THREE.MathUtils.lerp(ob.alpha, target, Math.min(1, dt * 9));
     if (ob.isHandpaintedSprite) {
@@ -1498,6 +1553,35 @@ window.__V7_API__ = {
     stepFrame(0.016);
   },
   closeModals: () => MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden')),
+  checkReachability: () => {
+    const startX = Math.round(playerRoot.position.x);
+    const startZ = Math.round(playerRoot.position.z);
+    const visited = new Set();
+    const q = [[startX, startZ]];
+    visited.add(startX + ',' + startZ);
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+    while (q.length) {
+      const [cx, cz] = q.shift();
+      for (const [dx, dz] of dirs) {
+        const nx = cx + dx, nz = cz + dz;
+        const k = nx + ',' + nz;
+        if (visited.has(k) || isBlocked(nx, nz)) continue;
+        visited.add(k);
+        q.push([nx, nz]);
+      }
+    }
+    const lms = IS_FOREST ? FOREST_LANDMARKS : TOWN_LANDMARKS;
+    const results = lms.map((lm) => {
+      let ok = false;
+      for (let rx = -5; rx <= 5 && !ok; rx++) {
+        for (let rz = -5; rz <= 5 && !ok; rz++) {
+          if (visited.has(Math.round(lm.x + rx) + ',' + Math.round(lm.z + rz))) ok = true;
+        }
+      }
+      return { id: lm.id, name: lm.name, reachable: ok };
+    });
+    return { scene: CURRENT_SCENE, walkableCells: visited.size, reachable: results.filter(r => r.reachable).length, total: results.length, details: results };
+  },
   debugCam: () => {
     const gl = renderer.getContext();
     const clear = renderer.getClearColor(new THREE.Color());
@@ -1522,6 +1606,7 @@ window.__V7_API__ = {
     activeAnim: activeAnimName,
     pos: [Number(playerRoot.position.x.toFixed(2)), Number(playerRoot.position.y.toFixed(2)), Number(playerRoot.position.z.toFixed(2))],
     zone: getZoneName(playerRoot.position),
+    scene: CURRENT_SCENE,
     artMode: ART_MODE,
     handpainted: IS_HANDPAINTED ? { ...getHandpaintedStats(), ...getHandpaintedCharStats() } : null,
   }),
@@ -1534,20 +1619,28 @@ async function boot() {
   if (IS_HANDPAINTED) {
     await loadHandpaintedManifest();
   }
-  buildContinuousTerrain();
-  buildWaterPond();
-  buildInstancedGrass();
-  buildParticles();
+  if (IS_FOREST) {
+    buildForestTerrain(scene, groundPickables, IS_HANDPAINTED);
+    buildParticles();
+    playerRoot.position.set(FOREST_SPAWN.x, 0, FOREST_SPAWN.z);
+    camLookTarget.copy(playerRoot.position);
+  } else {
+    buildContinuousTerrain();
+    buildWaterPond();
+    buildInstancedGrass();
+    buildParticles();
+  }
 
+  const modelsToLoad = IS_FOREST ? ['char_zhuowen'] : MODEL_NAMES;
   let loaded = 0;
-  await Promise.all(MODEL_NAMES.map((name) => new Promise((resolve) => {
+  await Promise.all(modelsToLoad.map((name) => new Promise((resolve) => {
     loader.load(
       `./assets/models/${name}.glb`,
       (gltf) => {
         modelGltfs.set(name, gltf);
         loaded += 1;
-        loadingStatus.textContent = `正在加载 3D 古建、骨骼角色与 PBR 地形 (${loaded} / ${MODEL_NAMES.length})...`;
-        loadingFill.style.width = `${Math.round((loaded / MODEL_NAMES.length) * 100)}%`;
+        loadingStatus.textContent = `正在加载 3D 古建、骨骼角色与 PBR 地形 (${loaded} / ${modelsToLoad.length})...`;
+        loadingFill.style.width = `${Math.round((loaded / modelsToLoad.length) * 100)}%`;
         resolve();
       },
       undefined,
@@ -1559,8 +1652,23 @@ async function boot() {
     );
   })));
 
-  populateWorld();
-  dressLoftInterior(loftInstance);
+  if (IS_FOREST) {
+    populateAnnihilationForest({
+      scene, camera, IS_HANDPAINTED, colliders, occluderBuildings,
+      interactSpots, addProximityLabel, addLanternLight, showToast,
+      qiFillEl, qiTextEl, questDescEl, travelToScene,
+    });
+  } else {
+    populateWorld();
+    dressLoftInterior(loftInstance);
+  }
+  const sceneBtn = document.getElementById('scene-switch-btn');
+  if (sceneBtn) {
+    sceneBtn.textContent = IS_FOREST ? '⇄ 返回藤甲城' : '⇄ 前往湮灭森林';
+    sceneBtn.addEventListener('click', () => travelToScene(IS_FOREST ? 'tengjia' : 'annihilation-forest'));
+  }
+  const tabTownBtn = document.querySelector('[data-map-tab="town"]');
+  if (tabTownBtn && IS_FOREST) tabTownBtn.textContent = '湮灭森林手绘舆图';
   if (loftInstance && fadeRoofs[0]) {
     fadeRoofs[0].shadowMeshes = [];
     fadeRoofs[0].wallFadeMats = fadeRoofs[0].wallFadeMats || [];
@@ -1582,7 +1690,7 @@ async function boot() {
   addLanternLight(new THREE.Vector3(-24.2, 2.4, 21.4), 0xffd0a0, 4.2, 10);
   addLanternLight(new THREE.Vector3(-27.4, 2.5, 24.0), 0xffc890, 4.0, 10);
   addLanternLight(new THREE.Vector3(-25.2, 1.8, 21.6), 0xfff0d0, 3.6, 9);
-  dressSlice({ scene, camera, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode: ART_MODE, spawnSprite: (opts) => spawnHandpaintedSprite(scene, camera, opts), spawnDecal: (opts) => spawnGroundDecal(scene, opts) });
+  if (!IS_FOREST) dressSlice({ scene, camera, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode: ART_MODE, spawnSprite: (opts) => spawnHandpaintedSprite(scene, camera, opts), spawnDecal: (opts) => spawnGroundDecal(scene, opts) });
   if (IS_HANDPAINTED) {
     spawnHandpaintedCharacter(scene, camera, {
       type: 'char_zhuowen',
