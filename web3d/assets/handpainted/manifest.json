@@ -1757,6 +1757,147 @@
       ],
       "note": "一级元兽 · 鳞虎兽",
       "bytes": 38440
+    },
+    {
+      "id": "af_veg_wild_shrub",
+      "category": "vegetation",
+      "file": "forest/af_veg_wild_shrub.webp",
+      "pixel_size": {
+        "width": 400,
+        "height": 350
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "野生深色灌木（由既有手绘灌木去除浅色花朵派生）",
+      "bytes": 59302
+    },
+    {
+      "id": "af_veg_wild_grass",
+      "category": "vegetation",
+      "file": "forest/af_veg_wild_grass.webp",
+      "pixel_size": {
+        "width": 425,
+        "height": 347
+      },
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "林地野生草丛",
+      "bytes": 51260
+    },
+    {
+      "id": "af_veg_fern",
+      "category": "vegetation",
+      "file": "forest/af_veg_fern.webp",
+      "pixel_size": {
+        "width": 320,
+        "height": 256
+      },
+      "anchor": [
+        0.5,
+        0.91
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "湮灭森林手绘蕨类林下植被",
+      "bytes": 37982
+    },
+    {
+      "id": "af_veg_deep_pine",
+      "category": "vegetation",
+      "file": "forest/af_veg_deep_pine.webp",
+      "pixel_size": {
+        "width": 411,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "天煞冥眼外围深色密林古松",
+      "bytes": 64662
+    },
+    {
+      "id": "af_veg_wild_rock",
+      "category": "vegetation",
+      "file": "forest/af_veg_wild_rock.webp",
+      "pixel_size": {
+        "width": 320,
+        "height": 398
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "林地暗色苔石",
+      "bytes": 33618
+    },
+    {
+      "id": "af_decal_maple_leaves",
+      "category": "decals",
+      "file": "forest/af_decal_maple_leaves.webp",
+      "pixel_size": {
+        "width": 320,
+        "height": 320
+      },
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "死亡枫叶林内的零散红枫落叶（叶片间完全透明）",
+      "bytes": 23402
+    },
+    {
+      "id": "af_veg_dark_dead_tree",
+      "category": "vegetation",
+      "file": "forest/af_veg_dark_dead_tree.webp",
+      "pixel_size": {
+        "width": 372,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "game_design",
+      "source_chapters": [],
+      "note": "深林枯树（深灰褐色）",
+      "bytes": 51682
     }
   ]
 }

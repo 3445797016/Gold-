@@ -9,6 +9,7 @@ import { initMapOverview, TOWN_LANDMARKS } from './map_overview.js';
 import {
   FOREST_LANDMARKS,
   FOREST_MAP_CALIB,
+  applyForestAtmosphere,
   FOREST_SPAWN,
   getForestZoneName,
   buildForestTerrain,
@@ -197,6 +198,11 @@ function setTimeOfDay(mode) {
     hemiLight.intensity = 0.46;
     renderer.toneMappingExposure = 1.08;
     lanternLights.forEach((l) => { l.light.intensity = l.base * 3.2; });
+  }
+  if (IS_FOREST) {
+    applyForestAtmosphere(scene, timeMode);
+    sunLight.intensity *= 0.92;
+    hemiLight.intensity *= 0.95;
   }
   if (IS_HANDPAINTED) setHandpaintedTimeOfDay(timeMode);
 }
@@ -1216,35 +1222,7 @@ mapOverview = initMapOverview({
   teleportPlayer: (x, z) => teleportPlayer(x, z),
   closeModals: () => MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden')),
   travelToScene: (s) => travelToScene(s),
-  checkReachability: () => {
-    const startX = Math.round(playerRoot.position.x);
-    const startZ = Math.round(playerRoot.position.z);
-    const visited = new Set();
-    const q = [[startX, startZ]];
-    visited.add(startX + ',' + startZ);
-    const dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-    while (q.length) {
-      const [cx, cz] = q.shift();
-      for (const [dx, dz] of dirs) {
-        const nx = cx + dx, nz = cz + dz;
-        const k = nx + ',' + nz;
-        if (visited.has(k) || isBlocked(nx, nz)) continue;
-        visited.add(k);
-        q.push([nx, nz]);
-      }
-    }
-    const lms = IS_FOREST ? FOREST_LANDMARKS : TOWN_LANDMARKS;
-    const results = lms.map((lm) => {
-      let ok = false;
-      for (let rx = -5; rx <= 5 && !ok; rx++) {
-        for (let rz = -5; rz <= 5 && !ok; rz++) {
-          if (visited.has(Math.round(lm.x + rx) + ',' + Math.round(lm.z + rz))) ok = true;
-        }
-      }
-      return { id: lm.id, name: lm.name, reachable: ok };
-    });
-    return { scene: CURRENT_SCENE, walkableCells: visited.size, reachable: results.filter(r => r.reachable).length, total: results.length, details: results };
-  },
+
   openWorldModal: (tab = 'town') => {
     MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden'));
     document.getElementById('modal-world').classList.remove('hidden');
@@ -1448,7 +1426,17 @@ function stepFrame(dt) {
     if (loftFillLight) loftFillLight.intensity = hideShadow ? 7.4 : 1.6;
   }
   for (const ob of occluderBuildings) {
-    const behind = px < ob.cx + 2.4 && pz < ob.cz + 2.4 && Math.hypot(px - ob.cx, pz - ob.cz) < ob.r + 3.8;
+    let behind = px < ob.cx + 2.4 && pz < ob.cz + 2.4 && Math.hypot(px - ob.cx, pz - ob.cz) < ob.r + 3.8;
+    if (ob.forestVisual) {
+      const dx = px - ob.cx, dz = pz - ob.cz;
+      const right = (dx - dz) * Math.SQRT1_2;
+      const toward = (dx + dz) * Math.SQRT1_2;
+      const v = ob.forestVisual;
+      const body = -toward * Math.sin(CAM_PITCH) + 1.14 * Math.cos(CAM_PITCH);
+      behind = toward < 0.15 && Math.abs(right) < v.w * 0.47
+        && body > -(1 - v.anchorY) * v.h - 0.8
+        && body < v.anchorY * v.h + 0.8;
+    }
     const target = behind ? (ob.isHandpaintedSprite ? 0.38 : 0.28) : 1.0;
     ob.alpha = THREE.MathUtils.lerp(ob.alpha, target, Math.min(1, dt * 9));
     if (ob.isHandpaintedSprite) {
@@ -1565,6 +1553,35 @@ window.__V7_API__ = {
     stepFrame(0.016);
   },
   closeModals: () => MODAL_IDS.forEach((m) => document.getElementById(m).classList.add('hidden')),
+  checkReachability: () => {
+    const startX = Math.round(playerRoot.position.x);
+    const startZ = Math.round(playerRoot.position.z);
+    const visited = new Set();
+    const q = [[startX, startZ]];
+    visited.add(startX + ',' + startZ);
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+    while (q.length) {
+      const [cx, cz] = q.shift();
+      for (const [dx, dz] of dirs) {
+        const nx = cx + dx, nz = cz + dz;
+        const k = nx + ',' + nz;
+        if (visited.has(k) || isBlocked(nx, nz)) continue;
+        visited.add(k);
+        q.push([nx, nz]);
+      }
+    }
+    const lms = IS_FOREST ? FOREST_LANDMARKS : TOWN_LANDMARKS;
+    const results = lms.map((lm) => {
+      let ok = false;
+      for (let rx = -5; rx <= 5 && !ok; rx++) {
+        for (let rz = -5; rz <= 5 && !ok; rz++) {
+          if (visited.has(Math.round(lm.x + rx) + ',' + Math.round(lm.z + rz))) ok = true;
+        }
+      }
+      return { id: lm.id, name: lm.name, reachable: ok };
+    });
+    return { scene: CURRENT_SCENE, walkableCells: visited.size, reachable: results.filter(r => r.reachable).length, total: results.length, details: results };
+  },
   debugCam: () => {
     const gl = renderer.getContext();
     const clear = renderer.getClearColor(new THREE.Color());
