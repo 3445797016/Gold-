@@ -721,7 +721,7 @@ html, body {
 .macro-legend .leg-corr { color: #ffb88c; }
 .macro-legend .leg-unver { color: #9aa3b2; }
 
-#scene-switch-btn {
+#scene-switch-btn, #tower-switch-btn {
   margin-top: 4px;
   display: block;
   width: 100%;
@@ -734,7 +734,7 @@ html, body {
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
 }
-#scene-switch-btn:hover {
+#scene-switch-btn:hover, #tower-switch-btn:hover {
   background: rgba(42, 68, 58, 0.96);
   border-color: #f4d684;
 }

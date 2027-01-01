@@ -15,6 +15,15 @@ import {
   buildForestTerrain,
   populateAnnihilationForest,
 } from './scene_annihilation_forest.js';
+import {
+  TOWER_LANDMARKS,
+  TOWER_MAP_CALIB,
+  applyTowerAtmosphere,
+  TOWER_SPAWN,
+  getTowerZoneName,
+  buildTowerTerrain,
+  populateYuanqiTower,
+} from './scene_yuanqi_tower.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import * as SkeletonUtils from './utils/SkeletonUtils.js';
 import {
@@ -36,12 +45,20 @@ import {
 const urlParams = new URLSearchParams(window.location.search);
 const ART_MODE = urlParams.get('art') === 'classic' ? 'classic' : 'handpainted';
 const IS_HANDPAINTED = ART_MODE === 'handpainted';
-const CURRENT_SCENE = urlParams.get('scene') === 'annihilation-forest' ? 'annihilation-forest' : 'tengjia';
+const _sceneParam = urlParams.get('scene');
+const CURRENT_SCENE = _sceneParam === 'annihilation-forest'
+  ? 'annihilation-forest'
+  : _sceneParam === 'yuanqi-tower'
+    ? 'yuanqi-tower'
+    : 'tengjia';
 const IS_FOREST = CURRENT_SCENE === 'annihilation-forest';
+const IS_TOWER = CURRENT_SCENE === 'yuanqi-tower';
+const IS_EXT_SCENE = IS_FOREST || IS_TOWER;
 
 function travelToScene(targetScene) {
   const next = new URLSearchParams();
   if (targetScene === 'annihilation-forest') next.set('scene', 'annihilation-forest');
+  else if (targetScene === 'yuanqi-tower') next.set('scene', 'yuanqi-tower');
   if (!IS_HANDPAINTED) next.set('art', 'classic');
   const qs = next.toString();
   window.location.href = window.location.pathname + (qs ? '?' + qs : '');
@@ -203,6 +220,10 @@ function setTimeOfDay(mode) {
     applyForestAtmosphere(scene, timeMode);
     sunLight.intensity *= 0.92;
     hemiLight.intensity *= 0.95;
+  } else if (IS_TOWER) {
+    applyTowerAtmosphere(scene, timeMode);
+    sunLight.intensity *= 0.96;
+    hemiLight.intensity *= 0.96;
   }
   if (IS_HANDPAINTED) setHandpaintedTimeOfDay(timeMode);
 }
@@ -225,7 +246,7 @@ function loadRepeatTex(path, rx, ry, isColor = true) {
 }
 
 function getTerrainHeight(x, z) {
-  if (IS_FOREST) return 0;
+  if (IS_EXT_SCENE) return 0;
   // Smooth terraced elevation + recessed lotus pond + outer valley hills
   let h = 0.0;
   // Gentle organic meadow undulation outside paved courtyards
@@ -906,6 +927,15 @@ function populateWorld() {
     message: '出卓家府门，沿城郊百里官道奔赴湮灭森林！',
     onInteract: () => travelToScene('annihilation-forest'),
   });
+  addProximityLabel('城主驿道 · 赴幕秦郡元气塔', [21.5, 6.2, 26.5], 12.0);
+  interactSpots.push({
+    id: 'portal_yuanqi_tower',
+    pos: new THREE.Vector3(21.5, 0.5, 26.5),
+    radius: 4.2,
+    label: '[E] 赴幕秦郡都 · 元气塔之争（Ch.103 / Ch.354）',
+    message: '持藤甲城名额启程前往东南幕秦郡郡都，参加百年一度元气塔之争！',
+    onInteract: () => travelToScene('yuanqi-tower'),
+  });
 
   spawnGLB('shop_twostory', [26.0, null, 17.5], -18, 1.05, 3.4, false, true);
   spawnGLB('shop_twostory', [36.0, null, 14.5], -14, 1.08, 3.4, false, true);
@@ -1077,6 +1107,7 @@ function showToast(msg) {
 
 function getZoneName(p) {
   if (IS_FOREST) return getForestZoneName(p);
+  if (IS_TOWER) return getTowerZoneName(p);
   if (p.x < -19 && p.z > 16) return '破旧阁楼';
   if (p.z < -11) {
     if (p.x > 6) return '卓家内院 · 潜龙阁与战魂阁';
@@ -1230,9 +1261,13 @@ mapOverview = initMapOverview({
   },
   showToast,
   sceneId: CURRENT_SCENE,
-  landmarks: IS_FOREST ? FOREST_LANDMARKS : TOWN_LANDMARKS,
-  mapImageSrc: IS_FOREST ? './assets/handpainted/ui/map_forest_painted.webp' : './assets/handpainted/ui/map_tengjia_painted.webp',
-  mapCalib: IS_FOREST ? FOREST_MAP_CALIB : undefined,
+  landmarks: IS_TOWER ? TOWER_LANDMARKS : IS_FOREST ? FOREST_LANDMARKS : TOWN_LANDMARKS,
+  mapImageSrc: IS_TOWER
+    ? './assets/handpainted/ui/map_tower_painted.webp'
+    : IS_FOREST
+      ? './assets/handpainted/ui/map_forest_painted.webp'
+      : './assets/handpainted/ui/map_tengjia_painted.webp',
+  mapCalib: IS_TOWER ? TOWER_MAP_CALIB : IS_FOREST ? FOREST_MAP_CALIB : undefined,
   onTravelScene: travelToScene,
 });
 
@@ -1570,7 +1605,7 @@ window.__V7_API__ = {
         q.push([nx, nz]);
       }
     }
-    const lms = IS_FOREST ? FOREST_LANDMARKS : TOWN_LANDMARKS;
+    const lms = IS_TOWER ? TOWER_LANDMARKS : IS_FOREST ? FOREST_LANDMARKS : TOWN_LANDMARKS;
     const results = lms.map((lm) => {
       let ok = false;
       for (let rx = -5; rx <= 5 && !ok; rx++) {
@@ -1624,6 +1659,11 @@ async function boot() {
     buildParticles();
     playerRoot.position.set(FOREST_SPAWN.x, 0, FOREST_SPAWN.z);
     camLookTarget.copy(playerRoot.position);
+  } else if (IS_TOWER) {
+    buildTowerTerrain(scene, groundPickables, IS_HANDPAINTED);
+    buildParticles();
+    playerRoot.position.set(TOWER_SPAWN.x, 0, TOWER_SPAWN.z);
+    camLookTarget.copy(playerRoot.position);
   } else {
     buildContinuousTerrain();
     buildWaterPond();
@@ -1631,7 +1671,7 @@ async function boot() {
     buildParticles();
   }
 
-  const modelsToLoad = IS_FOREST ? ['char_zhuowen'] : MODEL_NAMES;
+  const modelsToLoad = IS_EXT_SCENE ? ['char_zhuowen'] : MODEL_NAMES;
   let loaded = 0;
   await Promise.all(modelsToLoad.map((name) => new Promise((resolve) => {
     loader.load(
@@ -1658,17 +1698,33 @@ async function boot() {
       interactSpots, addProximityLabel, addLanternLight, showToast,
       qiFillEl, qiTextEl, questDescEl, travelToScene,
     });
+  } else if (IS_TOWER) {
+    populateYuanqiTower({
+      scene, camera, IS_HANDPAINTED, colliders, occluderBuildings,
+      interactSpots, addProximityLabel, addLanternLight, showToast,
+      qiFillEl, qiTextEl, questDescEl, travelToScene, teleportPlayer,
+    });
   } else {
     populateWorld();
     dressLoftInterior(loftInstance);
   }
   const sceneBtn = document.getElementById('scene-switch-btn');
   if (sceneBtn) {
-    sceneBtn.textContent = IS_FOREST ? '⇄ 返回藤甲城' : '⇄ 前往湮灭森林';
-    sceneBtn.addEventListener('click', () => travelToScene(IS_FOREST ? 'tengjia' : 'annihilation-forest'));
+    sceneBtn.textContent = IS_EXT_SCENE ? '⇄ 返回藤甲城' : '⇄ 前往湮灭森林';
+    sceneBtn.addEventListener('click', () => travelToScene(IS_EXT_SCENE ? 'tengjia' : 'annihilation-forest'));
+  }
+  const towerBtn = document.getElementById('tower-switch-btn');
+  if (towerBtn) {
+    if (IS_TOWER) {
+      towerBtn.style.display = 'none';
+    } else {
+      towerBtn.textContent = '⇄ 前往幕秦郡·元气塔';
+      towerBtn.addEventListener('click', () => travelToScene('yuanqi-tower'));
+    }
   }
   const tabTownBtn = document.querySelector('[data-map-tab="town"]');
   if (tabTownBtn && IS_FOREST) tabTownBtn.textContent = '湮灭森林手绘舆图';
+  if (tabTownBtn && IS_TOWER) tabTownBtn.textContent = '幕秦郡·元气塔手绘舆图';
   if (loftInstance && fadeRoofs[0]) {
     fadeRoofs[0].shadowMeshes = [];
     fadeRoofs[0].wallFadeMats = fadeRoofs[0].wallFadeMats || [];
@@ -1690,7 +1746,7 @@ async function boot() {
   addLanternLight(new THREE.Vector3(-24.2, 2.4, 21.4), 0xffd0a0, 4.2, 10);
   addLanternLight(new THREE.Vector3(-27.4, 2.5, 24.0), 0xffc890, 4.0, 10);
   addLanternLight(new THREE.Vector3(-25.2, 1.8, 21.6), 0xfff0d0, 3.6, 9);
-  if (!IS_FOREST) dressSlice({ scene, camera, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode: ART_MODE, spawnSprite: (opts) => spawnHandpaintedSprite(scene, camera, opts), spawnDecal: (opts) => spawnGroundDecal(scene, opts) });
+  if (!IS_EXT_SCENE) dressSlice({ scene, camera, getTerrainHeight, colliders, addLanternLight, spawnGLB, artMode: ART_MODE, spawnSprite: (opts) => spawnHandpaintedSprite(scene, camera, opts), spawnDecal: (opts) => spawnGroundDecal(scene, opts) });
   if (IS_HANDPAINTED) {
     spawnHandpaintedCharacter(scene, camera, {
       type: 'char_zhuowen',
