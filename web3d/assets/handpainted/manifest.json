@@ -1898,6 +1898,406 @@
       "source_chapters": [],
       "note": "深林枯树（深灰褐色）",
       "bytes": 51682
+    },
+    {
+      "id": "yt_ground_plaza",
+      "category": "ground",
+      "file": "tower/yt_ground_plaza.webp",
+      "pixel_size": {
+        "width": 512,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "幕秦郡都元气塔广场古青石地面（平铺）",
+      "bytes": 75576
+    },
+    {
+      "id": "yt_landmark_tower",
+      "category": "buildings",
+      "file": "tower/yt_landmark_tower.webp",
+      "pixel_size": {
+        "width": 320,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "幕秦郡都四层元气塔主塔与金色漩涡入口（Ch.355-356）",
+      "bytes": 66934
+    },
+    {
+      "id": "yt_landmark_dais",
+      "category": "buildings",
+      "file": "tower/yt_landmark_dais.webp",
+      "pixel_size": {
+        "width": 512,
+        "height": 489
+      },
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "幕秦侯观礼高台与虚空光幕（Ch.355、420）",
+      "bytes": 87640
+    },
+    {
+      "id": "yt_landmark_return_arch",
+      "category": "buildings",
+      "file": "tower/yt_landmark_return_arch.webp",
+      "pixel_size": {
+        "width": 367,
+        "height": 480
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "凡阶广场返藤甲城玉石牌楼驿门",
+      "bytes": 62392
+    },
+    {
+      "id": "yt_landmark_sandrock_altar",
+      "category": "buildings",
+      "file": "tower/yt_landmark_sandrock_altar.webp",
+      "pixel_size": {
+        "width": 512,
+        "height": 510
+      },
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "第一层砂岩岛圣城之力祭坛（Ch.357、398）",
+      "bytes": 82460
+    },
+    {
+      "id": "yt_landmark_minghe_pier",
+      "category": "buildings",
+      "file": "tower/yt_landmark_minghe_pier.webp",
+      "pixel_size": {
+        "width": 480,
+        "height": 428
+      },
+      "anchor": [
+        0.5,
+        0.84
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "第二层冥河古渡口与摆渡阴舟（Ch.427）",
+      "bytes": 66952
+    },
+    {
+      "id": "yt_landmark_trial_mountain",
+      "category": "buildings",
+      "file": "tower/yt_landmark_trial_mountain.webp",
+      "pixel_size": {
+        "width": 461,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "第二层试炼山青铜大门（Ch.421、469）",
+      "bytes": 86958
+    },
+    {
+      "id": "yt_landmark_tiandipan_stele",
+      "category": "props",
+      "file": "tower/yt_landmark_tiandipan_stele.webp",
+      "pixel_size": {
+        "width": 227,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.89
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "第二层试炼山顶天地盘碑（Ch.469）",
+      "bytes": 39058
+    },
+    {
+      "id": "yt_landmark_zhongling_stair",
+      "category": "buildings",
+      "file": "tower/yt_landmark_zhongling_stair.webp",
+      "pixel_size": {
+        "width": 375,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "第三层钟灵山白练天梯与山巅石台（Ch.504-525）",
+      "bytes": 65956
+    },
+    {
+      "id": "yt_landmark_space_stele",
+      "category": "props",
+      "file": "tower/yt_landmark_space_stele.webp",
+      "pixel_size": {
+        "width": 244,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "第四层空间石碑（Ch.535）",
+      "bytes": 41522
+    },
+    {
+      "id": "yt_landmark_inherit_shrine",
+      "category": "buildings",
+      "file": "tower/yt_landmark_inherit_shrine.webp",
+      "pixel_size": {
+        "width": 512,
+        "height": 412
+      },
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "第四层五座远古传承石像祭坛（Ch.544-545）",
+      "bytes": 87888
+    },
+    {
+      "id": "yt_prop_sandstone_spire",
+      "category": "vegetation",
+      "file": "tower/yt_prop_sandstone_spire.webp",
+      "pixel_size": {
+        "width": 275,
+        "height": 400
+      },
+      "anchor": [
+        0.5,
+        0.89
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "砂岩岛风化砂岩石峰",
+      "bytes": 42428
+    },
+    {
+      "id": "yt_prop_jade_pillar",
+      "category": "props",
+      "file": "tower/yt_prop_jade_pillar.webp",
+      "pixel_size": {
+        "width": 177,
+        "height": 400
+      },
+      "anchor": [
+        0.5,
+        0.92
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "元气塔广场玉雕灵灯柱",
+      "bytes": 32032
+    },
+    {
+      "id": "yt_prop_ancient_brazier",
+      "category": "props",
+      "file": "tower/yt_prop_ancient_brazier.webp",
+      "pixel_size": {
+        "width": 229,
+        "height": 380
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "古铜玉鼎青炎香炉",
+      "bytes": 36744
+    },
+    {
+      "id": "yt_char_lynantian",
+      "category": "characters",
+      "file": "tower/yt_char_lynantian.webp",
+      "pixel_size": {
+        "width": 189,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "幕秦侯·吕南天（Ch.354-356、421、480）",
+      "bytes": 39190
+    },
+    {
+      "id": "yt_char_guyuetian",
+      "category": "characters",
+      "file": "tower/yt_char_guyuetian.webp",
+      "pixel_size": {
+        "width": 251,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "藤甲城城主·古越天（Ch.93、102、356、420）",
+      "bytes": 39274
+    },
+    {
+      "id": "yt_char_youmingw",
+      "category": "characters",
+      "file": "tower/yt_char_youmingw.webp",
+      "pixel_size": {
+        "width": 274,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "砂岩岛·幽冥王（Ch.396-405）",
+      "bytes": 53508
+    },
+    {
+      "id": "yt_char_bushi_mingw",
+      "category": "characters",
+      "file": "tower/yt_char_bushi_mingw.webp",
+      "pixel_size": {
+        "width": 305,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "冥河·不死冥王（Ch.427）",
+      "bytes": 54234
+    },
+    {
+      "id": "yt_char_lvyitao",
+      "category": "characters",
+      "file": "tower/yt_char_lvyitao.webp",
+      "pixel_size": {
+        "width": 256,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "钟灵山榜首·吕逸涛（Ch.515、525、544）",
+      "bytes": 38404
+    },
+    {
+      "id": "yt_beast_shadow",
+      "category": "characters",
+      "file": "tower/yt_beast_shadow.webp",
+      "pixel_size": {
+        "width": 448,
+        "height": 341
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": {
+        "w": 1,
+        "h": 1
+      },
+      "layer": "game_design",
+      "note": "第二层黑暗森林·暗影元兽（Ch.455）",
+      "bytes": 53244
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": "v8.4",
+  "version": "v8.5",
   "research_counts": {
     "verified": 29,
     "corrected": 2,
@@ -40,10 +40,11 @@
           "name": "幕秦郡（乘龙号 · 元气塔）",
           "level": "L2",
           "verified": true,
-          "playable": false,
+          "playable": true,
           "status": "verified",
-          "refs": "第156–626章",
-          "summary": "藤甲城所属大郡。幕秦侯府九郡主吕景英（Ch.160）驾乘龙头飞舟「乘龙号」（Ch.156）抵藤甲城；郡都设元气塔与奥术公会。"
+          "refs": "第102–103章、第156–626章（元气塔 Ch.354–545）",
+          "summary": "藤甲城所属大郡。青玄皇朝九座元气塔之一坐落幕秦郡郡都，共分四层（砂岩岛→冥河/黑暗森林/试炼山→钟灵山→五座远古传承之地），由幕秦侯吕南天主持（Ch.103、354–545）。",
+          "sceneId": "yuanqi-tower"
         },
         {
           "id": "anding_city",
