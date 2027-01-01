@@ -1,5 +1,5 @@
 {
-  "version": "v8.3",
+  "version": "v8.4",
   "research_counts": {
     "verified": 29,
     "corrected": 2,
@@ -21,7 +21,19 @@
           "playable": true,
           "status": "verified",
           "refs": "第1–194章",
-          "summary": "故事起点。城主古越天为全城第一强者（Ch.91、157）；城内三大家族为卓家（家主卓向鼎，二伯卓鼎天居内院卧龙阁掌黑雨卫）、王家、陈家（Ch.59、76、155）；柳家与流炎佣兵团位于城外柳川镇（Ch.58、136）。"
+          "summary": "故事起点。城主古越天为全城第一强者（Ch.91、157）；城内三大家族为卓家（家主卓向鼎，二伯卓鼎天居内院卧龙阁掌黑雨卫）、王家、陈家（Ch.59、76、155）；柳家与流炎佣兵团位于城外柳川镇（Ch.58、136）。",
+          "sceneId": "tengjia"
+        },
+        {
+          "id": "annihilation_forest",
+          "name": "湮灭森林（万年玄冰池 · 血煞岩 · 天煞冥眼）",
+          "level": "L3",
+          "verified": true,
+          "playable": true,
+          "sceneId": "annihilation-forest",
+          "status": "verified",
+          "refs": "第45–58章、第112–135章、第158–185章",
+          "summary": "距藤甲城一日行程的首个野外历练大场景：含万年玄冰池与鳞虎兽（Ch.45–50）、流炎佣兵团与血煞岩冰炎圣符之争（Ch.117–123）、天煞冥眼寒气流绝地（Ch.123–135）以及远古洞府紫金门与万化石碑（Ch.158–185）。"
         },
         {
           "id": "muqin_jun",

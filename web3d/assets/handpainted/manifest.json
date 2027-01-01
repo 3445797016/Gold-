@@ -1,6 +1,6 @@
 {
   "name": "神魂至尊 — 藤甲城卓家外院 hand-painted 2.5D sprite pack",
-  "version": "v8.3",
+  "version": "v8.4",
   "style_reference": "raw/concept_style_v2.jpg",
   "layer": "game_design",
   "description": "Decorative game-design assets; not assertions about novel canon.",
@@ -1377,6 +1377,386 @@
       ],
       "note": "潜龙阁前广场高大石碑与双石狮（原著第16-18章，造型与落位为 game_design）",
       "bytes": 35628
+    },
+    {
+      "id": "af_ground_forest",
+      "category": "terrain",
+      "file": "forest/af_ground_forest.webp",
+      "pixel_size": {
+        "width": 512,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "game_design",
+      "note": "湮灭森林手绘古林苔藓地面贴图（可平铺）",
+      "bytes": 100674
+    },
+    {
+      "id": "af_landmark_ice_pool",
+      "category": "buildings",
+      "file": "forest/af_landmark_ice_pool.webp",
+      "pixel_size": {
+        "width": 512,
+        "height": 462
+      },
+      "anchor": [
+        0.5,
+        0.84
+      ],
+      "footprint": [
+        4,
+        4
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.45",
+        "Ch.48",
+        "Ch.49",
+        "Ch.50"
+      ],
+      "note": "万年玄冰池 · 冰寒石洞",
+      "bytes": 72370
+    },
+    {
+      "id": "af_landmark_blood_rock",
+      "category": "buildings",
+      "file": "forest/af_landmark_blood_rock.webp",
+      "pixel_size": {
+        "width": 275,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "footprint": [
+        4,
+        4
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.121",
+        "Ch.122",
+        "Ch.123"
+      ],
+      "note": "血煞岩 · 奇宝小山谷",
+      "bytes": 44578
+    },
+    {
+      "id": "af_landmark_tiansha_eye",
+      "category": "buildings",
+      "file": "forest/af_landmark_tiansha_eye.webp",
+      "pixel_size": {
+        "width": 512,
+        "height": 487
+      },
+      "anchor": [
+        0.5,
+        0.78
+      ],
+      "footprint": [
+        4,
+        4
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.123",
+        "Ch.133",
+        "Ch.135"
+      ],
+      "note": "天煞冥眼 · 寒气流绝地",
+      "bytes": 138754
+    },
+    {
+      "id": "af_landmark_zijin_gate",
+      "category": "buildings",
+      "file": "forest/af_landmark_zijin_gate.webp",
+      "pixel_size": {
+        "width": 409,
+        "height": 512
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": [
+        4,
+        3
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.158",
+        "Ch.178",
+        "Ch.181"
+      ],
+      "note": "远古洞府 · 紫金门",
+      "bytes": 74258
+    },
+    {
+      "id": "af_landmark_wanhua_stele",
+      "category": "props",
+      "file": "forest/af_landmark_wanhua_stele.webp",
+      "pixel_size": {
+        "width": 310,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.181",
+        "Ch.183"
+      ],
+      "note": "万化石碑",
+      "bytes": 45904
+    },
+    {
+      "id": "af_landmark_camp_tent",
+      "category": "buildings",
+      "file": "forest/af_landmark_camp_tent.webp",
+      "pixel_size": {
+        "width": 432,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "footprint": [
+        3,
+        3
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.117",
+        "Ch.121",
+        "Ch.122"
+      ],
+      "note": "流炎佣兵团/柳家营帐",
+      "bytes": 51682
+    },
+    {
+      "id": "af_landmark_road_arch",
+      "category": "buildings",
+      "file": "forest/af_landmark_road_arch.webp",
+      "pixel_size": {
+        "width": 353,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": [
+        3,
+        2
+      ],
+      "layer": "game_design",
+      "source_chapters": [
+        "Ch.45",
+        "Ch.112"
+      ],
+      "note": "森林官道界门",
+      "bytes": 56052
+    },
+    {
+      "id": "af_veg_ancient_pine",
+      "category": "vegetation",
+      "file": "forest/af_veg_ancient_pine.webp",
+      "pixel_size": {
+        "width": 411,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "game_design",
+      "source_chapters": [],
+      "note": "湮灭古松",
+      "bytes": 74208
+    },
+    {
+      "id": "af_veg_crimson_maple",
+      "category": "vegetation",
+      "file": "forest/af_veg_crimson_maple.webp",
+      "pixel_size": {
+        "width": 448,
+        "height": 405
+      },
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.53"
+      ],
+      "note": "死亡枫叶林红枫",
+      "bytes": 91334
+    },
+    {
+      "id": "af_veg_dead_tree",
+      "category": "vegetation",
+      "file": "forest/af_veg_dead_tree.webp",
+      "pixel_size": {
+        "width": 372,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "game_design",
+      "source_chapters": [],
+      "note": "枯灵古木",
+      "bytes": 58594
+    },
+    {
+      "id": "af_prop_ice_crystal",
+      "category": "props",
+      "file": "forest/af_prop_ice_crystal.webp",
+      "pixel_size": {
+        "width": 214,
+        "height": 320
+      },
+      "anchor": [
+        0.5,
+        0.84
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.45",
+        "Ch.50"
+      ],
+      "note": "玄冰灵晶簇",
+      "bytes": 37018
+    },
+    {
+      "id": "af_char_heimeigui",
+      "category": "characters",
+      "file": "forest/af_char_heimeigui.webp",
+      "pixel_size": {
+        "width": 259,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.45",
+        "Ch.117",
+        "Ch.121"
+      ],
+      "note": "黑玫瑰 · 韩雪（流炎佣兵团团长）",
+      "bytes": 29830
+    },
+    {
+      "id": "af_char_qianshang",
+      "category": "characters",
+      "file": "forest/af_char_qianshang.webp",
+      "pixel_size": {
+        "width": 250,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.122",
+        "Ch.123"
+      ],
+      "note": "千殇（佣兵联盟首领）",
+      "bytes": 29210
+    },
+    {
+      "id": "af_char_liujitian",
+      "category": "characters",
+      "file": "forest/af_char_liujitian.webp",
+      "pixel_size": {
+        "width": 417,
+        "height": 448
+      },
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.122",
+        "Ch.123"
+      ],
+      "note": "柳继天（柳家强者）",
+      "bytes": 50532
+    },
+    {
+      "id": "af_beast_linhu",
+      "category": "characters",
+      "file": "forest/af_beast_linhu.webp",
+      "pixel_size": {
+        "width": 448,
+        "height": 276
+      },
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "layer": "canon",
+      "source_chapters": [
+        "Ch.48",
+        "Ch.49"
+      ],
+      "note": "一级元兽 · 鳞虎兽",
+      "bytes": 38440
     }
   ]
 }
